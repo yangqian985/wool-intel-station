@@ -1,0 +1,23 @@
+{
+  "name": "24小时全网薅羊毛情报站",
+  "short_name": "羊毛情报站",
+  "description": "24小时全网薅羊毛情报台：AI工具、海外工具、虚拟卡、eSIM、VPS、域名与生活大促",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b0a",
+  "theme_color": "#090b0a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

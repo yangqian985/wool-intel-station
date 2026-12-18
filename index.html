@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>24小时全网薅羊毛情报站</title>
+  <meta name="theme-color" content="#090b0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="羊毛情报站" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-void: #090b0a;
+      --bg-panel: #111513;
+      --bg-card: #151a17;
+      --bg-card-hover: #1a211d;
+      --border-dim: #242d27;
+      --border-bright: #334237;
+      --neon: #b8ff2c;
+      --neon-soft: rgba(184, 255, 44, 0.12);
+      --cream: #f4f0e6;
+      --cream-muted: #c8c2b4;
+      --cream-dim: #8f8a7e;
+      --amber: #ff9f1c;
+      --red: #ff4d4f;
+      --sky: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-void);
+      color: var(--cream);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(rgba(184, 255, 44, 0.055) 1px, transparent 1px),
+        radial-gradient(circle at 12% 0%, rgba(184, 255, 44, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(244, 240, 230, 0.045), transparent 32%);
+      background-size: 22px 22px, 100% 100%, 100% 100%;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d100e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b362f;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b8ff2c;
+    }
+
+    /* Ticker animation */
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 42s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* Pulse dot */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .live-dot {
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+
+    /* Card flash when jumped from ticker or calendar */
+    @keyframes targetFlash {
+      0% { box-shadow: 0 0 0 0 rgba(184, 255, 44, 0.9); border-color: #b8ff2c; }
+      50% { box-shadow: 0 0 0 6px rgba(184, 255, 44, 0.25); border-color: #b8ff2c; }
+      100% { box-shadow: 0 0 0 0 rgba(184, 255, 44, 0); }
+    }
+    .card-flash {
+      animation: targetFlash 1.5s ease-out 2;
+    }
+
+    .surface-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+    }
+
+    .intel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+    }
+    .intel-card:hover {
+      border-color: var(--border-bright);
+      background: var(--bg-card-hover);
+    }
+    .intel-card.keyword-hit {
+      border-color: rgba(184, 255, 44, 0.45);
+      box-shadow: inset 0 0 0 1px rgba(184, 255, 44, 0.16);
+    }
+
+    .cream-paper {
+      background: var(--cream);
+      color: #111513;
+    }
+
+    .neon-btn {
+      background: var(--neon);
+      color: #090b0a;
+      font-weight: 700;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .neon-btn:hover {
+      filter: brightness(1.06);
+    }
+    .neon-btn:active {
+      transform: scale(0.98);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    header {
+      padding-top: env(safe-area-inset-top);
+    }
+    footer {
+      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP COMMAND BAR -->
+  <header class="sticky top-0 z-40 border-b border-[#242d27] bg-[#090b0a]/95 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[#b8ff2c] text-[#090b0a] flex items-center justify-center font-black text-base shrink-0 shadow-[0_0_16px_rgba(184,255,44,0.3)]">
+          24H
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#f4f0e6] truncate">
+              24小时全网薅羊毛情报站
+            </h1>
+            <span class="hidden md:inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-semibold bg-[#b8ff2c]/15 text-[#b8ff2c] border border-[#b8ff2c]/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#b8ff2c] live-dot"></span>
+              全网值守中
+            </span>
+          </div>
+          <p class="text-[11px] text-[#8f8a7e] truncate">
+            打开就知道：现在最值什么 · 省多少 · 剩多久 · 怎么领 · 有啥坑
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Beijing Clock + Auto Scan + Manual Scan -->
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <!-- Beijing Tactical Clock -->
+        <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#111513] border border-[#242d27]">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-[#b8ff2c] shrink-0"></i>
+          <div class="leading-tight">
+            <div class="text-[10px] text-[#8f8a7e] uppercase tracking-wider">北京时间作战时钟</div>
+            <div id="bjClock" class="mono tabular-nums text-xs sm:text-sm font-bold text-[#f4f0e6]">--:--:--</div>
+          </div>
+        </div>
+
+        <!-- Next 2h Auto Scan -->
+        <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#111513] border border-[#242d27]">
+          <i data-lucide="radar" class="w-3.5 h-3.5 text-[#f4f0e6] shrink-0"></i>
+          <div class="leading-tight">
+            <div class="text-[10px] text-[#8f8a7e]">下次自动扫描 (每2小时)</div>
+            <div id="nextScanCountdown" class="mono tabular-nums text-xs font-bold text-[#b8ff2c]">02:00:00</div>
+          </div>
+        </div>
+
+        <!-- Manual Scan Button -->
+        <button id="btnScanNow" type="button" class="neon-btn px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="refresh-cw" id="scanIcon" class="w-3.5 h-3.5"></i>
+          <span id="scanBtnText">立即全网扫描</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scan Status Drawer (Hidden unless scanning or recently scanned) -->
+    <div id="scanDrawer" class="hidden border-t border-[#242d27] bg-[#111513]">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="font-bold text-[#b8ff2c]" id="scanSummaryTitle">多源全网扫描完成</span>
+            <span class="text-[#c8c2b4]" id="scanSummaryDesc">已核验全部来源，自动去重并清理过期情报。</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <label class="inline-flex items-center gap-1.5 text-[#c8c2b4] cursor-pointer select-none" title="模拟某个来源超时失败，验证页面不清空且保留已有情报">
+              <input type="checkbox" id="chkSimulateFail" class="accent-[#b8ff2c] rounded cursor-pointer" />
+              <span>模拟单源失败（验证容错不清空）</span>
+            </label>
+            <button type="button" id="btnCloseScanDrawer" class="text-[#8f8a7e] hover:text-[#f4f0e6] cursor-pointer">收起</button>
+          </div>
+        </div>
+        <div id="scanSourcesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOT TICKER BAR -->
+  <div class="border-b border-[#242d27] bg-[#111513]/90 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto flex items-center">
+      <div class="shrink-0 bg-[#b8ff2c] text-[#090b0a] font-black text-[11px] px-2.5 py-1.5 flex items-center gap-1 tracking-wide z-10">
+        <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+        <span>实时热点</span>
+      </div>
+      <div class="ticker-wrap flex-1 overflow-hidden py-1.5 relative">
+        <div id="hotTickerTrack" class="ticker-track gap-6 px-4 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- DASHBOARD KPI + WOOL INDEX ROW -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <!-- Today's Wool Index (3 cols) -->
+      <div class="lg:col-span-4 rounded-xl p-4 bg-[#f4f0e6] text-[#111513] border border-[#f4f0e6] flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#111513] text-[#b8ff2c]">
+              <span>今日羊毛指数</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="woolIndexScore" class="mono tabular-nums text-4xl font-black tracking-tight">--</span>
+              <span class="text-sm font-bold text-[#4a473f]">/ 100</span>
+              <span id="woolIndexLabel" class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#b8ff2c] text-[#090b0a]">评估中</span>
+            </div>
+          </div>
+          <div class="text-right text-[11px] text-[#4a473f] leading-snug">
+            <div>自动清理过期：<strong id="statExpiredCleaned" class="mono text-[#111513]">0</strong> 条</div>
+            <div>自动合并重复：<strong id="statDedupedCount" class="mono text-[#111513]">0</strong> 条</div>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="w-full h-2 rounded-full bg-[#dcd6c8] overflow-hidden">
+            <div id="woolIndexBar" class="h-full bg-[#111513] rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="woolIndexComment" class="mt-2 text-xs font-medium text-[#2d2b26] leading-relaxed">
+            正在汇总今日全网高热情报...
+          </p>
+        </div>
+      </div>
+
+      <!-- 6 Core Metrics (8 cols) -->
+      <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <div class="surface-panel rounded-xl p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
+            <span>在线情报数</span>
+            <i data-lucide="radio" class="w-3.5 h-3.5 text-[#b8ff2c]"></i>
+          </div>
+          <div class="mt-1.5 flex items-baseline gap-1.5">
+            <span id="kpiOnline" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#f4f0e6]">0</span>
+            <span class="text-[11px] text-[#8f8a7e]">条有效</span>
+          </div>
+          <div class="text-[11px] text-[#8f8a7e] mt-1">过期自动剔除，不凑数</div>
+        </div>
+
+        <div class="surface-panel rounded-xl p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
+            <span>可信来源数</span>
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#38bdf8]"></i>
+          </div>
+          <div class="mt-1.5 flex items-baseline gap-1.5">
+            <span id="kpiTrusted" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#38bdf8]">0</span>
+            <span class="text-[11px] text-[#8f8a7e]">条已核实</span>
+          </div>
+          <div class="text-[11px] text-[#8f8a7e] mt-1">官网权威 / 多源互证 / 媒体</div>
+        </div>
+
+        <div class="surface-panel rounded-xl p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
+            <span>线报未验证数</span>
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-[#ff9f1c]"></i>
+          </div>
+          <div class="mt-1.5 flex items-baseline gap-1.5">
+            <span id="kpiUnverified" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#ff9f1c]">0</span>
+            <span class="text-[11px] text-[#8f8a7e]">条待确认</span>
+          </div>
+          <div class="text-[11px] text-[#8f8a7e] mt-1">保留热点，领前平台内复核</div>
+        </div>
+
+        <div class="surface-panel rounded-xl p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
+            <span>24小时内过期</span>
+            <i data-lucide="timer" class="w-3.5 h-3.5 text-[#ff4d4f]"></i>
+          </div>
+          <div class="mt-1.5 flex items-baseline gap-1.5">
+            <span id="kpiExpiring24h" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#ff4d4f]">0</span>
+            <span class="text-[11px] text-[#8f8a7e]">条急抢</span>
+          </div>
+          <div class="text-[11px] text-[#8f8a7e] mt-1">错过等明年，优先看红标</div>
+        </div>
+
+        <div class="surface-panel rounded-xl p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
+            <span>最高可省合计</span>
+            <i data-lucide="wallet" class="w-3.5 h-3.5 text-[#b8ff2c]"></i>
+          </div>
+          <div class="mt-1.5 flex items-baseline gap-1">
+            <span class="text-sm font-bold text-[#b8ff2c]">¥</span>
+            <span id="kpiTotalSavings" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#b8ff2c]">0</span>
+          </div>
+          <div class="text-[11px] text-[#8f8a7e] mt-1">仅计已验证估值，不含浮动线报</div>
+        </div>
+
+        <div id="kpiClaimedTile" class="surface-panel rounded-xl p-3.5 flex flex-col justify-between cursor-pointer hover:border-[#b8ff2c]/60 transition-colors">
+          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
+            <span>我已薅到单数</span>
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#b8ff2c]"></i>
+          </div>
+          <div class="mt-1.5 flex items-baseline gap-1.5">
+            <span id="kpiClaimedCount" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#f4f0e6]">0</span>
+            <span class="text-[11px] text-[#b8ff2c]" id="kpiClaimedRmb">已省 ¥0</span>
+          </div>
+          <div class="text-[11px] text-[#8f8a7e] mt-1">点此直达「我的账本」→</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE FEATURED SPOTLIGHT ZONES: AI羊毛专区 / 海外工具专区 / 出海基建专区(虚拟卡·eSIM·VPS·域名) -->
+    <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+      <!-- AI Zone -->
+      <div class="surface-panel rounded-xl p-4 border-l-4 border-l-[#b8ff2c] flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded bg-[#b8ff2c] text-[#090b0a] font-black text-xs shrink-0">AI羊毛专区</span>
+            <span class="text-xs text-[#c8c2b4] truncate">大模型API · 学生包 · 编程 · 邀请码</span>
+          </div>
+          <button type="button" id="btnJumpAiZone" class="text-xs font-bold text-[#b8ff2c] hover:underline shrink-0 cursor-pointer">
+            看全部 (<span id="aiZoneCount">0</span>) →
+          </button>
+        </div>
+        <div id="aiZoneTopCard" class="rounded-lg bg-[#0d100e] border border-[#242d27] p-3"></div>
+      </div>
+
+      <!-- Overseas Tools Zone -->
+      <div class="surface-panel rounded-xl p-4 border-l-4 border-l-[#f4f0e6] flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded bg-[#f4f0e6] text-[#090b0a] font-black text-xs shrink-0">海外工具专区</span>
+            <span class="text-xs text-[#c8c2b4] truncate">海外SaaS · 免费托管 · 建站工具</span>
+          </div>
+          <button type="button" id="btnJumpOverseasZone" class="text-xs font-bold text-[#f4f0e6] hover:text-[#b8ff2c] hover:underline shrink-0 cursor-pointer">
+            看全部 (<span id="overseasZoneCount">0</span>) →
+          </button>
+        </div>
+        <div id="overseasZoneTopCard" class="rounded-lg bg-[#0d100e] border border-[#242d27] p-3"></div>
+      </div>
+
+      <!-- Global Infra Zone: 虚拟卡 / eSIM / VPS / 域名 -->
+      <div class="surface-panel rounded-xl p-4 border-l-4 border-l-[#38bdf8] flex flex-col justify-between gap-3 md:col-span-2 xl:col-span-1">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded bg-[#38bdf8] text-[#090b0a] font-black text-xs shrink-0">出海基建专区</span>
+            <span class="text-xs text-[#c8c2b4] truncate">虚拟卡 · eSIM · VPS · 域名</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-infra-cat="虚拟卡" class="infra-quick-btn text-[11px] font-bold text-[#38bdf8] hover:text-[#b8ff2c] cursor-pointer">虚拟卡</button>
+            <span class="text-[#334237]">/</span>
+            <button type="button" data-infra-cat="eSIM" class="infra-quick-btn text-[11px] font-bold text-[#38bdf8] hover:text-[#b8ff2c] cursor-pointer">eSIM</button>
+            <span class="text-[#334237]">/</span>
+            <button type="button" data-infra-cat="VPS服务器" class="infra-quick-btn text-[11px] font-bold text-[#38bdf8] hover:text-[#b8ff2c] cursor-pointer">VPS</button>
+            <span class="text-[#334237]">/</span>
+            <button type="button" data-infra-cat="域名优惠" class="infra-quick-btn text-[11px] font-bold text-[#38bdf8] hover:text-[#b8ff2c] cursor-pointer">域名</button>
+          </div>
+        </div>
+        <div id="infraZoneTopCard" class="rounded-lg bg-[#0d100e] border border-[#242d27] p-3"></div>
+      </div>
+    </section>
+
+    <!-- MAIN NAVIGATION TABS + TRUST LEVEL SWITCHER -->
+    <section class="surface-panel rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 4 Main Feature Views -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="功能分区">
+        <button type="button" data-tab="feed" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>情报流</span>
+        </button>
+        <button type="button" data-tab="codes" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>口令墙</span>
+          <span id="badgeCodeCount" class="mono text-[11px] px-1.5 py-0.2 rounded bg-black/25">0</span>
+        </button>
+        <button type="button" data-tab="calendar" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+          <span>抢券日历</span>
+        </button>
+        <button type="button" data-tab="ledger" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+          <span>我的账本</span>
+          <span id="badgeLedgerCount" class="mono text-[11px] px-1.5 py-0.2 rounded bg-black/25">0</span>
+        </button>
+      </nav>
+
+      <!-- Top Trust Filter Switcher: 全部情报 / 可信来源 / 线报未验证 -->
+      <div id="trustSwitcherWrap" class="flex items-center gap-1 bg-[#090b0a] p-1 rounded-lg border border-[#242d27]">
+        <button type="button" data-trust="all" class="trust-btn px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer">全部情报</button>
+        <button type="button" data-trust="trusted" class="trust-btn px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer">可信来源</button>
+        <button type="button" data-trust="unverified" class="trust-btn px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer">线报未验证</button>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 1: 情报流 ================= -->
+    <section id="view-feed" class="space-y-3">
+      <!-- Search, Sort, Toggles, Watch Keywords -->
+      <div class="surface-panel rounded-xl p-3 space-y-3">
+        <div class="flex flex-col md:flex-row gap-2.5">
+          <!-- Search input -->
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-[#8f8a7e] absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="搜平台、工具、口令、优惠码（比如：虚拟卡、eSIM、VPS、域名、DeepSeek、国补、Epic）..."
+              class="w-full bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg pl-9 pr-9 py-2 text-xs sm:text-sm text-[#f4f0e6] placeholder-[#6e6a61]"
+            />
+            <button type="button" id="btnClearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8f8a7e] hover:text-[#f4f0e6] cursor-pointer">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Sort & Quick Toggles -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="sortSelect" class="bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-xs font-semibold text-[#f4f0e6] cursor-pointer">
+              <option value="heat">按热度排序（默认）</option>
+              <option value="expiring">即将过期优先</option>
+              <option value="savings">能省最多优先</option>
+            </select>
+
+            <button type="button" id="btnOnlyFav" class="px-3 py-2 rounded-lg text-xs font-bold border border-[#242d27] bg-[#090b0a] text-[#c8c2b4] hover:border-[#b8ff2c] flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="star" class="w-3.5 h-3.5"></i>
+              <span>只看收藏 (<span id="favCountBadge">0</span>)</span>
+            </button>
+
+            <button type="button" id="btnOnlyWatch" class="px-3 py-2 rounded-lg text-xs font-bold border border-[#242d27] bg-[#090b0a] text-[#c8c2b4] hover:border-[#b8ff2c] flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+              <span>只看关注命中 (<span id="watchHitCountBadge">0</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 11 Categories Bar -->
+        <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Watch Keywords Strip -->
+        <div class="pt-2 border-t border-[#202823] flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-[#8f8a7e] font-semibold flex items-center gap-1 shrink-0">
+            <i data-lucide="tag" class="w-3.5 h-3.5 text-[#b8ff2c]"></i>
+            <span>关注关键词：</span>
+          </span>
+          <div id="watchKeywordsList" class="flex flex-wrap items-center gap-1.5"></div>
+          <form id="watchKeywordForm" class="inline-flex items-center gap-1">
+            <input
+              id="watchKeywordInput"
+              type="text"
+              maxlength="16"
+              placeholder="+ 添加关注词"
+              class="w-28 sm:w-32 bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-md px-2 py-1 text-xs text-[#f4f0e6] placeholder-[#6e6a61]"
+            />
+            <button type="submit" class="px-2 py-1 rounded-md bg-[#242d27] hover:bg-[#b8ff2c] hover:text-[#090b0a] text-[#f4f0e6] font-bold text-xs cursor-pointer transition-colors">
+              关注
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Feed Result Meta -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#8f8a7e]">
+        <div>
+          当前展示 <strong id="feedShowingCount" class="mono text-[#f4f0e6]">0</strong> 条情报
+          <span id="feedActiveFilterText" class="ml-1 text-[#b8ff2c]"></span>
+        </div>
+        <button type="button" id="btnResetFilters" class="hidden text-[#b8ff2c] hover:underline font-semibold cursor-pointer">
+          重置全部筛选
+        </button>
+      </div>
+
+      <!-- Intel Cards Grid -->
+      <div id="intelGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+
+      <!-- Empty State -->
+      <div id="feedEmptyState" class="hidden surface-panel rounded-xl p-10 text-center space-y-2">
+        <div class="text-2xl">🔍</div>
+        <div class="text-sm font-bold text-[#f4f0e6]">当前筛选条件下没有匹配的情报</div>
+        <p class="text-xs text-[#8f8a7e]">可以切换「全部情报」、放宽分类或清空搜索词再看看。</p>
+        <button type="button" id="btnEmptyReset" class="mt-2 neon-btn px-4 py-2 rounded-lg text-xs cursor-pointer">显示全部情报</button>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: 口令墙 ================= -->
+    <section id="view-codes" class="hidden space-y-3">
+      <!-- Anti-Scam Banner -->
+      <div class="rounded-xl p-3.5 bg-[#ff9f1c]/12 border border-[#ff9f1c]/40 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-start gap-2.5">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-[#ff9f1c] shrink-0 mt-0.5"></i>
+          <div class="text-xs leading-relaxed">
+            <strong class="text-[#ff9f1c] text-sm">口令与邀请码防坑铁律：</strong>
+            <span class="text-[#f4f0e6]">所有官方邀请码、搜索口令都是免费公开的，<strong>千万不要花钱买码</strong>！标有「线报未验证」的口令随时可能调整，复制后请在对应 APP 内核实实际面额再下单。</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="codeWallGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ================= VIEW 3: 抢券日历 ================= -->
+    <section id="view-calendar" class="hidden space-y-3">
+      <div class="surface-panel rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold text-[#f4f0e6] flex items-center gap-2">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-[#b8ff2c]"></i>
+            <span>2026 年末 — 2027 年初抢券与限免作战日历</span>
+          </h2>
+          <p class="text-xs text-[#8f8a7e] mt-0.5">按北京时间排好队，一眼看清今天明天该蹲什么，点任意条目直接跳回情报详情。</p>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-md bg-[#b8ff2c]/15 text-[#b8ff2c] font-bold border border-[#b8ff2c]/30">
+          所有时间均为北京时间 (UTC+8)
+        </span>
+      </div>
+
+      <div id="calendarTimeline" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ================= VIEW 4: 我的账本 ================= -->
+    <section id="view-ledger" class="hidden space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <!-- Summary Card -->
+        <div class="lg:col-span-4 rounded-xl p-4 cream-paper flex flex-col justify-between gap-4">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#4a473f]">我的省钱战绩</div>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span class="text-lg font-black">¥</span>
+              <span id="ledgerTotalSaved" class="mono tabular-nums text-4xl font-black">0.00</span>
+            </div>
+            <div class="text-xs text-[#4a473f] mt-1">
+              累计已薅 <strong id="ledgerTotalCount" class="mono text-[#111513]">0</strong> 单
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnManualLedger" class="px-3.5 py-2 rounded-lg bg-[#111513] text-[#b8ff2c] text-xs font-bold hover:opacity-90 cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>手动记一笔</span>
+            </button>
+            <button type="button" id="btnExportLedger" class="px-3.5 py-2 rounded-lg bg-[#dfd9ca] text-[#111513] text-xs font-bold hover:bg-[#d2cbb8] cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>导出账本 JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="lg:col-span-8 surface-panel rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-[#f4f0e6]">按分类省钱分布</h3>
+            <span class="text-[11px] text-[#8f8a7e]">每标记一单自动更新</span>
+          </div>
+          <div id="ledgerBreakdown" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Ledger Table / List -->
+      <div class="surface-panel rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[#242d27] flex items-center justify-between">
+          <h3 class="text-sm font-bold text-[#f4f0e6]">已薅明细记录</h3>
+          <button type="button" id="btnClearLedger" class="hidden text-xs text-[#ff4d4f] hover:underline cursor-pointer">清空账本</button>
+        </div>
+        <div id="ledgerListWrap" class="divide-y divide-[#202823]"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-8 border-t border-[#1c231f] py-5 text-center text-[11px] text-[#6e6a61] px-4">
+    <p>24小时全网薅羊毛情报站 · 仅收纳真实可查的优惠与工具福利，不收广告软文与掺水教程。标有「线报未验证」的金额与口令请在平台内以实时页面为准。</p>
+  </footer>
+
+  <!-- MODAL: MARK AS CLAIMED / MANUAL LEDGER ENTRY -->
+  <div id="claimModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-[#151a17] border border-[#334237] p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="claimModalTitle" class="text-base font-extrabold text-[#f4f0e6]">记录一笔已薅战绩</h3>
+        <button type="button" id="btnCloseClaimModal" class="text-[#8f8a7e] hover:text-[#f4f0e6] cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="claimForm" class="space-y-3">
+        <input type="hidden" id="claimItemId" />
+        <div>
+          <label class="block text-xs text-[#c8c2b4] mb-1">项目名称</label>
+          <input id="claimTitleInput" type="text" required class="w-full bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-sm text-[#f4f0e6]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-[#c8c2b4] mb-1">平台</label>
+            <input id="claimPlatformInput" type="text" required class="w-full bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-sm text-[#f4f0e6]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#c8c2b4] mb-1">分类</label>
+            <select id="claimCategoryInput" class="w-full bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-sm text-[#f4f0e6]"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#c8c2b4] mb-1">实际省下金额（人民币 元，填 0 表示纯免费体验/待折算）</label>
+          <input id="claimAmountInput" type="number" min="0" step="0.01" required class="w-full mono bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-sm text-[#b8ff2c] font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#c8c2b4] mb-1">备注（可选，比如到期提醒日期）</label>
+          <input id="claimNoteInput" type="text" placeholder="例如：已设14天后取消自动续费提醒" class="w-full bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-xs text-[#f4f0e6]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelClaim" class="px-4 py-2 rounded-lg border border-[#242d27] text-xs font-bold text-[#c8c2b4] hover:text-[#f4f0e6] cursor-pointer">取消</button>
+          <button type="submit" class="neon-btn px-4 py-2 rounded-lg text-xs cursor-pointer">写入我的账本</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastEl" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-lg bg-[#f4f0e6] text-[#090b0a] text-xs font-extrabold shadow-xl border border-[#b8ff2c] flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#090b0a]"></span>
+      <span id="toastMsg">已复制</span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS & CATEGORIES (All 11 required categories)
+      // =========================================================================
+      const CATEGORIES = [
+        '全部',
+        'AI工具',
+        '海外工具',
+        '虚拟卡',
+        'eSIM',
+        'VPS服务器',
+        '域名优惠',
+        '电商大促',
+        '外卖餐饮',
+        '数码家电',
+        '银行支付',
+        '会员免费',
+        '游戏限免',
+        '话费充值',
+        '出行酒店',
+        '其他'
+      ];
+
+      const TRUST_RANK = {
+        '官网权威': 4,
+        '多源互证': 3,
+        '知名媒体': 2,
+        '线报未验证': 1
+      };
+
+      const STORAGE_KEYS = {
+        favorites: 'wool_station_favs_v1',
+        ledger: 'wool_station_ledger_v1',
+        watchKeywords: 'wool_station_watch_v1'
+      };
+
+      // Helper to compute future ISO timestamps relative to now so countdowns are always live & accurate
+      function hoursFromNow(hours) {
+        return new Date(Date.now() + hours * 3600 * 1000).toISOString();
+      }
+      function endOfTodayBeijing() {
+        const now = new Date();
+        // Shift to UTC+8 to find Beijing end-of-day
+        const bjMs = now.getTime() + 8 * 3600 * 1000;
+        const bjDate = new Date(bjMs);
+        bjDate.setUTCHours(23, 59, 59, 0);
+        let targetMs = bjDate.getTime() - 8 * 3600 * 1000;
+        if (targetMs - Date.now() < 1800 * 1000) {
+          targetMs += 24 * 3600 * 1000;
+        }
+        return new Date(targetMs).toISOString();
+      }
+
+      // =========================================================================
+      // 2. RAW INTELLIGENCE DATASET (Grounded in Dec 2026 live search results)
+      //    Includes 1 intentionally expired item & 1 duplicate item to prove
+      //    the automatic expiry cleaner and deduplicator work on boot & scan.
+      // =========================================================================
+      const RAW_SOURCES_POOL = [
+        // --- AI工具 (重点扩充) ---
+        {
+          id: 'ai-github-student',
+          dedupeKey: 'github-student-pack-2026',
+          sourceChannel: '官网直连',
+          platform: 'GitHub Education',
+          category: 'AI工具',
+          trustLevel: '多源互证',
+          mergedSources: 3,
+          heat: 99,
+          title: 'GitHub 学生大礼包：Copilot Student 免费 + Azure $100 + DigitalOcean $200 + JetBrains 全家桶',
+          savingsDisplay: '综合省超 ¥7,000',
+          savingsRmb: 7000,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '全球可用（含中国大陆高校）',
+            student: '必须：在校学生证/学信网/学校邮箱认证',
+            card: '免绑卡（Azure 学生版也免信用卡）',
+            autoRenew: '无自动续费，每年需重新核验在籍',
+            watermark: '无水印',
+            commercial: '仅限个人学习与非商业开发',
+            originalPrice: 'Copilot 原价 $10/月；全包总值超 $1,000'
+          },
+          steps: [
+            '登录 GitHub，进入 github.com/settings/education/benefits 点击 Start an application。',
+            '上传带清晰日期的在籍证明或学生证照片，等待约数天至 1 周审核。',
+            '通过后在 education.github.com/pack 逐项领取 Copilot Student、JetBrains 与云额度。'
+          ],
+          pitfall: '严禁一人注册多个 GitHub 账号重复申请，极易被直接拒审；审核通过后 Copilot Student 可能需要等 1–3 天才自动生效。',
+          expiresAt: null,
+          longTermLabel: '长期有效 · 每年复核在籍',
+          url: 'https://education.github.com/pack'
+        },
+        {
+          id: 'ai-github-student-dup',
+          dedupeKey: 'github-student-pack-2026', // Duplicate from secondary blog -> auto-deduped!
+          sourceChannel: '开源羊毛榜',
+          platform: 'GitHub Education',
+          category: 'AI工具',
+          trustLevel: '知名媒体',
+          mergedSources: 1,
+          heat: 85,
+          title: 'GitHub Student Developer Pack 学生免费领 Copilot 攻略',
+          savingsDisplay: '省约 ¥7,000',
+          savingsRmb: 7000,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: null,
+          steps: ['申请 GitHub 学生认证即可领取。'],
+          pitfall: '不要重复建小号。',
+          expiresAt: null,
+          longTermLabel: '长期有效',
+          url: 'https://qiita.com/shahin0809/items/25b397e206d07bf24f29'
+        },
+        {
+          id: 'ai-google-aistudio',
+          dedupeKey: 'google-ai-studio-free-api',
+          sourceChannel: '官网直连',
+          platform: 'Google AI Studio',
+          category: 'AI工具',
+          trustLevel: '官网权威',
+          mergedSources: 2,
+          heat: 96,
+          title: 'Gemini API 永久免费层：直接白嫖 Gemini Flash / Pro 每日免费调用额度',
+          savingsDisplay: '每月省约 ¥150+',
+          savingsRmb: 150,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '需海外网络环境',
+            student: '无需学生资格，普通账号即可',
+            card: '免绑卡，登录即生成 API Key',
+            autoRenew: '无自动续费，超额只限流不扣费',
+            watermark: '无水印',
+            commercial: '可做原型/轻应用；免费层输入可能用于模型改进',
+            originalPrice: 'Free Tier $0/月（按量付费才需绑卡）'
+          },
+          steps: [
+            '打开 Google AI Studio 或通过 OpenRouter 的 Google AI Studio 通道登录。',
+            '点击 Get API Key 一键创建免费密钥，无需绑定信用卡。',
+            '填进自己的聊天客户端、编程插件或自动化脚本即可开始调用。'
+          ],
+          pitfall: '免费层发送的对话内容可能会被官方用于改进产品，千万不要把公司机密、密码或隐私数据发进免费 API。',
+          expiresAt: null,
+          longTermLabel: '长期免费档 · 每日重置额度',
+          url: 'https://openrouter.ai/provider/google-ai-studio'
+        },
+        {
+          id: 'ai-siliconflow-invite',
+          dedupeKey: 'siliconflow-20m-token',
+          sourceChannel: '开源羊毛榜',
+          platform: '硅基流动 SiliconFlow',
+          category: 'AI工具',
+          trustLevel: '多源互证',
+          mergedSources: 2,
+          heat: 94,
+          title: '新用户通过邀请码注册送 2000 万 Token 免费额度（可直连 DeepSeek 等主流开源模型）',
+          savingsDisplay: '约省 ¥14–¥28',
+          savingsRmb: 20,
+          savingsUncertain: false,
+          code: '官网注册页填入好友邀请码（免费获取）',
+          codeType: '邀请码机制',
+          inviteMeta: {
+            newUserOnly: '仅限首次注册新用户',
+            deadline: '赠送额度通常有使用有效期，以控制台为准',
+            limit: '每个手机号/账号限领 1 次，邀请人也有阶梯上限'
+          },
+          restrictions: {
+            region: '中国大陆直连，无需翻墙',
+            student: '无需学生资格',
+            card: '免绑卡，手机号实名注册即可',
+            autoRenew: '无自动续费，用完即停',
+            watermark: '无水印',
+            commercial: '支持常规 API 调用与个人/开发接入',
+            originalPrice: '赠送余额约合 ¥14 起（人民币结算）'
+          },
+          steps: [
+            '在开源免费 API 汇总页或向身边已注册朋友要一个免费邀请码。',
+            '打开硅基流动官网注册新账号，在邀请码栏填进去完成验证。',
+            '进入控制台 API 密钥页生成 Key，直接接入 DeepSeek 等模型。'
+          ],
+          pitfall: '切勿付费买码！官方和开源社区的邀请码全部免费，花钱买码不仅纯属冤大头，还可能遇到黑号连坐封禁。',
+          expiresAt: null,
+          longTermLabel: '长期拉新活动 · 额度以官网实时为准',
+          url: 'https://github.com/guihuashaoxiang/FreeLLM-API-KeyHub'
+        },
+        {
+          id: 'ai-volcengine-ark',
+          dedupeKey: 'volcengine-ark-2m-daily',
+          sourceChannel: '官网直连',
+          platform: '火山方舟 / 阿里云百炼 / 腾讯混元',
+          category: 'AI工具',
+          trustLevel: '多源互证',
+          mergedSources: 2,
+          heat: 91,
+          title: '国内大厂 API 免费白嫖合集：火山每日 200 万 / 阿里云百炼 100 万永久 / 腾讯混元 100 万',
+          savingsDisplay: '省约 ¥200+',
+          savingsRmb: 200,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '中国大陆直连，速度快',
+            student: '无需学生资格，需实名认证',
+            card: '免绑信用卡，实名即可开通',
+            autoRenew: '无自动续费（注意别手误开按量后付费）',
+            watermark: '无水印',
+            commercial: '按各云厂商免费协议执行，可做开发测试',
+            originalPrice: '人民币计费，新客免费额度 ¥0'
+          },
+          steps: [
+            '分别登录火山方舟、阿里云百炼或腾讯云混元控制台，完成个人实名认证。',
+            '在「模型广场」找到带「免费额度」标记的模型点击开通。',
+            '开启「额度用尽自动停用」开关，避免超额产生欠费。'
+          ],
+          pitfall: '部分平台免费额度用完后会自动切到按量扣费，开通后务必先在后台关闭自动超额计费或设置 ¥0 预算告警。',
+          expiresAt: null,
+          longTermLabel: '长期免费额度 · 按平台规则发放',
+          url: 'https://cloud.tencent.com/developer/article/2626756'
+        },
+        {
+          id: 'ai-bolt-new',
+          dedupeKey: 'bolt-new-free-tier',
+          sourceChannel: '出海基建监控',
+          platform: 'Bolt.new',
+          category: 'AI工具',
+          trustLevel: '多源互证',
+          mergedSources: 2,
+          heat: 89,
+          title: 'AI 一句话生成全栈网页：免费版每天送 30 万 Token、每月 100 万 Token 含免费托管',
+          savingsDisplay: '月省约 ¥180',
+          savingsRmb: 180,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '需海外网络访问',
+            student: '无需学生资格',
+            card: '免绑卡，邮箱/GitHub 登录即用',
+            autoRenew: '无自动续费',
+            watermark: '有水印：免费部署的网站带 "Built with Bolt" 标识',
+            commercial: '适合个人原型，给客户交付不建议用免费水印版',
+            originalPrice: 'Pro 版原价 $25/月'
+          },
+          steps: [
+            '打开 Bolt.new，用邮箱或 GitHub 账号直接免费注册。',
+            '把需求一次写清楚再发送，避免碎步对话浪费每日 30 万 Token 上限。',
+            '生成满意后一键部署预览，或把代码导出到本地继续改。'
+          ],
+          pitfall: '每日硬上限 30 万 Token，大项目改 2–3 轮就会耗光；免费版单文件上传限 10MB，且对外页面会强制带官方角标。',
+          expiresAt: null,
+          longTermLabel: '长期免费档 · 每日/每月刷新',
+          url: 'https://www.kunalganglani.com/blog/free-vs-paid-vibe-coding-tools'
+        },
+        {
+          id: 'ai-windsurf-cursor',
+          dedupeKey: 'windsurf-cursor-14d-trial',
+          sourceChannel: '出海基建监控',
+          platform: 'Windsurf & Cursor',
+          category: 'AI工具',
+          trustLevel: '多源互证',
+          mergedSources: 3,
+          heat: 92,
+          title: 'AI 编程双雄白嫖攻略：Windsurf 免费无限 Tab 补全 + 双方均送 14 天 Pro 体验',
+          savingsDisplay: '省约 ¥145–¥290',
+          savingsRmb: 145,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '需海外网络稳定连接',
+            student: '无需学生资格',
+            card: 'Windsurf 14天试用免绑卡；Cursor 长期 Hobby 免卡',
+            autoRenew: '14天试用结束前留意取消，防止默认转付费',
+            watermark: '无水印',
+            commercial: '代码归开发者所有，可正常开发项目',
+            originalPrice: 'Windsurf Pro $15–$20/月；Cursor Pro $20/月'
+          },
+          steps: [
+            '日常写代码优先装 Windsurf 免费版，享受不限次数的 Tab 自动补全。',
+            '需要重度 Agent 写项目时，再分别错峰激活 14 天 Pro 试用期。',
+            '注册当天立刻在手机日历设好「第 12 天取消/检查账单」提醒。'
+          ],
+          pitfall: '不要同一天把 Cursor 和 Windsurf 的 14 天试用全开了，错峰白嫖能顶一个月；试用期千万别忘关自动续费。',
+          expiresAt: null,
+          longTermLabel: '长期新客试用 · 注册即算14天',
+          url: 'https://www.aideals.here/guides/free-ai-coding-tools-cursor-bolt-lovable-windsurf'
+        },
+
+        // --- 海外工具 (重点扩充) ---
+        {
+          id: 'os-oracle-free-vps',
+          dedupeKey: 'oracle-always-free-2026',
+          sourceChannel: '官网直连',
+          platform: 'Oracle Cloud (甲骨文云)',
+          category: 'VPS服务器',
+          trustLevel: '官网权威',
+          mergedSources: 2,
+          heat: 95,
+          title: '永久免费海外云服务器 Always Free + 30天体验金（2026最新规则：新号 2核 12GB ARM）',
+          savingsDisplay: '年省超 ¥1,200',
+          savingsRmb: 1200,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '需海外网络注册，严禁开代理填虚假地址',
+            student: '无需学生资格',
+            card: '必须绑定实体外币信用卡（Visa/Mastercard 预授权验证）',
+            autoRenew: '免费档不扣费；升级 PAYG 需严格控用量',
+            watermark: '无水印',
+            commercial: '可自建博客、个人服务与合规商用',
+            originalPrice: '永久免费 $0（同配云主机市价约 $15+/月）'
+          },
+          steps: [
+            '准备真实姓名、真实账单地址与支持外币的实体信用卡（拒收多数虚拟卡）。',
+            '访问 oracle.com/cloud/free 注册，选择离自己近或库存足的区域（如大阪/新加坡/圣何塞）。',
+            '创建实例时认准带「Always Free Eligible」绿色标识的机型。'
+          ],
+          pitfall: '2026年6月后新免费账号 ARM 免费额度已从 4核24G 下调为 2核12G（升级 PAYG 按量付费才保留 4核24G）；免费机长期闲置可能被回收。',
+          expiresAt: null,
+          longTermLabel: '长期政策 · 规则已按2026最新核对',
+          url: 'https://www.oracle.com/cloud/free/'
+        },
+        {
+          id: 'os-racknerd-vps',
+          dedupeKey: 'racknerd-11-usd-vps',
+          sourceChannel: '出海基建监控',
+          platform: 'RackNerd',
+          category: 'VPS服务器',
+          trustLevel: '知名媒体',
+          mergedSources: 1,
+          heat: 87,
+          title: '海外高性价比年付 VPS：2GB 内存 / 1核 / 30GB SSD / 2TB 月流量，约 $11/年',
+          savingsDisplay: '对比常规年省 ¥260+',
+          savingsRmb: 260,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '美国等多机房可选，全球可买',
+            student: '无需学生资格',
+            card: '支持信用卡/PayPal/支付宝等多种方式，无需强绑自动扣',
+            autoRenew: '手动续费可选，不强迫自动扣款',
+            watermark: '无水印',
+            commercial: '独立 Linux VPS，可正常建站与部署服务',
+            originalPrice: '促销价约 $11/年（约合 ¥80/年）'
+          },
+          steps: [
+            '通过评测汇总入口查看最新特价年付套餐页（别在官网首页原价买）。',
+            '机房优先挑洛杉矶等西海岸节点，延迟相对更低。',
+            '下单后在后台关闭自动续费，次年看情况决定是否续。'
+          ],
+          pitfall: '廉价促销 VPS 的性能属于够用型，别拿它跑高并发重计算；买前看清是否标注「同价续费」。',
+          expiresAt: hoursFromNow(140),
+          longTermLabel: null,
+          url: 'https://gauravtiwari.org/hetzner-vs-vultr-vs-racknerd/'
+        },
+        {
+          id: 'os-vercel-v0',
+          dedupeKey: 'vercel-v0-gateway-free',
+          sourceChannel: '官网直连',
+          platform: 'Vercel + v0 + AI Gateway',
+          category: '海外工具',
+          trustLevel: '官网权威',
+          mergedSources: 2,
+          heat: 90,
+          title: '个人建站免费三件套：Vercel Hobby 免费全球托管 + v0 每月 AI 画界面 + AI Gateway 月 $5 额度',
+          savingsDisplay: '月省约 ¥180',
+          savingsRmb: 180,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '全球 CDN 加速，控制台需海外网络更稳',
+            student: '无需学生资格',
+            card: '免绑卡，GitHub 一键登录',
+            autoRenew: '无自动续费',
+            watermark: '无水印',
+            commercial: '注意：Vercel Hobby 免费版仅限个人非商业项目',
+            originalPrice: 'Pro 版原价 $20/月 + AI Gateway 赠 $5/月'
+          },
+          steps: [
+            '用 GitHub 账号登录 Vercel，绑定自己的前端或 Next.js 仓库即可免费部署并自带 HTTPS。',
+            '打开 v0.dev 用每月免费额度生成高颜值 React/Tailwind 页面组件。',
+            '在 Vercel AI Gateway 中查看免费模型子集的每月 $5 免费额度。'
+          ],
+          pitfall: 'Vercel Hobby 条款明确禁止用于盈利性商业网站，一旦有营收必须升级 Pro（$20/月），否则有封停风险。',
+          expiresAt: null,
+          longTermLabel: '长期免费档 · 每月重置',
+          url: 'https://apidog.com/jp/blog/free-ai-api/'
+        },
+        {
+          id: 'os-lovable-free',
+          dedupeKey: 'lovable-5-daily-prompts',
+          sourceChannel: '出海基建监控',
+          platform: 'Lovable',
+          category: '海外工具',
+          trustLevel: '多源互证',
+          mergedSources: 2,
+          heat: 84,
+          title: 'Lovable 全栈 AI 建站：每天白嫖 5 次免费生成，支持一键同步导出到自己 GitHub',
+          savingsDisplay: '月省约 ¥145',
+          savingsRmb: 145,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '需海外网络访问',
+            student: '无需学生资格',
+            card: '免绑卡',
+            autoRenew: '无自动续费',
+            watermark: '导出源码后无水印',
+            commercial: '免费版项目默认公开，私密/商业项目需付费',
+            originalPrice: '免费档 $0（付费起步约 $20+/月）'
+          },
+          steps: [
+            '注册 Lovable 账号，每天领 5 次免费 Prompt 额度。',
+            '先在本地把页面结构、配色和功能清单整理成一段话，一次发给它最省次数。',
+            '生成后直接点 Export to GitHub，代码归自己所有。'
+          ],
+          pitfall: '免费版创建的项目默认是全网公开的（Public），千万别在里面写死 API Key 或隐私数据。',
+          expiresAt: null,
+          longTermLabel: '长期免费档 · 每日刷新5次',
+          url: 'https://www.aideals.here/guides/free-ai-coding-tools-cursor-bolt-lovable-windsurf'
+        },
+        {
+          id: 'os-appwrite-namecheap',
+          dedupeKey: 'appwrite-namecheap-edu',
+          sourceChannel: '官网直连',
+          platform: 'Appwrite + Namecheap',
+          category: '域名优惠',
+          trustLevel: '官网权威',
+          mergedSources: 2,
+          heat: 86,
+          title: '海外后端 + 域名免费薅：Appwrite Pro 等效版白嫖 6 个月（值 $240）+ .me 域名首年免费',
+          savingsDisplay: '合计省约 ¥1,800',
+          savingsRmb: 1800,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '全球可用',
+            student: '必须：需先通过 GitHub 学生包认证',
+            card: '免绑卡领取（Namecheap 免费域名带首年 SSL）',
+            autoRenew: '到期后不续费会停用，务必提前关续费或备份',
+            watermark: '无水印',
+            commercial: '教育版限个人学习与作品集项目',
+            originalPrice: 'Appwrite Pro $40/月 × 6个月；.me 域名约 $15/年'
+          },
+          steps: [
+            '先通过 GitHub Education 学生认证。',
+            '在学生包页面分别点击 Appwrite Education 与 Namecheap 专属领取入口。',
+            '兑换成功后，立刻在域名后台关闭次年自动续费。'
+          ],
+          pitfall: '.me 域名只有首年免费，第二年续费较贵（约 $18+），不想花钱一定要在第 11 个月前关掉续费。',
+          expiresAt: null,
+          longTermLabel: '长期学生福利 · 随在籍有效',
+          url: 'https://education.github.com/pack'
+        },
+
+        // --- 海外工具补充 ---
+        {
+          id: 'os-cloudflare-workers',
+          dedupeKey: 'cloudflare-workers-ai-free',
+          sourceChannel: '官网直连',
+          platform: 'Cloudflare Workers & AI',
+          category: '海外工具',
+          trustLevel: '官网权威',
+          mergedSources: 2,
+          heat: 91,
+          title: 'Cloudflare 永久免费全家桶：Pages/Workers 全球边缘托管 + Workers AI 每日免费推理额度',
+          savingsDisplay: '年省约 ¥600+',
+          savingsRmb: 600,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '全球边缘节点，中国大陆可直接访问控制台',
+            student: '无需学生资格',
+            card: '免绑卡即可开启免费档',
+            autoRenew: '无自动续费，超免费限额只报错不扣费',
+            watermark: '无水印',
+            commercial: '可商用，个人站点与轻量 API 绝佳底座',
+            originalPrice: 'Free Tier $0/月（付费档 $5/月起）'
+          },
+          steps: [
+            '注册 Cloudflare 免费账号，绑定自有域名或直接用免费二级域名。',
+            '在 Workers & Pages 部署静态网站或无服务器函数，享受全球 CDN + 免费 SSL。',
+            '需要跑轻量开源模型时，开启 Workers AI 每天白嫖免费推理 Neurons 额度。'
+          ],
+          pitfall: '免费版 Workers 单次 CPU 执行时间受限，适合写轻量接口、反代或静态博客，不要在上面跑重型长耗时任务。',
+          expiresAt: null,
+          longTermLabel: '长期免费档 · 每日重置',
+          url: 'https://apidog.com/jp/blog/free-ai-api/'
+        },
+
+        // --- 虚拟卡 ---
+        {
+          id: 'vcard-bybit-redotpay',
+          dedupeKey: 'vcard-ai-sub-2026',
+          sourceChannel: '出海基建监控',
+          platform: 'Bybit Card / RedotPay 等海外卡',
+          category: '虚拟卡',
+          trustLevel: '知名媒体',
+          mergedSources: 2,
+          heat: 93,
+          title: '订阅 ChatGPT / Claude / 海外 SaaS 虚拟卡实测：选合规 KYC 卡 + 关注 AI 返现活动',
+          savingsDisplay: '部分卡最高返 4%–10%',
+          savingsRmb: 140,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '需海外合规地区身份或护照 KYC，部分地区受限',
+            student: '无需学生资格，须年满 18 周岁实名认证',
+            card: '预付/加密借记模式，按需充值，严禁大额囤钱',
+            autoRenew: '无自动扣银行储蓄卡风险，但卡内留余额会被订阅扣款',
+            watermark: '不涉及（注意开卡费与约 1%–2% 货币转换费）',
+            commercial: '仅限个人合规海淘与软件订阅',
+            originalPrice: '开卡费视平台 $0–$10 不等，注意账单汇率差'
+          },
+          steps: [
+            '优先选口碑稳定、支持正规护照 KYC 的合规海外卡（如 Bybit Card / RedotPay 等），核对当前是否开放自己所在地区。',
+            '首次先小额充值 $5–$20 测试目标平台（OpenAI / Claude / Apple 美区）是否过风控。',
+            '订阅完不想续费的工具，直接在虚拟卡后台「冻结卡片」或设单笔限额，彻底防扣费。'
+          ],
+          pitfall: '2026年12月起 Claude 与部分海外 AI 平台对虚拟卡 BIN 段和 IP 一致性风控更严，拒付率升高！千万别在闲鱼/电报买来路不明的「免 KYC 黑卡」或找私人代充，极易钱卡两空且连带封 AI 账号。',
+          expiresAt: null,
+          longTermLabel: '长期工具指南 · 费率以发卡方为准',
+          url: 'https://payforgpt.com/en/claude-kyc-payment-risk-alternatives-2026'
+        },
+        {
+          id: 'vcard-rebate-unverified',
+          dedupeKey: 'vcard-ai-rebate-line-2026',
+          sourceChannel: '出海基建监控',
+          platform: '海外加密/虚拟卡返现',
+          category: '虚拟卡',
+          trustLevel: '线报未验证',
+          mergedSources: 1,
+          heat: 84,
+          title: '部分海外加密卡针对 ChatGPT Plus / Claude Pro 提供月度返现（最高约 $20/月，门槛需自查）',
+          savingsDisplay: '约省 ¥70–¥140/月 · 待确认',
+          savingsRmb: 0,
+          savingsUncertain: true,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '受发卡地区监管限制，中国大陆部分功能可能不可用',
+            student: '无需学生资格',
+            card: '需完成平台 KYC 并满足消费/质押等级门槛',
+            autoRenew: '返现活动按月/按期调整，随时可能缩水',
+            watermark: '留意充值手续费是否吃掉返现收益',
+            commercial: '限个人消费返现',
+            originalPrice: '以美元/USDT 结算，留意汇率与提现损耗'
+          },
+          steps: [
+            '先对照 2026 加密卡费率对比表，算清楚「开卡费 + 充值费 + 货转费」总成本。',
+            '确认自己符合对应卡种的返现等级要求（很多高返现要求高额消费或锁仓）。',
+            '在官方 App 内核实当月 AI 订阅返现规则仍有效后再开卡。'
+          ],
+          pitfall: '线报未验证：高返现往往附带高消费门槛或平台币锁仓波动风险，只为每月省十几美元去大额锁仓非常不划算，务必算清净收益！',
+          expiresAt: '2026-12-31T23:59:59+08:00',
+          longTermLabel: null,
+          url: 'https://www.shareuhack.com/ja/posts/2026-crypto-card-guide'
+        },
+
+        // --- eSIM ---
+        {
+          id: 'esim-eskimo-500mb',
+          dedupeKey: 'eskimo-free-500mb-esim',
+          sourceChannel: '出海基建监控',
+          platform: 'Eskimo Global eSIM',
+          category: 'eSIM',
+          trustLevel: '官网权威',
+          mergedSources: 2,
+          heat: 94,
+          title: 'Eskimo 官方免费送 500MB 全球流量 eSIM：覆盖 111+ 国家地区、免绑卡、流量永不过期',
+          savingsDisplay: '白嫖约 ¥35–¥50',
+          savingsRmb: 40,
+          savingsUncertain: false,
+          code: 'FREE500MB',
+          codeType: '官方注册优惠码',
+          inviteMeta: {
+            newUserOnly: '仅限新注册账号领取 500MB 免费体验',
+            deadline: '官方长期活动，领到后流量本身永不过期',
+            limit: '每台支持 eSIM 的设备/账号限领 1 次；邀友各送 500MB（上限 15GB）'
+          },
+          restrictions: {
+            region: '覆盖 111+ 国家/地区（出国旅游落地急救神器）',
+            student: '无需学生资格',
+            card: '完全免绑信用卡，0 元直接领',
+            autoRenew: '无自动扣费，流量用完自动断网不欠费',
+            watermark: '支持手机开热点分享；纯数据流量不含通话号码',
+            commercial: '个人出行联网用',
+            originalPrice: '官方免费试享 $0（正常全球流量约 $7+/GB）'
+          },
+          steps: [
+            '先确认自己的手机支持 eSIM（国行多数 iPhone 不支持，港版/外版/部分安卓支持）。',
+            '下载 Eskimo App 或访问官网注册新号，输入优惠码 FREE500MB。',
+            '按指引扫码安装 eSIM，出国落地打开数据漫游就能立刻联网查地图打车。'
+          ],
+          pitfall: '一定要先查自己手机是否支持 eSIM！国行常规版 iPhone 硬件不支持 eSIM，领了也扫不进去；此外不要付费买别人的邀请码，官网码 FREE500MB 免费公开。',
+          expiresAt: null,
+          longTermLabel: '官方长期福利 · 流量永不过期',
+          url: 'https://www.eskimo.travel/en/free-esim'
+        },
+
+        // --- VPS服务器补充 ---
+        {
+          id: 'vps-cloudcone-annual',
+          dedupeKey: 'cloudcone-recurring-vps-2026',
+          sourceChannel: '出海基建监控',
+          platform: 'CloudCone',
+          category: 'VPS服务器',
+          trustLevel: '知名媒体',
+          mergedSources: 1,
+          heat: 85,
+          title: 'CloudCone 年付特价 VPS（$14.24–$20.25/年同价续费，2核/1.25GB/30GB SSD/4TB流量）',
+          savingsDisplay: '年省约 ¥220+',
+          savingsRmb: 220,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '美国洛杉矶 MC 机房为主，全球可购',
+            student: '无需学生资格',
+            card: '先充值账户余额再开鸡，支持 PayPal/支付宝等',
+            autoRenew: '最大亮点：次年同价续费，不玩首年低价次年翻倍套路',
+            watermark: '无水印，独立 Root 权限',
+            commercial: '适合个人建站、测试环境、轻量挂机',
+            originalPrice: '特价约 $14.24–$20.25/年（约合 ¥103–¥146/年）'
+          },
+          steps: [
+            '注册 CloudCone 账号，先在 Billing 页面充入对应美元余额。',
+            '盯住官方特价活动链接（如周年/假日特价），别直接在普通页按月买。',
+            '开机后测一下 IP 连通性，不满意可在早期按规则更换或删机退回余额。'
+          ],
+          pitfall: '买廉价 VPS 一定要看清是否「同价续费（Recurring）」！像部分主机商首年 $6.49/月、次年涨到 $11.99/月（暴涨 85%），CloudCone 与 RackNerd 年付特价胜在续费不涨价。',
+          expiresAt: hoursFromNow(168),
+          longTermLabel: null,
+          url: 'https://vpsdex.com/en/activity/black-friday-vps-deals-timeline-2026/'
+        },
+
+        // --- 域名优惠 ---
+        {
+          id: 'domain-spaceship-cf',
+          dedupeKey: 'spaceship-cloudflare-com-2026',
+          sourceChannel: '出海基建监控',
+          platform: 'Spaceship & Cloudflare',
+          category: '域名优惠',
+          trustLevel: '多源互证',
+          mergedSources: 3,
+          heat: 92,
+          title: '2026 长期持域名最省钱双王：Spaceship .com 首年 $8.88 / 续费 $10.18；Cloudflare 零加价成本价',
+          savingsDisplay: '5年省约 ¥350+',
+          savingsRmb: 350,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: {
+            region: '全球可用，支持美元结算（Spaceship 支持支付宝）',
+            student: '无需学生资格',
+            card: 'Spaceship 支持支付宝/卡；Cloudflare 需外币卡或 PayPal',
+            autoRenew: '可自由关闭自动续费，续费不玩涨价套路',
+            watermark: '两家均永久免费赠送 WHOIS 隐私保护',
+            commercial: '标准 ICANN 域名，个人与企业商用皆可',
+            originalPrice: 'Spaceship 续费约 $10.18–$10.68/年；CF 约 $10.44–$11.17/年'
+          },
+          steps: [
+            '打算长期持有 3–5 年的 .com 域名，直接选 Spaceship 或 Cloudflare Registrar，别看首年 $1.99 的噱头。',
+            '如果要用第三方 DNS，选 Spaceship；如果本来就用 Cloudflare 托管解析，直接放 CF 最省心。',
+            '对比 5 年总价：Spaceship 约 $49.6–$52.2，比 GoDaddy（约 $115）直接省一半还多。'
+          ],
+          pitfall: '避坑提醒：Cloudflare Registrar 强制要求使用自家 DNS（不能改成别家 NS）；另外 2026 年 2 月 GoDaddy 修改了争议条款且续费高达 $22.99/年，强烈不建议踩坑。',
+          expiresAt: null,
+          longTermLabel: '长期低价 · 零续费暴涨套路',
+          url: 'https://dupple.com/learn/cheapest-domain-registrars'
+        },
+        {
+          id: 'domain-namecheap-dynadot-promo',
+          dedupeKey: 'namecheap-dynadot-year1-code',
+          sourceChannel: '出海基建监控',
+          platform: 'Namecheap / Dynadot',
+          category: '域名优惠',
+          trustLevel: '知名媒体',
+          mergedSources: 2,
+          heat: 85,
+          title: '短期项目/首年注册神码：Namecheap 新客 .com 首年 $6.48；Dynadot 首年 $8.99',
+          savingsDisplay: '首年省约 ¥35–¥70',
+          savingsRmb: 50,
+          savingsUncertain: false,
+          code: 'NEWCOM648 / 899COM',
+          codeType: '官方首年优惠码',
+          inviteMeta: null,
+          restrictions: {
+            region: '全球可用，免备案',
+            student: '无需学生资格',
+            card: '支持外币卡/PayPal（Dynadot 支持支付宝）',
+            autoRenew: '默认可能开启自动续费，注册完立刻手动关闭',
+            watermark: '均含免费 WHOIS 隐私保护',
+            commercial: '正常商业/个人建站可用',
+            originalPrice: 'Namecheap 首年 $6.48（续费 $18.48+）；Dynadot 首年 $8.99（续费约 $11.62）'
+          },
+          steps: [
+            '只需用一年的测试/活动域名，在 Namecheap 新客结账填 NEWCOM648 享 $6.48 首年价。',
+            '或者在 Dynadot 结账填 899COM 享 $8.99 首年价（且 Dynadot 续费也便宜）。',
+            '结账时看清是否另加 $0.20 ICANN 费用，买完第一时间关闭自动续费。'
+          ],
+          pitfall: 'Namecheap 优惠码 NEWCOM648 每个新客/家庭限用 1 个域名，而且第二年续费会暴涨到 $18.48–$19.98！如果打算续费，记得满 60 天后转出到 Spaceship 或 Cloudflare。',
+          expiresAt: '2026-12-31T23:59:59+08:00',
+          longTermLabel: null,
+          url: 'https://dupple.com/learn/cheapest-domain-registrars'
+        },
+
+        // --- 游戏限免 ---
+        {
+          id: 'game-epic-holiday',
+          dedupeKey: 'epic-holiday-2026-daily',
+          sourceChannel: '游戏商店监控',
+          platform: 'Epic Games Store',
+          category: '游戏限免',
+          trustLevel: '多源互证',
+          mergedSources: 3,
+          heat: 98,
+          title: 'Epic 圣诞假日每日神秘游戏白嫖！12/18 起每天 0 点换新（含《沙石镇时光》等大作）',
+          savingsDisplay: '单款省 ¥80–¥200',
+          savingsRmb: 150,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '每天北京时间 00:00 后打开 Epic 客户端或网页商店，滑到「免费游戏」栏。',
+            '点进今日神秘游戏，点击「获取」完成 0 元结算即永久入库。',
+            '活动一直持续到 2027 年 1 月 8 日，每天只需花 10 秒钟。'
+          ],
+          pitfall: '12月18日之后是「24小时日替」而不是以往的一周一次！忘领一天就永久错过；另外这几天买旧游戏前先忍忍，小心刚买完明天就白送。',
+          expiresAt: endOfTodayBeijing(),
+          longTermLabel: null,
+          url: 'https://beebom.com/epic-games-holiday-free-games-2026/'
+        },
+        {
+          id: 'game-steam-winter',
+          dedupeKey: 'steam-winter-sale-2026',
+          sourceChannel: '游戏商店监控',
+          platform: 'Steam',
+          category: '游戏限免',
+          trustLevel: '多源互证',
+          mergedSources: 2,
+          heat: 93,
+          title: 'Steam 2026 冬季特卖正式开抢（12/18 02:00 – 1/5 02:00）：全场史低 + 免费冬季贴纸',
+          savingsDisplay: '大作 1–5 折',
+          savingsRmb: 120,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '打开 Steam 商店首页，逛「探索队列」每天免费领冬季活动贴纸/集换式卡牌。',
+            '打开愿望单按折扣排序，对照历史最低价再入手。',
+            '如果同款游戏在 Epic 也有卖，先比对 Epic 折后价与 5% 返利再下单。'
+          ],
+          pitfall: '冬季特卖期间 Epic 正同步每天送神秘大作，强烈建议先买近年的新游，老游戏等 1 月 1 日 Epic 送完再补票。',
+          expiresAt: '2027-01-05T02:00:00+08:00',
+          longTermLabel: null,
+          url: 'https://nantoka-game.com/epic-games-holiday-sale-2026-guide/'
+        },
+
+        // --- 数码家电 ---
+        {
+          id: 'digital-jd-guobu',
+          dedupeKey: 'jd-guobu-4th-2026',
+          sourceChannel: '国内大促监控',
+          platform: '京东',
+          category: '数码家电',
+          trustLevel: '知名媒体',
+          mergedSources: 2,
+          heat: 97,
+          title: '2026 第四批国补 + 双旦礼遇季：家电最高补 1500 元，手机/平板/电脑最高补 500 元',
+          savingsDisplay: '最高省 ¥1,500',
+          savingsRmb: 1500,
+          savingsUncertain: false,
+          code: '国补588 / 家电588 / 数码588',
+          codeType: '京东APP搜索口令',
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '打开京东 APP，顶部搜索框直接搜「国补588」查本省补贴资格和剩余额度。',
+            '买手机平板搜「数码588」或「苹果588」，买大家电搜「家电588」，买电脑搜「电脑588」。',
+            '领完资格后在结算页看清楚国补立减是否生效，再叠加支付优惠。'
+          ],
+          pitfall: '数码单件超过 6000 元、家电不满足一级/二级能效标准都享受不到国补；同品类一年一般只能领一次，且部分机型国补和学生优惠不能叠加，下单前比一下哪个更便宜。',
+          expiresAt: '2026-12-31T23:59:59+08:00',
+          longTermLabel: null,
+          url: 'https://m.sohu.com/a/1111014164_120815119?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334'
+        },
+
+        // --- 银行支付 ---
+        {
+          id: 'bank-unionpay-anhui',
+          dedupeKey: 'unionpay-huidong-2026',
+          sourceChannel: '银行支付线报',
+          platform: '云闪付',
+          category: '银行支付',
+          trustLevel: '知名媒体',
+          mergedSources: 1,
+          heat: 88,
+          title: '云闪付「徽动消费」商超/餐饮/住宿消费券：满50减10 / 满100减20 / 满300减60（每日可抢）',
+          savingsDisplay: '单张最高省 ¥60',
+          savingsRmb: 60,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '打开云闪付 APP，开启定位并搜索「徽动消费·惠享经开」进入领券专区。',
+            '按需领取商超、餐饮或住宿满减券（每品类每天限领 1 张）。',
+            '当天去参与活动的实体商户用云闪付付款自动抵扣。'
+          ],
+          pitfall: '仅限活动指定区域与参与商户核销；券领取后「当日有效」，晚上过期自动作废（好在不占名额，第二天还能继续抢）。',
+          expiresAt: endOfTodayBeijing(),
+          longTermLabel: null,
+          url: 'https://feng.ifeng.com/c/8ytovEdJ9wK'
+        },
+        {
+          id: 'bank-alipay-pengyou',
+          dedupeKey: 'alipay-pengyou-dec-2026',
+          sourceChannel: '银行支付线报',
+          platform: '支付宝',
+          category: '银行支付',
+          trustLevel: '线报未验证',
+          mergedSources: 1,
+          heat: 83,
+          title: '支付宝「疯狂碰友节」每日合成美食领碰一下支付券（线报反馈首合成约得 2 元）',
+          savingsDisplay: '约 ¥2 · 待平台确认',
+          savingsRmb: 0, // Unverified -> excluded from verified total
+          savingsUncertain: true,
+          code: '支付宝搜：疯狂碰友节',
+          codeType: 'APP内搜索词',
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '打开支付宝 APP 搜索「疯狂碰友节」进入合成美食活动页。',
+            '完成首次简单合成任务，查看系统实际弹出的支付券面额。',
+            '在线下支持「支付宝碰一下」的便利店/餐饮店结账抵扣。'
+          ],
+          pitfall: '属于社区线报未验证活动，具体能领到几元、是否限满减门槛均因人而异，务必在支付宝活动页内确认后再决定刷不刷。',
+          expiresAt: '2026-12-31T23:59:59+08:00',
+          longTermLabel: null,
+          url: 'https://yyok.cc/haoyangmao/'
+        },
+
+        // --- 会员免费 ---
+        {
+          id: 'vip-epic-extras-1password',
+          dedupeKey: 'epic-extras-nitro-2026',
+          sourceChannel: '游戏商店监控',
+          platform: 'Epic Extras & 1Password',
+          category: '会员免费',
+          trustLevel: '多源互证',
+          mergedSources: 2,
+          heat: 86,
+          title: 'Epic 假日免费领「Epic Extras」合作福利（含 Discord Nitro 试用）+ 学生白嫖 1Password 一年',
+          savingsDisplay: '省约 ¥180–¥260',
+          savingsRmb: 180,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '在 Epic Games Store 搜索「Epic Extras」列表页，找到合作免费礼包 0 元领取。',
+            '如果你是在校学生，可在 GitHub 学生包里顺手领 1Password 含开发者工具 1 年免费。',
+            '兑换 Discord Nitro 等会员试用后，第一时间进账号设置取消自动续费。'
+          ],
+          pitfall: 'Discord Nitro 试用通常要求绑定外币卡/PayPal，且到期会自动按原价续费！领完立刻取消订阅，权益仍会保留到试用结束。',
+          expiresAt: '2027-01-08T00:00:00+08:00',
+          longTermLabel: null,
+          url: 'https://nantoka-game.com/epic-games-holiday-sale-2026-guide/'
+        },
+
+        // --- 外卖餐饮 ---
+        {
+          id: 'food-jd-waimai',
+          dedupeKey: 'jd-waimai-588-dec',
+          sourceChannel: '国内大促监控',
+          platform: '京东外卖',
+          category: '外卖餐饮',
+          trustLevel: '线报未验证',
+          mergedSources: 1,
+          heat: 82,
+          title: '京东外卖日常满减红包入口（搜口令直达，适合午晚饭点餐前先领一张）',
+          savingsDisplay: '面额随机 · 平台内确认',
+          savingsRmb: 0,
+          savingsUncertain: true,
+          code: '外卖588',
+          codeType: '京东APP搜索口令',
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '点餐前打开京东 APP，顶部搜索框输入「外卖588」。',
+            '领取页面展示的当日可用外卖满减券。',
+            '结算时和美团/饿了么对比最终到手价，哪边便宜下哪边。'
+          ],
+          pitfall: '此类搜索口令属于线报汇总，红包面额、适用城市和起送门槛每天都可能变，别盲目凑单，以实际结算页为准。',
+          expiresAt: '2026-12-31T23:59:59+08:00',
+          longTermLabel: null,
+          url: 'https://m.sohu.com/a/1111014164_120815119?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334'
+        },
+
+        // --- 电商大促 ---
+        {
+          id: 'ecom-jd-tejia',
+          dedupeKey: 'jd-tejia-7day-dec',
+          sourceChannel: '国内大促监控',
+          platform: '京东特价版',
+          category: '电商大促',
+          trustLevel: '线报未验证',
+          mergedSources: 1,
+          heat: 72,
+          title: '京东特价版「好礼来」连续签到 7 天活动（线报反馈约 2–3 元，任务略繁琐）',
+          savingsDisplay: '约 ¥2–¥3 · 待平台确认',
+          savingsRmb: 0,
+          savingsUncertain: true,
+          code: null,
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '打开京东特价版 APP 找到「好礼来」签到入口。',
+            '先看清楚第 5–7 天的任务要求，觉得能接受再开始连签。',
+            '12 月 31 日前完成本轮周期后及时兑换红包。'
+          ],
+          pitfall: '线报明确提醒该活动后期任务难度偏高，如果中途断签或完不成任务容易白忙活，时间宝贵的建议跳过。',
+          expiresAt: '2026-12-31T23:59:59+08:00',
+          longTermLabel: null,
+          url: 'https://yyok.cc/haoyangmao/'
+        },
+
+        // --- 话费充值 ---
+        {
+          id: 'tel-cmcc-dec',
+          dedupeKey: 'cmcc-2026-year-end',
+          sourceChannel: '银行支付线报',
+          platform: '中国移动',
+          category: '话费充值',
+          trustLevel: '线报未验证',
+          mergedSources: 1,
+          heat: 79,
+          title: '中国移动年末双福利：年度通信人设答 5 题抽话费流量 + 回馈七日礼（部分号可领 7 张 0.39 元券）',
+          savingsDisplay: '约 ¥2.73+ · 非必中',
+          savingsRmb: 0,
+          savingsUncertain: true,
+          code: '中国移动APP搜：年度通信人设',
+          codeType: 'APP内搜索词',
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '打开中国移动 APP，搜索「年度通信人设」随便答完 5 道题抽奖（对错都有机会）。',
+            '顺手搜「用户回馈话费七日礼」，看自己账号是否有资格领 7 张 0.39 元无门槛话费券。',
+            '领到的话费券注意有效期，及时充话费抵扣。'
+          ],
+          pitfall: '线报实测并非 100% 必中，部分特邀地区或套餐用户才能领满七日礼；通信人设截止 2027-01-25，七日礼截止 12 月 31 日。',
+          expiresAt: '2026-12-31T23:59:59+08:00',
+          longTermLabel: null,
+          url: 'https://yyok.cc/haoyangmao/'
+        },
+        {
+          id: 'tel-telecom-7day',
+          dedupeKey: 'telecom-7day-2rmb',
+          sourceChannel: '银行支付线报',
+          platform: '中国电信',
+          category: '话费充值',
+          trustLevel: '线报未验证',
+          mergedSources: 1,
+          heat: 76,
+          title: '中国电信连续签到 7 天领 2 元话费（限量发放，先到先得）',
+          savingsDisplay: '约 ¥2 · 限量待确认',
+          savingsRmb: 0,
+          savingsUncertain: true,
+          code: null,
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '打开中国电信 APP 进入年底签到活动页。',
+            '每天花 3 秒点一下签到，连续满 7 天即可兑换 2 元话费。',
+            '活动 12 月 30 日截止，越早签越不容易被抢光。'
+          ],
+          pitfall: '奖品份额有限，领完即止；务必先在电信 APP 页面里确认当前还有剩余库存再坚持打卡。',
+          expiresAt: '2026-12-30T23:59:59+08:00',
+          longTermLabel: null,
+          url: 'https://yyok.cc/haoyangmao/'
+        },
+
+        // --- 出行酒店 ---
+        {
+          id: 'travel-fliggy-hotel',
+          dedupeKey: 'fliggy-hotel-codes-2026',
+          sourceChannel: '国内大促监控',
+          platform: '飞猪 / 淘宝',
+          category: '出行酒店',
+          trustLevel: '线报未验证',
+          mergedSources: 1,
+          heat: 81,
+          title: '飞猪订酒店隐藏领券入口：搜口令领酒店神券与日常福利（出差/元旦出行前必领）',
+          savingsDisplay: '约省 ¥20–¥80 · 待确认',
+          savingsRmb: 0,
+          savingsUncertain: true,
+          code: '福气红包80880 / 红包福利99299',
+          codeType: '淘宝APP搜索口令',
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '打开淘宝 APP 搜索「福气红包80880」（酒店神券）或「红包福利99299」（飞猪日常入口）。',
+            '两个入口分属不同活动，点进去看哪张券门槛低、减得多就用哪张。',
+            '下单顺序：企业协议价/会员价 → 平台券 → 店铺券 → 银行卡支付立减，只盯最终到手价。'
+          ],
+          pitfall: '同类型平台券不能叠加使用，领一屏也只生效一张；搜索入口会随大促动态调整，实际面额以页面展示为准。',
+          expiresAt: '2027-01-03T23:59:59+08:00',
+          longTermLabel: null,
+          url: 'https://weibo.com/ttarticle/x/m/geoshow/id/2309405366916125950029?domain=local'
+        },
+
+        // --- 其他 ---
+        {
+          id: 'other-waqu-dialect',
+          dedupeKey: 'alipay-waqu-dialect-2026',
+          sourceChannel: '银行支付线报',
+          platform: '支付宝 · 哇趣小程序',
+          category: '其他',
+          trustLevel: '线报未验证',
+          mergedSources: 1,
+          heat: 70,
+          title: '闲时小羊毛：录制家乡方言每条约奖 0.2 元，帮质检每条约 0.1 元',
+          savingsDisplay: '按条计费 · 待实测',
+          savingsRmb: 0,
+          savingsUncertain: true,
+          code: '支付宝搜：哇趣',
+          codeType: '小程序名称',
+          inviteMeta: null,
+          restrictions: null,
+          steps: [
+            '打开支付宝搜索进入「哇趣」小程序，找到录制乡音/方言任务。',
+            '在安静环境下按提示用家乡话读句子，也可选择做质检任务。',
+            '审核通过后按实际到账规则提现或入账。'
+          ],
+          pitfall: '属于零碎时间小任务，需审核通过才结算且单价可能随时调整，别指望靠这个赚大钱，顺手玩玩即可。',
+          expiresAt: null,
+          longTermLabel: '长期任务 · 结算以小程序为准',
+          url: 'https://yyok.cc/haoyangmao/'
+        },
+
+        // --- INTENTIONALLY EXPIRED ITEM (Proves Auto-Expiry Cleaner) ---
+        {
+          id: 'expired-demo-double12',
+          dedupeKey: 'jd-tb-double12-main-2026',
+          sourceChannel: '国内大促监控',
+          platform: '淘宝 / 京东',
+          category: '电商大促',
+          trustLevel: '知名媒体',
+          mergedSources: 1,
+          heat: 90,
+          title: '2026 双十二主活动跨店满减（已于 12 月 14 日 23:59 结束）',
+          savingsDisplay: '满减',
+          savingsRmb: 100,
+          savingsUncertain: false,
+          code: null,
+          inviteMeta: null,
+          restrictions: null,
+          steps: ['已过期'],
+          pitfall: '已过期',
+          expiresAt: '2026-12-14T23:59:59+08:00',
+          longTermLabel: null,
+          url: 'https://m.sohu.com/a/1111014164_120815119'
+        }
+      ];
+
+      // =========================================================================
+      // 3. CALENDAR SCHEDULE DATA (Dec 2026 – Jan 2027)
+      // =========================================================================
+      const CALENDAR_EVENTS = [
+        {
+          date: '今日 12月18日',
+          time: '00:00 & 02:00',
+          tag: '今日必蹲',
+          urgent: true,
+          title: 'Epic 每日神秘限免开启日更 + Steam 2026 冬促开幕',
+          desc: 'Epic 从今天起改为每 24 小时换一款免费游戏（00:00 刷新）；Steam 冬季特卖 02:00 同步开卖。',
+          targetId: 'game-epic-holiday'
+        },
+        {
+          date: '每日循环',
+          time: '00:00 – 23:59',
+          tag: '当日有效',
+          urgent: true,
+          title: '云闪付商超/餐饮/住宿消费券每日开抢',
+          desc: '满50减10至满300减60，每天限领1张，当天不用自动过期，次日可再抢。',
+          targetId: 'bank-unionpay-anhui'
+        },
+        {
+          date: '12月19日 – 12月31日',
+          time: '每晚 00:00',
+          tag: '连送14天',
+          urgent: false,
+          title: 'Epic 圣诞神秘游戏连续日更（定好闹钟别漏领）',
+          desc: '连续两周每天送一款永久入库游戏，建议睡前顺手 10 秒点一下入库。',
+          targetId: 'game-epic-holiday'
+        },
+        {
+          date: '12月30日 截止',
+          time: '23:59 前',
+          tag: '话费截止',
+          urgent: false,
+          title: '中国电信连签 7 天领 2 元话费截止',
+          desc: '名额有限先到先得，想拿的至少提前 7 天开签。',
+          targetId: 'tel-telecom-7day'
+        },
+        {
+          date: '12月31日 截止',
+          time: '23:59 前',
+          tag: '年末收官',
+          urgent: false,
+          title: '京东第四批国补 / 移动七日礼 / 支付宝碰友节年末节点',
+          desc: '2026 年末多波国补与平台年底活动收尾，买家电数码的别拖到最后一小时。',
+          targetId: 'digital-jd-guobu'
+        },
+        {
+          date: '2027年1月5日 – 1月8日',
+          time: '00:00 / 02:00',
+          tag: '跨年收尾',
+          urgent: false,
+          title: 'Steam 冬促收官（1/5）& Epic 假日特卖与 Extras 截止（1/8）',
+          desc: '等 Epic 神秘游戏全送完，再在 1 月 1–5 日补买没送到的 Steam 愿望单旧作最划算。',
+          targetId: 'game-steam-winter'
+        }
+      ];
+
+      // =========================================================================
+      // 4. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        activeTab: 'feed',           // 'feed' | 'codes' | 'calendar' | 'ledger'
+        trustFilter: 'all',          // 'all' | 'trusted' | 'unverified'
+        category: '全部',
+        sortBy: 'heat',              // 'heat' | 'expiring' | 'savings'
+        searchQuery: '',
+        onlyFavorites: false,
+        onlyWatchHits: false,
+        items: [],                   // Clean, deduped, non-expired items
+        stats: {
+          expiredCleaned: 0,
+          dedupedCount: 0
+        },
+        favorites: new Set(),
+        ledger: [],                  // { id, itemId, title, platform, category, amount, note, claimedAt }
+        watchKeywords: ['DeepSeek', 'eSIM', 'VPS', '国补', 'Epic', '学生'],
+        nextScanSeconds: 7200,       // 2 hours = 7200s
+        isScanning: false,
+        lastScanSources: []
+      };
+
+      // Load persisted state safely
+      function loadPersistedState() {
+        try {
+          const favRaw = localStorage.getItem(STORAGE_KEYS.favorites);
+          if (favRaw) {
+            const arr = JSON.parse(favRaw);
+            if (Array.isArray(arr)) state.favorites = new Set(arr);
+          }
+          const ledgerRaw = localStorage.getItem(STORAGE_KEYS.ledger);
+          if (ledgerRaw) {
+            const arr = JSON.parse(ledgerRaw);
+            if (Array.isArray(arr)) state.ledger = arr;
+          }
+          const watchRaw = localStorage.getItem(STORAGE_KEYS.watchKeywords);
+          if (watchRaw) {
+            const arr = JSON.parse(watchRaw);
+            if (Array.isArray(arr) && arr.length > 0) state.watchKeywords = arr;
+          }
+        } catch (e) {
+          // Ignore storage restrictions in sandbox
+        }
+      }
+
+      function savePersistedState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify([...state.favorites]));
+          localStorage.setItem(STORAGE_KEYS.ledger, JSON.stringify(state.ledger));
+          localStorage.setItem(STORAGE_KEYS.watchKeywords, JSON.stringify(state.watchKeywords));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      // =========================================================================
+      // 5. ENGINE: AUTO-CLEAN EXPIRED & AUTO-DEDUPE (PRIORITIZING OFFICIAL)
+      // =========================================================================
+      function processRawPool(rawList, existingItems, failedChannels = new Set()) {
+        const nowMs = Date.now();
+        let expiredCount = 0;
+        let dedupedCount = 0;
+
+        // If a channel failed during scan, preserve existing items from that channel!
+        const preservedFromFailed = existingItems.filter(it => failedChannels.has(it.sourceChannel));
+        const freshFromHealthy = rawList.filter(it => !failedChannels.has(it.sourceChannel));
+        const combined = [...preservedFromFailed, ...freshFromHealthy];
+
+        const byKey = new Map();
+        for (const raw of combined) {
+          // 1) Auto-clean expired
+          if (raw.expiresAt) {
+            const expMs = new Date(raw.expiresAt).getTime();
+            if (!Number.isNaN(expMs) && expMs <= nowMs) {
+              expiredCount++;
+              continue;
+            }
+          }
+          // 2) Auto-dedupe by dedupeKey, preferring higher trust rank (官网权威 > 多源互证 > 知名媒体 > 线报未验证)
+          const key = raw.dedupeKey || raw.id;
+          if (!byKey.has(key)) {
+            byKey.set(key, { ...raw });
+          } else {
+            dedupedCount++;
+            const prev = byKey.get(key);
+            const prevRank = TRUST_RANK[prev.trustLevel] || 0;
+            const currRank = TRUST_RANK[raw.trustLevel] || 0;
+            const winner = currRank > prevRank ? { ...raw } : { ...prev };
+            winner.mergedSources = Math.max(prev.mergedSources || 1, raw.mergedSources || 1) + 1;
+            if (winner.trustLevel !== '官网权威') {
+              winner.trustLevel = '多源互证';
+            }
+            byKey.set(key, winner);
+          }
+        }
+
+        return {
+          items: Array.from(byKey.values()),
+          expiredCount,
+          dedupedCount
+        };
+      }
+
+      // =========================================================================
+      // 6. HELPERS: TIME, COPY, MATCHING, TOAST
+      // =========================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toastEl');
+        const msgEl = document.getElementById('toastMsg');
+        if (!el || !msgEl) return;
+        msgEl.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      function copyText(text, label = '口令') {
+        const doFallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast(`已复制${label}：${text}`);
+          } catch (e) {
+            showToast('复制失败，请手动选中复制');
+          }
+          document.body.removeChild(ta);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(`已复制${label}：${text}`);
+          }).catch(doFallback);
+        } else {
+          doFallback();
+        }
+      }
+
+      function formatCountdown(expiresAt) {
+        if (!expiresAt) return { text: '', urgent: false, expired: false, msLeft: Infinity };
+        const msLeft = new Date(expiresAt).getTime() - Date.now();
+        if (msLeft <= 0) return { text: '已过期', urgent: true, expired: true, msLeft: 0 };
+        const totalSec = Math.floor(msLeft / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hrs = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const pad = n => String(n).padStart(2, '0');
+        const urgent = msLeft <= 24 * 3600 * 1000;
+        if (days > 0) {
+          return { text: `剩 ${days}天 ${pad(hrs)}:${pad(mins)}:${pad(secs)}`, urgent, expired: false, msLeft };
+        }
+        return { text: `急！剩 ${pad(hrs)}:${pad(mins)}:${pad(secs)}`, urgent: true, expired: false, msLeft };
+      }
+
+      function getMatchedKeywords(item) {
+        if (!state.watchKeywords.length) return [];
+        const blob = [
+          item.platform,
+          item.category,
+          item.title,
+          item.code || '',
+          item.pitfall || '',
+          ...(item.steps || [])
+        ].join(' ').toLowerCase();
+        return state.watchKeywords.filter(kw => kw.trim() && blob.includes(kw.trim().toLowerCase()));
+      }
+
+      function isItemClaimed(itemId) {
+        return state.ledger.some(entry => entry.itemId === itemId);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function trustBadgeHtml(level, mergedSources) {
+        let cls = '';
+        let icon = '';
+        if (level === '官网权威') {
+          cls = 'bg-[#38bdf8]/15 text-[#38bdf8] border-[#38bdf8]/40';
+          icon = 'badge-check';
+        } else if (level === '多源互证') {
+          cls = 'bg-[#b8ff2c]/15 text-[#b8ff2c] border-[#b8ff2c]/40';
+          icon = 'check-check';
+        } else if (level === '知名媒体') {
+          cls = 'bg-[#f4f0e6]/15 text-[#f4f0e6] border-[#f4f0e6]/30';
+          icon = 'newspaper';
+        } else {
+          cls = 'bg-[#ff9f1c]/15 text-[#ff9f1c] border-[#ff9f1c]/40';
+          icon = 'alert-circle';
+        }
+        const mergedTag = (mergedSources && mergedSources > 1)
+          ? `<span class="opacity-80 ml-1">· 已合${mergedSources}源</span>`
+          : '';
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold border ${cls}">
+          <i data-lucide="${icon}" class="w-3 h-3"></i>${escapeHtml(level)}${mergedTag}
+        </span>`;
+      }
+
+      // =========================================================================
+      // 7. RENDER: DASHBOARD KPI, WOOL INDEX, TICKER, SPOTLIGHT ZONES
+      // =========================================================================
+      function renderDashboard() {
+        const items = state.items;
+        const totalOnline = items.length;
+        const trustedCount = items.filter(i => i.trustLevel !== '线报未验证').length;
+        const unverifiedCount = items.filter(i => i.trustLevel === '线报未验证').length;
+        const expiring24h = items.filter(i => i.expiresAt && formatCountdown(i.expiresAt).urgent).length;
+        const totalSavings = items.reduce((acc, i) => acc + (i.savingsUncertain ? 0 : (i.savingsRmb || 0)), 0);
+
+        const ledgerTotalCount = state.ledger.length;
+        const ledgerTotalRmb = state.ledger.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+
+        // Wool Index calculation (0 - 100)
+        const trustRatio = totalOnline > 0 ? trustedCount / totalOnline : 0;
+        const score = Math.min(98, Math.round(52 + Math.min(24, totalOnline * 1.1) + trustRatio * 14 + Math.min(8, expiring24h * 4)));
+        let indexLabel = '值得逛逛';
+        let indexComment = '今日情报充足，建议优先看 AI 工具免费额度与 24 小时内急抢项。';
+        if (score >= 88) {
+          indexLabel = '极度肥美';
+          indexComment = '今日含金量极高！GitHub 学生包、AI 免费 API、京东国补与 Epic 日更限免同时在线，闭眼冲。';
+        } else if (score >= 75) {
+          indexLabel = '值得出手';
+          indexComment = '可信来源占比稳健，AI 工具与海外云免费额度都很能打，线报项注意领前核对。';
+        }
+
+        document.getElementById('woolIndexScore').textContent = score;
+        document.getElementById('woolIndexLabel').textContent = indexLabel;
+        document.getElementById('woolIndexBar').style.width = `${score}%`;
+        document.getElementById('woolIndexComment').textContent = indexComment;
+        document.getElementById('statExpiredCleaned').textContent = state.stats.expiredCleaned;
+        document.getElementById('statDedupedCount').textContent = state.stats.dedupedCount;
+
+        document.getElementById('kpiOnline').textContent = totalOnline;
+        document.getElementById('kpiTrusted').textContent = trustedCount;
+        document.getElementById('kpiUnverified').textContent = unverifiedCount;
+        document.getElementById('kpiExpiring24h').textContent = expiring24h;
+        document.getElementById('kpiTotalSavings').textContent = totalSavings.toLocaleString('zh-CN');
+        document.getElementById('kpiClaimedCount').textContent = ledgerTotalCount;
+        document.getElementById('kpiClaimedRmb').textContent = `已省 ¥${ledgerTotalRmb.toFixed(ledgerTotalRmb % 1 === 0 ? 0 : 2)}`;
+
+        // Nav badges
+        const codeCount = items.filter(i => i.code).length;
+        document.getElementById('badgeCodeCount').textContent = codeCount;
+        document.getElementById('badgeLedgerCount').textContent = ledgerTotalCount;
+
+        // Render Hot Ticker (top 8 by heat, duplicated for seamless loop)
+        const topHot = [...items].sort((a, b) => b.heat - a.heat).slice(0, 8);
+        const tickerHtml = topHot.map(item => `
+          <button type="button" data-jump-id="${escapeHtml(item.id)}" class="ticker-jump inline-flex items-center gap-2 text-[#f4f0e6] hover:text-[#b8ff2c] transition-colors cursor-pointer shrink-0">
+            <span class="px-1.5 py-0.5 rounded bg-[#202823] text-[#b8ff2c] mono font-bold text-[10px]">🔥${item.heat}</span>
+            <span class="font-bold text-[#c8c2b4]">[${escapeHtml(item.platform)}]</span>
+            <span class="max-w-[260px] truncate">${escapeHtml(item.title)}</span>
+            <span class="text-[#b8ff2c] font-bold">${escapeHtml(item.savingsDisplay)}</span>
+          </button>
+        `).join('<span class="text-[#334237]">•</span>');
+        document.getElementById('hotTickerTrack').innerHTML = tickerHtml + '<span class="text-[#334237]">•</span>' + tickerHtml;
+
+        // Render AI Zone & Overseas Tools Zone
+        const aiItems = items.filter(i => i.category === 'AI工具').sort((a, b) => b.heat - a.heat);
+        const osItems = items.filter(i => i.category === '海外工具').sort((a, b) => b.heat - a.heat);
+        document.getElementById('aiZoneCount').textContent = aiItems.length;
+        document.getElementById('overseasZoneCount').textContent = osItems.length;
+
+        const infraCats = new Set(['虚拟卡', 'eSIM', 'VPS服务器', '域名优惠']);
+        const infraItems = items.filter(i => infraCats.has(i.category)).sort((a, b) => b.heat - a.heat);
+        renderSpotlightTopCard('aiZoneTopCard', aiItems[0], 'AI工具');
+        renderSpotlightTopCard('overseasZoneTopCard', osItems[0], '海外工具');
+        renderSpotlightTopCard('infraZoneTopCard', infraItems[0], '出海基建');
+      }
+
+      function renderSpotlightTopCard(containerId, item, zoneName) {
+        const el = document.getElementById(containerId);
+        if (!item) {
+          el.innerHTML = `<div class="text-xs text-[#8f8a7e]">暂无${zoneName}在线情报</div>`;
+          return;
+        }
+        el.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="px-1.5 py-0.5 rounded bg-[#b8ff2c]/15 text-[#b8ff2c] font-bold">最热 TOP 1 · 🔥${item.heat}</span>
+                <span class="font-bold text-[#f4f0e6]">${escapeHtml(item.platform)}</span>
+                <span class="text-[#8f8a7e]">${escapeHtml(item.trustLevel)}</span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-[#f4f0e6] line-clamp-2 leading-snug">${escapeHtml(item.title)}</div>
+              <div class="text-[11px] text-[#c8c2b4]">
+                门槛速览：${escapeHtml(item.restrictions ? `${item.restrictions.card} · ${item.restrictions.region}` : item.pitfall)}
+              </div>
+            </div>
+            <div class="shrink-0 text-right space-y-1.5">
+              <div class="text-xs sm:text-sm font-black text-[#b8ff2c] whitespace-nowrap">${escapeHtml(item.savingsDisplay)}</div>
+              <button type="button" data-jump-id="${escapeHtml(item.id)}" class="ticker-jump px-2.5 py-1 rounded bg-[#202823] hover:bg-[#b8ff2c] hover:text-[#090b0a] text-[#f4f0e6] text-[11px] font-bold transition-colors cursor-pointer">
+                直达详情
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // 8. RENDER: CATEGORIES, WATCH KEYWORDS, INTEL FEED
+      // =========================================================================
+      function renderCategoryBar() {
+        const counts = {};
+        for (const cat of CATEGORIES) counts[cat] = 0;
+        counts['全部'] = state.items.length;
+        for (const item of state.items) {
+          if (counts[item.category] !== undefined) counts[item.category]++;
+        }
+
+        const html = CATEGORIES.map(cat => {
+          const active = state.category === cat;
+          const isHighlight = ['AI工具', '海外工具', '虚拟卡', 'eSIM', 'VPS服务器', '域名优惠'].includes(cat);
+          const baseCls = active
+            ? 'bg-[#b8ff2c] text-[#090b0a] border-[#b8ff2c]'
+            : isHighlight
+              ? 'bg-[#1a221d] text-[#f4f0e6] border-[#394b3e] hover:border-[#b8ff2c]'
+              : 'bg-[#090b0a] text-[#c8c2b4] border-[#242d27] hover:border-[#3c4a40] hover:text-[#f4f0e6]';
+          return `
+            <button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer flex items-center gap-1 ${baseCls}">
+              <span>${escapeHtml(cat)}</span>
+              <span class="mono text-[10px] opacity-75">${counts[cat] || 0}</span>
+            </button>
+          `;
+        }).join('');
+        document.getElementById('categoryBar').innerHTML = html;
+      }
+
+      function renderWatchKeywords() {
+        const html = state.watchKeywords.map(kw => `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#b8ff2c]/12 border border-[#b8ff2c]/35 text-[#b8ff2c] font-semibold">
+            <span>${escapeHtml(kw)}</span>
+            <button type="button" data-remove-kw="${escapeHtml(kw)}" class="hover:text-[#ff4d4f] cursor-pointer leading-none" title="取消关注">×</button>
+          </span>
+        `).join('');
+        document.getElementById('watchKeywordsList').innerHTML = html || '<span class="text-[#6e6a61]">暂无关注词</span>';
+      }
+
+      function getFilteredItems() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.items.filter(item => {
+          if (state.trustFilter === 'trusted' && item.trustLevel === '线报未验证') return false;
+          if (state.trustFilter === 'unverified' && item.trustLevel !== '线报未验证') return false;
+          if (state.category !== '全部' && item.category !== state.category) return false;
+          if (state.onlyFavorites && !state.favorites.has(item.id)) return false;
+          if (state.onlyWatchHits && getMatchedKeywords(item).length === 0) return false;
+          if (q) {
+            const haystack = [
+              item.platform,
+              item.category,
+              item.title,
+              item.code || '',
+              item.pitfall || '',
+              item.trustLevel,
+              ...(item.steps || []),
+              item.restrictions ? Object.values(item.restrictions).join(' ') : ''
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        }).sort((a, b) => {
+          if (state.sortBy === 'expiring') {
+            const aMs = a.expiresAt ? new Date(a.expiresAt).getTime() : Number.MAX_SAFE_INTEGER;
+            const bMs = b.expiresAt ? new Date(b.expiresAt).getTime() : Number.MAX_SAFE_INTEGER;
+            return aMs - bMs || b.heat - a.heat;
+          }
+          if (state.sortBy === 'savings') {
+            return (b.savingsRmb || 0) - (a.savingsRmb || 0) || b.heat - a.heat;
+          }
+          return b.heat - a.heat;
+        });
+      }
+
+      function renderFeed() {
+        const filtered = getFilteredItems();
+        const favTotal = state.items.filter(i => state.favorites.has(i.id)).length;
+        const watchTotal = state.items.filter(i => getMatchedKeywords(i).length > 0).length;
+
+        document.getElementById('favCountBadge').textContent = favTotal;
+        document.getElementById('watchHitCountBadge').textContent = watchTotal;
+        document.getElementById('feedShowingCount').textContent = filtered.length;
+
+        // Active filter hints
+        const activeHints = [];
+        if (state.trustFilter === 'trusted') activeHints.push('仅可信来源');
+        if (state.trustFilter === 'unverified') activeHints.push('仅线报未验证');
+        if (state.category !== '全部') activeHints.push(`分类：${state.category}`);
+        if (state.onlyFavorites) activeHints.push('只看收藏');
+        if (state.onlyWatchHits) activeHints.push('只看命中关注词');
+        if (state.searchQuery.trim()) activeHints.push(`搜索：“${state.searchQuery.trim()}”`);
+
+        document.getElementById('feedActiveFilterText').textContent = activeHints.length ? `· ${activeHints.join(' / ')}` : '';
+        document.getElementById('btnResetFilters').classList.toggle('hidden', activeHints.length === 0);
+
+        const grid = document.getElementById('intelGrid');
+        const empty = document.getElementById('feedEmptyState');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered.map(item => buildIntelCardHtml(item)).join('');
+        lucide.createIcons();
+      }
+
+      function buildIntelCardHtml(item) {
+        const matchedKws = getMatchedKeywords(item);
+        const isFav = state.favorites.has(item.id);
+        const claimed = isItemClaimed(item.id);
+        const cd = formatCountdown(item.expiresAt);
+
+        // AI & Overseas Restrictions Matrix (Requirement 8)
+        let restrictionsHtml = '';
+        if (item.restrictions) {
+          const r = item.restrictions;
+          restrictionsHtml = `
+            <div class="rounded-lg bg-[#0d100e] border border-[#242d27] p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] font-bold text-[#c8c2b4]">
+                <span class="flex items-center gap-1 text-[#b8ff2c]">
+                  <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
+                  门槛与防坑参数速查（地区/身份/绑卡/续费/原价）
+                </span>
+                <span class="text-[#f4f0e6] mono">${escapeHtml(r.originalPrice)}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] leading-snug">
+                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">地区：</span><span class="text-[#f4f0e6]">${escapeHtml(r.region)}</span></div>
+                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">学生资格：</span><span class="text-[#f4f0e6]">${escapeHtml(r.student)}</span></div>
+                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">是否绑卡：</span><span class="text-[#f4f0e6]">${escapeHtml(r.card)}</span></div>
+                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">自动续费：</span><span class="text-[#f4f0e6]">${escapeHtml(r.autoRenew)}</span></div>
+                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">免费水印：</span><span class="text-[#f4f0e6]">${escapeHtml(r.watermark)}</span></div>
+                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">商用限制：</span><span class="text-[#f4f0e6]">${escapeHtml(r.commercial)}</span></div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Copyable Code / Invite Code Box (Requirement 4 & 8)
+        let codeBoxHtml = '';
+        if (item.code) {
+          const inviteStrip = item.inviteMeta ? `
+            <div class="mt-2 pt-2 border-t border-[#d8d2c3] text-[11px] text-[#2d2b26] space-y-0.5">
+              <div><strong>邀请码规则：</strong>${escapeHtml(item.inviteMeta.newUserOnly)} · ${escapeHtml(item.inviteMeta.deadline)} · ${escapeHtml(item.inviteMeta.limit)}</div>
+              <div class="text-[#b91c1c] font-extrabold">⚠️ 提醒：不要付费买码！官方邀请码均免费，花钱买码易被骗。</div>
+            </div>
+          ` : '';
+
+          codeBoxHtml = `
+            <div class="rounded-lg cream-paper p-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold text-[#5a564c] uppercase">${escapeHtml(item.codeType || '口令 / 优惠码')}${item.savingsUncertain ? ' · 领前请在平台内确认' : ''}</div>
+                  <div class="mono font-black text-xs sm:text-sm text-[#090b0a] break-all">${escapeHtml(item.code)}</div>
+                </div>
+                <button type="button" data-copy="${escapeHtml(item.code)}" class="copy-code-btn shrink-0 px-3 py-1.5 rounded-md bg-[#111513] text-[#b8ff2c] text-xs font-extrabold hover:opacity-90 cursor-pointer flex items-center gap-1">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>一键复制</span>
+                </button>
+              </div>
+              ${inviteStrip}
+            </div>
+          `;
+        }
+
+        // Unverified warning banner (Requirement 5)
+        const unverifiedBanner = item.trustLevel === '线报未验证' ? `
+          <div class="text-[11px] px-2.5 py-1.5 rounded-md bg-[#ff9f1c]/12 border border-[#ff9f1c]/35 text-[#ff9f1c] font-semibold flex items-center gap-1.5">
+            <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>线报未验证：金额、名额或口令可能随时变动，请先在平台内确认再操作。</span>
+          </div>
+        ` : '';
+
+        // Countdown Pill
+        const countdownHtml = item.expiresAt
+          ? `<span data-countdown-id="${escapeHtml(item.id)}" class="countdown-el mono tabular-nums text-[11px] font-bold px-2 py-1 rounded ${cd.urgent ? 'bg-[#ff4d4f]/15 text-[#ff4d4f] border border-[#ff4d4f]/40' : 'bg-[#202823] text-[#f4f0e6]'}">${escapeHtml(cd.text)}</span>`
+          : `<span class="text-[11px] font-semibold px-2 py-1 rounded bg-[#202823] text-[#c8c2b4]">${escapeHtml(item.longTermLabel || '长期有效')}</span>`;
+
+        return `
+          <article id="card-${escapeHtml(item.id)}" class="intel-card rounded-xl p-4 flex flex-col justify-between gap-3 ${matchedKws.length ? 'keyword-hit' : ''}">
+            <div class="space-y-3">
+              <!-- Top Meta Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-[#f4f0e6] text-[#090b0a] font-black text-xs">${escapeHtml(item.platform)}</span>
+                  <span class="px-2 py-0.5 rounded bg-[#202823] text-[#c8c2b4] font-bold text-[11px]">${escapeHtml(item.category)}</span>
+                  ${trustBadgeHtml(item.trustLevel, item.mergedSources)}
+                  ${matchedKws.length ? `<span class="px-2 py-0.5 rounded bg-[#b8ff2c] text-[#090b0a] font-black text-[11px]">命中：${escapeHtml(matchedKws.join('/'))}</span>` : ''}
+                </div>
+                <div class="mono text-xs font-extrabold text-[#b8ff2c] flex items-center gap-1 shrink-0" title="全网综合热度">
+                  <span>🔥</span><span>${item.heat}</span>
+                </div>
+              </div>
+
+              <!-- Title & Savings Hero -->
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-sm sm:text-[15px] font-extrabold text-[#f4f0e6] leading-snug">
+                  ${escapeHtml(item.title)}
+                </h3>
+                <div class="shrink-0 text-right">
+                  <div class="text-[10px] text-[#8f8a7e]">能省多少</div>
+                  <div class="text-sm sm:text-base font-black whitespace-nowrap ${item.savingsUncertain ? 'text-[#ff9f1c]' : 'text-[#b8ff2c]'}">
+                    ${escapeHtml(item.savingsDisplay)}
+                  </div>
+                </div>
+              </div>
+
+              ${unverifiedBanner}
+              ${codeBoxHtml}
+              ${restrictionsHtml}
+
+              <!-- How to Claim Steps -->
+              <div class="space-y-1">
+                <div class="text-[11px] font-bold text-[#8f8a7e]">怎么领（说人话版）：</div>
+                <ol class="space-y-1 text-xs text-[#dfd9cc] leading-relaxed pl-4 list-decimal">
+                  ${(item.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+                </ol>
+              </div>
+
+              <!-- Pitfall Warning -->
+              <div class="rounded-lg bg-[#ff4d4f]/8 border border-[#ff4d4f]/30 px-3 py-2 text-xs leading-relaxed">
+                <span class="font-extrabold text-[#ff7875]">防坑提醒：</span>
+                <span class="text-[#f4f0e6]/90">${escapeHtml(item.pitfall)}</span>
+              </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="pt-2.5 border-t border-[#222b25] flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${countdownHtml}
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#c8c2b4] hover:text-[#b8ff2c] inline-flex items-center gap-1">
+                  <span>来源链接</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-fav-id="${escapeHtml(item.id)}" class="fav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer flex items-center gap-1 ${isFav ? 'bg-[#b8ff2c]/15 text-[#b8ff2c] border-[#b8ff2c]/50' : 'bg-[#0d100e] text-[#c8c2b4] border-[#242d27] hover:border-[#b8ff2c]'}">
+                  <i data-lucide="star" class="w-3.5 h-3.5 ${isFav ? 'fill-[#b8ff2c]' : ''}"></i>
+                  <span>${isFav ? '已收藏' : '收藏'}</span>
+                </button>
+                <button type="button" data-claim-id="${escapeHtml(item.id)}" class="claim-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer flex items-center gap-1 ${claimed ? 'bg-[#b8ff2c] text-[#090b0a]' : 'bg-[#202823] text-[#f4f0e6] hover:bg-[#b8ff2c] hover:text-[#090b0a]'}">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  <span>${claimed ? '已薅到' : '标记已薅'}</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      // =========================================================================
+      // 9. RENDER: CODE WALL (口令墙)
+      // =========================================================================
+      function renderCodeWall() {
+        const withCodes = state.items.filter(i => i.code).sort((a, b) => b.heat - a.heat);
+        const grid = document.getElementById('codeWallGrid');
+        if (!withCodes.length) {
+          grid.innerHTML = `<div class="col-span-full surface-panel rounded-xl p-8 text-center text-xs text-[#8f8a7e]">当前没有可复制的口令或邀请码。</div>`;
+          return;
+        }
+        grid.innerHTML = withCodes.map(item => `
+          <div class="surface-panel rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-[#f4f0e6] text-[#090b0a] font-black text-xs">${escapeHtml(item.platform)}</span>
+                  <span class="text-[11px] text-[#8f8a7e]">${escapeHtml(item.category)}</span>
+                </div>
+                ${trustBadgeHtml(item.trustLevel, item.mergedSources)}
+              </div>
+              <div class="text-xs font-bold text-[#f4f0e6] leading-snug">${escapeHtml(item.title)}</div>
+              <div class="rounded-lg cream-paper p-2.5 flex items-center justify-between gap-2">
+                <div class="mono font-black text-xs text-[#090b0a] break-all">${escapeHtml(item.code)}</div>
+                <button type="button" data-copy="${escapeHtml(item.code)}" class="copy-code-btn shrink-0 px-2.5 py-1 rounded bg-[#111513] text-[#b8ff2c] text-[11px] font-bold cursor-pointer">复制</button>
+              </div>
+              <div class="text-[11px] text-[#c8c2b4]">${escapeHtml(item.pitfall)}</div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-[#202823] text-[11px]">
+              <span class="font-bold ${item.savingsUncertain ? 'text-[#ff9f1c]' : 'text-[#b8ff2c]'}">${escapeHtml(item.savingsDisplay)}</span>
+              <button type="button" data-jump-id="${escapeHtml(item.id)}" class="ticker-jump text-[#f4f0e6] hover:text-[#b8ff2c] font-bold cursor-pointer">看完整步骤 →</button>
+            </div>
+          </div>
+        `).join('');
+        lucide.createIcons();
+      }
+
+      // =========================================================================
+      // 10. RENDER: CALENDAR (抢券日历)
+      // =========================================================================
+      function renderCalendar() {
+        const html = CALENDAR_EVENTS.map(ev => `
+          <div class="surface-panel rounded-xl p-4 flex flex-col justify-between gap-3 ${ev.urgent ? 'border-[#b8ff2c]/50' : ''}">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="mono text-xs font-black px-2 py-0.5 rounded ${ev.urgent ? 'bg-[#b8ff2c] text-[#090b0a]' : 'bg-[#202823] text-[#f4f0e6]'}">${escapeHtml(ev.date)}</span>
+                <span class="mono text-[11px] text-[#8f8a7e]">${escapeHtml(ev.time)}</span>
+              </div>
+              <div class="text-sm font-extrabold text-[#f4f0e6]">${escapeHtml(ev.title)}</div>
+              <p class="text-xs text-[#c8c2b4] leading-relaxed">${escapeHtml(ev.desc)}</p>
+            </div>
+            <div class="pt-2 border-t border-[#202823] flex items-center justify-between">
+              <span class="text-[11px] font-bold ${ev.urgent ? 'text-[#ff4d4f]' : 'text-[#b8ff2c]'}">${escapeHtml(ev.tag)}</span>
+              <button type="button" data-jump-id="${escapeHtml(ev.targetId)}" class="ticker-jump text-xs font-bold text-[#f4f0e6] hover:text-[#b8ff2c] cursor-pointer">定位到该情报 →</button>
+            </div>
+          </div>
+        `).join('');
+        document.getElementById('calendarTimeline').innerHTML = html;
+      }
+
+      // =========================================================================
+      // 11. RENDER: LEDGER (我的账本)
+      // =========================================================================
+      function renderLedger() {
+        const total = state.ledger.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+        document.getElementById('ledgerTotalSaved').textContent = total.toFixed(2);
+        document.getElementById('ledgerTotalCount').textContent = state.ledger.length;
+        document.getElementById('btnClearLedger').classList.toggle('hidden', state.ledger.length === 0);
+
+        // Category breakdown bars
+        const breakdownEl = document.getElementById('ledgerBreakdown');
+        if (state.ledger.length === 0) {
+          breakdownEl.innerHTML = `<div class="py-6 text-center text-[#8f8a7e]">还没有已薅记录。去「情报流」点任意卡片右下角的「标记已薅」，或者点左侧「手动记一笔」开始记账。</div>`;
+        } else {
+          const byCat = {};
+          for (const row of state.ledger) {
+            byCat[row.category] = (byCat[row.category] || 0) + (Number(row.amount) || 0);
+          }
+          const sortedCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+          const maxVal = Math.max(...sortedCats.map(c => c[1]), 1);
+          breakdownEl.innerHTML = sortedCats.map(([cat, amt]) => {
+            const pct = Math.max(4, Math.round((amt / maxVal) * 100));
+            return `
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="font-bold text-[#f4f0e6]">${escapeHtml(cat)}</span>
+                  <span class="mono font-bold text-[#b8ff2c]">¥${amt.toFixed(2)}</span>
+                </div>
+                <div class="h-2 rounded-full bg-[#090b0a] overflow-hidden">
+                  <div class="h-full bg-[#b8ff2c] rounded-full" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // List rows
+        const listEl = document.getElementById('ledgerListWrap');
+        if (state.ledger.length === 0) {
+          listEl.innerHTML = `<div class="p-8 text-center text-xs text-[#8f8a7e]">账本目前干干净净，等你拿下今天第一单！</div>`;
+          return;
+        }
+        listEl.innerHTML = state.ledger.map(entry => `
+          <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 hover:bg-[#161c18]">
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-[#f4f0e6] text-[#090b0a] font-black text-[11px]">${escapeHtml(entry.platform)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[#202823] text-[#c8c2b4] text-[11px]">${escapeHtml(entry.category)}</span>
+                <span class="text-xs sm:text-sm font-bold text-[#f4f0e6]">${escapeHtml(entry.title)}</span>
+              </div>
+              <div class="text-[11px] text-[#8f8a7e]">
+                记录时间：${escapeHtml(entry.claimedAt)}${entry.note ? ` · 备注：${escapeHtml(entry.note)}` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="mono font-black text-sm text-[#b8ff2c]">+¥${Number(entry.amount || 0).toFixed(2)}</span>
+              <button type="button" data-del-ledger="${escapeHtml(entry.id)}" class="del-ledger-btn text-xs text-[#8f8a7e] hover:text-[#ff4d4f] cursor-pointer">删除</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // =========================================================================
+      // 12. TAB & TRUST SWITCHER UI
+      // =========================================================================
+      function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const active = btn.dataset.tab === tab;
+          btn.className = `nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors ${
+            active ? 'bg-[#b8ff2c] text-[#090b0a]' : 'text-[#c8c2b4] hover:text-[#f4f0e6] hover:bg-[#1a211d]'
+          }`;
+        });
+        ['feed', 'codes', 'calendar', 'ledger'].forEach(v => {
+          document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
+        });
+        document.getElementById('trustSwitcherWrap').classList.toggle('hidden', tab !== 'feed');
+
+        if (tab === 'feed') renderFeed();
+        if (tab === 'codes') renderCodeWall();
+        if (tab === 'calendar') renderCalendar();
+        if (tab === 'ledger') renderLedger();
+      }
+
+      function updateTrustButtons() {
+        document.querySelectorAll('.trust-btn').forEach(btn => {
+          const active = btn.dataset.trust === state.trustFilter;
+          btn.className = `trust-btn px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer transition-colors ${
+            active ? 'bg-[#f4f0e6] text-[#090b0a]' : 'text-[#8f8a7e] hover:text-[#f4f0e6]'
+          }`;
+        });
+      }
+
+      function updateToggleButtons() {
+        const favBtn = document.getElementById('btnOnlyFav');
+        favBtn.className = `px-3 py-2 rounded-lg text-xs font-bold border flex items-center gap-1.5 cursor-pointer transition-colors ${
+          state.onlyFavorites
+            ? 'bg-[#b8ff2c]/15 text-[#b8ff2c] border-[#b8ff2c]'
+            : 'bg-[#090b0a] text-[#c8c2b4] border-[#242d27] hover:border-[#b8ff2c]'
+        }`;
+        const watchBtn = document.getElementById('btnOnlyWatch');
+        watchBtn.className = `px-3 py-2 rounded-lg text-xs font-bold border flex items-center gap-1.5 cursor-pointer transition-colors ${
+          state.onlyWatchHits
+            ? 'bg-[#b8ff2c]/15 text-[#b8ff2c] border-[#b8ff2c]'
+            : 'bg-[#090b0a] text-[#c8c2b4] border-[#242d27] hover:border-[#b8ff2c]'
+        }`;
+      }
+
+      // =========================================================================
+      // 13. FULL-WEB SCAN PIPELINE (Every 2h auto + manual + fault tolerance)
+      // =========================================================================
+      const SCAN_CHANNELS = [
+        { name: '官网直连', desc: 'GitHub/Google/Oracle/Vercel' },
+        { name: '开源羊毛榜', desc: 'FreeLLM/AI免费额度库' },
+        { name: '出海基建监控', desc: '虚拟卡/eSIM/VPS/域名' },
+        { name: '游戏商店监控', desc: 'Epic日更/Steam冬促' },
+        { name: '国内大促监控', desc: '京东国补/双旦/出行' },
+        { name: '银行支付线报', desc: '云闪付/支付宝/话费' }
+      ];
+
+      function runFullScan(isAuto = false) {
+        if (state.isScanning) return;
+        state.isScanning = true;
+
+        const drawer = document.getElementById('scanDrawer');
+        const scanIcon = document.getElementById('scanIcon');
+        const scanBtnText = document.getElementById('scanBtnText');
+        const grid = document.getElementById('scanSourcesGrid');
+        const simulateFail = document.getElementById('chkSimulateFail').checked;
+
+        drawer.classList.remove('hidden');
+        scanIcon.classList.add('animate-spin');
+        scanBtnText.textContent = '全网扫描中...';
+
+        document.getElementById('scanSummaryTitle').textContent = isAuto ? '每 2 小时自动全网扫描中...' : '正在执行手动全网扫描...';
+        document.getElementById('scanSummaryDesc').textContent = '正在核验来源可信度、合并重复报道并自动清理过期情报';
+
+        // Show scanning state per source
+        grid.innerHTML = SCAN_CHANNELS.map(ch => `
+          <div class="rounded-lg bg-[#090b0a] border border-[#242d27] px-2.5 py-2">
+            <div class="font-bold text-[#f4f0e6] flex items-center justify-between">
+              <span>${escapeHtml(ch.name)}</span>
+              <span class="text-[#b8ff2c]">扫描中…</span>
+            </div>
+            <div class="text-[#6e6a61] truncate mt-0.5">${escapeHtml(ch.desc)}</div>
+          </div>
+        `).join('');
+
+        setTimeout(() => {
+          const failedSet = new Set();
+          if (simulateFail) {
+            failedSet.add('银行支付线报');
+          }
+
+          const res = processRawPool(RAW_SOURCES_POOL, state.items, failedSet);
+          state.items = res.items;
+          state.stats.expiredCleaned = res.expiredCount;
+          state.stats.dedupedCount = res.dedupedCount;
+          state.nextScanSeconds = 7200; // Reset 2h timer
+          state.isScanning = false;
+
+          scanIcon.classList.remove('animate-spin');
+          scanBtnText.textContent = '立即全网扫描';
+
+          grid.innerHTML = SCAN_CHANNELS.map(ch => {
+            const failed = failedSet.has(ch.name);
+            return `
+              <div class="rounded-lg bg-[#090b0a] border ${failed ? 'border-[#ff9f1c]/60' : 'border-[#242d27]'} px-2.5 py-2">
+                <div class="font-bold text-[#f4f0e6] flex items-center justify-between">
+                  <span>${escapeHtml(ch.name)}</span>
+                  <span class="${failed ? 'text-[#ff9f1c]' : 'text-[#b8ff2c]'}">${failed ? '超时·已保留旧情报' : '✓ 正常'}</span>
+                </div>
+                <div class="text-[#6e6a61] truncate mt-0.5">${escapeHtml(ch.desc)}</div>
+              </div>
+            `;
+          }).join('');
+
+          if (failedSet.size > 0) {
+            document.getElementById('scanSummaryTitle').textContent = '部分来源超时，已安全保留原有情报';
+            document.getElementById('scanSummaryDesc').textContent = `「银行支付线报」本次超时，未清空页面数据；其余 5 源已更新，自动清理 ${res.expiredCount} 条过期、合并 ${res.dedupedCount} 条重复。`;
+            showToast('单源超时已容错：保留原有情报，未清空页面');
+          } else {
+            document.getElementById('scanSummaryTitle').textContent = '全网扫描完成';
+            document.getElementById('scanSummaryDesc').textContent = `6/6 来源正常 · 在线 ${res.items.length} 条 · 已自动清理 ${res.expiredCount} 条过期 · 合并 ${res.dedupedCount} 条重复报道。`;
+            showToast(`扫描完成：在线 ${res.items.length} 条有效情报`);
+          }
+
+          renderAll();
+        }, 700);
+      }
+
+      // =========================================================================
+      // 14. LIVE CLOCKS & COUNTDOWNS (Beijing UTC+8 + 2h scan + card timers)
+      // =========================================================================
+      function updateBeijingClock() {
+        try {
+          const now = new Date();
+          const fmt = new Intl.DateTimeFormat('zh-CN', {
+            timeZone: 'Asia/Shanghai',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            weekday: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          document.getElementById('bjClock').textContent = fmt.format(now);
+        } catch (e) {
+          document.getElementById('bjClock').textContent = new Date().toLocaleString('zh-CN');
+        }
+      }
+
+      function tickTimers() {
+        updateBeijingClock();
+
+        // Next 2h auto-scan countdown
+        if (!state.isScanning) {
+          state.nextScanSeconds = Math.max(0, state.nextScanSeconds - 1);
+          const h = String(Math.floor(state.nextScanSeconds / 3600)).padStart(2, '0');
+          const m = String(Math.floor((state.nextScanSeconds % 3600) / 60)).padStart(2, '0');
+          const s = String(state.nextScanSeconds % 60).padStart(2, '0');
+          document.getElementById('nextScanCountdown').textContent = `${h}:${m}:${s}`;
+          if (state.nextScanSeconds === 0) {
+            runFullScan(true);
+          }
+        }
+
+        // Update visible card countdown badges & auto-clean if any hits 0
+        let anyExpiredJustNow = false;
+        document.querySelectorAll('.countdown-el').forEach(el => {
+          const id = el.dataset.countdownId;
+          const item = state.items.find(i => i.id === id);
+          if (!item || !item.expiresAt) return;
+          const cd = formatCountdown(item.expiresAt);
+          if (cd.expired) {
+            anyExpiredJustNow = true;
+          } else {
+            el.textContent = cd.text;
+          }
+        });
+        if (anyExpiredJustNow) {
+          const res = processRawPool(state.items, [], new Set());
+          state.items = res.items;
+          state.stats.expiredCleaned += res.expiredCount;
+          renderAll();
+        }
+      }
+
+      // =========================================================================
+      // 15. CLAIM / LEDGER MODAL
+      // =========================================================================
+      function openClaimModal(item) {
+        const modal = document.getElementById('claimModal');
+        const catSelect = document.getElementById('claimCategoryInput');
+        catSelect.innerHTML = CATEGORIES.filter(c => c !== '全部')
+          .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+        if (item) {
+          document.getElementById('claimModalTitle').textContent = '标记已薅 · 写入我的账本';
+          document.getElementById('claimItemId').value = item.id;
+          document.getElementById('claimTitleInput').value = item.title;
+          document.getElementById('claimPlatformInput').value = item.platform;
+          catSelect.value = item.category;
+          document.getElementById('claimAmountInput').value = item.savingsRmb || 0;
+          document.getElementById('claimNoteInput').value = '';
+        } else {
+          document.getElementById('claimModalTitle').textContent = '手动记一笔羊毛账';
+          document.getElementById('claimItemId').value = '';
+          document.getElementById('claimTitleInput').value = '';
+          document.getElementById('claimPlatformInput').value = '';
+          catSelect.value = 'AI工具';
+          document.getElementById('claimAmountInput').value = '';
+          document.getElementById('claimNoteInput').value = '';
+        }
+        modal.classList.remove('hidden');
+      }
+
+      function closeClaimModal() {
+        document.getElementById('claimModal').classList.add('hidden');
+      }
+
+      function jumpToCard(itemId) {
+        state.category = '全部';
+        state.trustFilter = 'all';
+        state.onlyFavorites = false;
+        state.onlyWatchHits = false;
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('btnClearSearch').classList.add('hidden');
+        updateTrustButtons();
+        updateToggleButtons();
+        renderCategoryBar();
+        switchTab('feed');
+
+        setTimeout(() => {
+          const card = document.getElementById(`card-${itemId}`);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.remove('card-flash');
+            void card.offsetWidth;
+            card.classList.add('card-flash');
+          }
+        }, 60);
+      }
+
+      // =========================================================================
+      // 16. MASTER RENDER & EVENT WIRING
+      // =========================================================================
+      function renderAll() {
+        renderDashboard();
+        renderCategoryBar();
+        renderWatchKeywords();
+        updateTrustButtons();
+        updateToggleButtons();
+        if (state.activeTab === 'feed') renderFeed();
+        if (state.activeTab === 'codes') renderCodeWall();
+        if (state.activeTab === 'calendar') renderCalendar();
+        if (state.activeTab === 'ledger') renderLedger();
+        lucide.createIcons();
+      }
+
+      function bindEvents() {
+        // Manual scan & drawer close
+        document.getElementById('btnScanNow').addEventListener('click', () => runFullScan(false));
+        document.getElementById('btnCloseScanDrawer').addEventListener('click', () => {
+          document.getElementById('scanDrawer').classList.add('hidden');
+        });
+
+        // KPI Claimed tile -> jump to ledger
+        document.getElementById('kpiClaimedTile').addEventListener('click', () => switchTab('ledger'));
+
+        // Spotlight zone buttons
+        document.getElementById('btnJumpAiZone').addEventListener('click', () => {
+          state.category = 'AI工具';
+          state.trustFilter = 'all';
+          renderCategoryBar();
+          updateTrustButtons();
+          switchTab('feed');
+          document.getElementById('view-feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        document.getElementById('btnJumpOverseasZone').addEventListener('click', () => {
+          state.category = '海外工具';
+          state.trustFilter = 'all';
+          renderCategoryBar();
+          updateTrustButtons();
+          switchTab('feed');
+          document.getElementById('view-feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        document.querySelectorAll('.infra-quick-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.category = btn.dataset.infraCat;
+            state.trustFilter = 'all';
+            renderCategoryBar();
+            updateTrustButtons();
+            switchTab('feed');
+            document.getElementById('view-feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        // Main tabs
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Trust switcher
+        document.querySelectorAll('.trust-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.trustFilter = btn.dataset.trust;
+            updateTrustButtons();
+            renderFeed();
+          });
+        });
+
+        // Search input
+        const searchInput = document.getElementById('searchInput');
+        const btnClearSearch = document.getElementById('btnClearSearch');
+        searchInput.addEventListener('input', e => {
+          state.searchQuery = e.target.value;
+          btnClearSearch.classList.toggle('hidden', !state.searchQuery);
+          renderFeed();
+        });
+        btnClearSearch.addEventListener('click', () => {
+          state.searchQuery = '';
+          searchInput.value = '';
+          btnClearSearch.classList.add('hidden');
+          renderFeed();
+        });
+
+        // Sort select
+        document.getElementById('sortSelect').addEventListener('change', e => {
+          state.sortBy = e.target.value;
+          renderFeed();
+        });
+
+        // Only favorites / Only watch hits
+        document.getElementById('btnOnlyFav').addEventListener('click', () => {
+          state.onlyFavorites = !state.onlyFavorites;
+          updateToggleButtons();
+          renderFeed();
+        });
+        document.getElementById('btnOnlyWatch').addEventListener('click', () => {
+          state.onlyWatchHits = !state.onlyWatchHits;
+          updateToggleButtons();
+          renderFeed();
+        });
+
+        // Reset filters
+        const resetFilters = () => {
+          state.trustFilter = 'all';
+          state.category = '全部';
+          state.onlyFavorites = false;
+          state.onlyWatchHits = false;
+          state.searchQuery = '';
+          searchInput.value = '';
+          btnClearSearch.classList.add('hidden');
+          renderCategoryBar();
+          updateTrustButtons();
+          updateToggleButtons();
+          renderFeed();
+        };
+        document.getElementById('btnResetFilters').addEventListener('click', resetFilters);
+        document.getElementById('btnEmptyReset').addEventListener('click', resetFilters);
+
+        // Watch keyword add
+        document.getElementById('watchKeywordForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const input = document.getElementById('watchKeywordInput');
+          const val = input.value.trim();
+          if (!val) return;
+          if (!state.watchKeywords.some(k => k.toLowerCase() === val.toLowerCase())) {
+            state.watchKeywords.push(val);
+            savePersistedState();
+            renderWatchKeywords();
+            renderFeed();
+            showToast(`已关注关键词：${val}`);
+          } else {
+            showToast('该关键词已经在关注列表里了');
+          }
+          input.value = '';
+        });
+
+        // Ledger buttons
+        document.getElementById('btnManualLedger').addEventListener('click', () => openClaimModal(null));
+        document.getElementById('btnExportLedger').addEventListener('click', () => {
+          const json = JSON.stringify(state.ledger, null, 2);
+          copyText(json, '账本 JSON');
+        });
+        document.getElementById('btnClearLedger').addEventListener('click', () => {
+          state.ledger = [];
+          savePersistedState();
+          renderAll();
+          showToast('已清空我的账本');
+        });
+
+        // Modal controls
+        document.getElementById('btnCloseClaimModal').addEventListener('click', closeClaimModal);
+        document.getElementById('btnCancelClaim').addEventListener('click', closeClaimModal);
+        document.getElementById('claimForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const entry = {
+            id: 'led_' + Date.now(),
+            itemId: document.getElementById('claimItemId').value || null,
+            title: document.getElementById('claimTitleInput').value.trim(),
+            platform: document.getElementById('claimPlatformInput').value.trim(),
+            category: document.getElementById('claimCategoryInput').value,
+            amount: parseFloat(document.getElementById('claimAmountInput').value) || 0,
+            note: document.getElementById('claimNoteInput').value.trim(),
+            claimedAt: document.getElementById('bjClock').textContent
+          };
+          state.ledger.unshift(entry);
+          savePersistedState();
+          closeClaimModal();
+          renderAll();
+          showToast(`已入账：省下 ¥${entry.amount.toFixed(2)}`);
+        });
+
+        // Event Delegation for dynamic buttons
+        document.body.addEventListener('click', e => {
+          const catBtn = e.target.closest('.cat-pill');
+          if (catBtn) {
+            state.category = catBtn.dataset.cat;
+            renderCategoryBar();
+            renderFeed();
+            return;
+          }
+
+          const removeKwBtn = e.target.closest('[data-remove-kw]');
+          if (removeKwBtn) {
+            const kw = removeKwBtn.dataset.removeKw;
+            state.watchKeywords = state.watchKeywords.filter(k => k !== kw);
+            savePersistedState();
+            renderWatchKeywords();
+            renderFeed();
+            return;
+          }
+
+          const copyBtn = e.target.closest('.copy-code-btn');
+          if (copyBtn) {
+            copyText(copyBtn.dataset.copy, '口令');
+            return;
+          }
+
+          const favBtn = e.target.closest('.fav-btn');
+          if (favBtn) {
+            const id = favBtn.dataset.favId;
+            if (state.favorites.has(id)) {
+              state.favorites.delete(id);
+              showToast('已取消收藏');
+            } else {
+              state.favorites.add(id);
+              showToast('已加入收藏');
+            }
+            savePersistedState();
+            renderFeed();
+            return;
+          }
+
+          const claimBtn = e.target.closest('.claim-btn');
+          if (claimBtn) {
+            const id = claimBtn.dataset.claimId;
+            const item = state.items.find(i => i.id === id);
+            if (item) openClaimModal(item);
+            return;
+          }
+
+          const jumpBtn = e.target.closest('.ticker-jump');
+          if (jumpBtn) {
+            jumpToCard(jumpBtn.dataset.jumpId);
+            return;
+          }
+
+          const delLedgerBtn = e.target.closest('.del-ledger-btn');
+          if (delLedgerBtn) {
+            const lid = delLedgerBtn.dataset.delLedger;
+            state.ledger = state.ledger.filter(r => r.id !== lid);
+            savePersistedState();
+            renderAll();
+            showToast('已删除该条账本记录');
+            return;
+          }
+        });
+      }
+
+      // =========================================================================
+      // 17. BOOTSTRAP
+      // =========================================================================
+      function init() {
+        loadPersistedState();
+        // Auto-populate on first open with automatic expiry cleanup & dedupe
+        const bootRes = processRawPool(RAW_SOURCES_POOL, [], new Set());
+        state.items = bootRes.items;
+        state.stats.expiredCleaned = bootRes.expiredCount;
+        state.stats.dedupedCount = bootRes.dedupedCount;
+
+        bindEvents();
+        switchTab('feed');
+        renderAll();
+        updateBeijingClock();
+        setInterval(tickTimers, 1000);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
