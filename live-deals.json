@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T05:02:24Z",
-  "generatedAtCn": "2026-12-20 13:02 (UTC+8)",
+  "generatedAt": "2026-12-20T08:32:16Z",
+  "generatedAtCn": "2026-12-20 16:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "bea2461a78718309",
-  "totalLiveItems": 39,
+  "itemsHash": "738da74c5f029d09",
+  "totalLiveItems": 36,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,13 +46,14 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 3
+      "count": 1
     },
     {
       "id": "lowendbox",
       "name": "LowEndBox VPS",
-      "status": "ok",
-      "count": 1
+      "status": "unreachable",
+      "count": 0,
+      "note": "IncompleteRead"
     },
     {
       "id": "slickdeals",
@@ -65,7 +66,7 @@
       "name": "线报酷公开接口",
       "status": "unreachable",
       "count": 0,
-      "note": "URLError"
+      "note": "HTTPError"
     },
     {
       "id": "linux_do",
@@ -382,7 +383,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：先说一个很多人都经历过的场景：iPhone手机弹出”存储空间不足”，你打开设置一看，照片和视频占了大头。想清理，舍不得删；想备份，iCloud免费只有5GB，升级要按月付费；用",
+        "活动内容：先说一个很多人都经历过的场景：iPhone手机弹出”存储空间不足”，你打开设置一看，照片和视频占了大头。想清理，舍不得删；想备份，iCloud免费只有5GB，升级要按月付费；用 Finder 或 iTunes 备份吧，速度慢、不能选择性备份…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -672,15 +673,15 @@
       "url": "https://www.v2ex.com/t/1263432"
     },
     {
-      "id": "live-ffd-fc897838fd",
-      "dedupeKey": "live-ffd-mergepullrequest5399fromaamirsdpatch1",
+      "id": "live-ffd-93b5c4b8ce",
+      "dedupeKey": "live-ffd-addreverhost",
       "sourceChannel": "官网直连",
       "platform": "Free-for-Dev",
       "category": "VPS服务器",
       "trustLevel": "多源互证",
       "mergedSources": 1,
       "heat": 84,
-      "title": "【Free-for-Dev 上新】Merge pull request #5399 from aamirsd/patch-1",
+      "title": "【Free-for-Dev 上新】Add Reverhost",
       "savingsDisplay": "免费层上新",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -697,14 +698,14 @@
         "originalPrice": "Free Tier $0"
       },
       "steps": [
-        "活动内容：开源开发者免费云/基础设施清单 ripienaar/free-for-dev 最新合并变更：Merge pull request #5399 from aamirsd/patch-1。",
+        "活动内容：开源开发者免费云/基础设施清单 ripienaar/free-for-dev 最新合并变更：Add Reverhost。",
         "领取条件：点开 GitHub Commit 详情查看服务官网与免费层条款，再按需注册。",
         "截止时间：长期 Free Tier（以服务商官网为准）"
       ],
       "pitfall": "潜在费用：0 元免费层（部分海外云厂商注册时可能需要验证手机或信用卡，使用前请核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "长期 Free Tier（以服务商官网为准）",
-      "url": "https://github.com/ripienaar/free-for-dev/commit/4c970ab517434b6831ba5a87a57ba75d1122a59c"
+      "url": "https://github.com/ripienaar/free-for-dev/commit/d6b06e0e2597ce9a75b47e4bd68492d20849fda8"
     },
     {
       "id": "live-ffd-f899fd88cb",
@@ -742,6 +743,41 @@
       "url": "https://github.com/ripienaar/free-for-dev/commit/ada3da34bb1b8922e316975fe6733567a42f9e85"
     },
     {
+      "id": "live-ffd-9af531a90c",
+      "dedupeKey": "live-ffd-mergepullrequest5406fromzahinafsarmaster",
+      "sourceChannel": "官网直连",
+      "platform": "Free-for-Dev",
+      "category": "VPS服务器",
+      "trustLevel": "多源互证",
+      "mergedSources": 1,
+      "heat": 84,
+      "title": "【Free-for-Dev 上新】Merge pull request #5406 from zahinafsar/master",
+      "savingsDisplay": "免费层上新",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "全球/海外为主",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "Free Tier $0"
+      },
+      "steps": [
+        "活动内容：开源开发者免费云/基础设施清单 ripienaar/free-for-dev 最新合并变更：Merge pull request #5406 from zahinafsar/master。",
+        "领取条件：点开 GitHub Commit 详情查看服务官网与免费层条款，再按需注册。",
+        "截止时间：长期 Free Tier（以服务商官网为准）"
+      ],
+      "pitfall": "潜在费用：0 元免费层（部分海外云厂商注册时可能需要验证手机或信用卡，使用前请核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "长期 Free Tier（以服务商官网为准）",
+      "url": "https://github.com/ripienaar/free-for-dev/commit/c65c67ed0e5701351f7dffe222cfdb306349b2b6"
+    },
+    {
       "id": "live-ffd-de4e0c4364",
       "dedupeKey": "live-ffd-fixyugabyteurl",
       "sourceChannel": "官网直连",
@@ -775,41 +811,6 @@
       "expiresAt": null,
       "longTermLabel": "长期 Free Tier（以服务商官网为准）",
       "url": "https://github.com/ripienaar/free-for-dev/commit/ae78c38bc665cb39d94b42591dc4a5465181438f"
-    },
-    {
-      "id": "live-ffd-60bfbe059f",
-      "dedupeKey": "live-ffd-updatedafewproviders",
-      "sourceChannel": "官网直连",
-      "platform": "Free-for-Dev",
-      "category": "VPS服务器",
-      "trustLevel": "多源互证",
-      "mergedSources": 1,
-      "heat": 84,
-      "title": "【Free-for-Dev 上新】updated a few providers",
-      "savingsDisplay": "免费层上新",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "全球/海外为主",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "Free Tier $0"
-      },
-      "steps": [
-        "活动内容：开源开发者免费云/基础设施清单 ripienaar/free-for-dev 最新合并变更：updated a few providers。",
-        "领取条件：点开 GitHub Commit 详情查看服务官网与免费层条款，再按需注册。",
-        "截止时间：长期 Free Tier（以服务商官网为准）"
-      ],
-      "pitfall": "潜在费用：0 元免费层（部分海外云厂商注册时可能需要验证手机或信用卡，使用前请核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "长期 Free Tier（以服务商官网为准）",
-      "url": "https://github.com/ripienaar/free-for-dev/commit/fbe9b6e32ecf8cc199ecf0afb50e36c4a0bce998"
     },
     {
       "id": "live-gp-3886",
@@ -1022,16 +1023,51 @@
       "url": "https://www.gamerpower.com/open/bebok-invasion-xbox-giveaway"
     },
     {
-      "id": "live-rss-356dcecf7d",
-      "dedupeKey": "live-rss-hostodohasavpsintampalasvegasanddetroitforyourhighpoweredaineeds",
+      "id": "live-rss-bae3454c61",
+      "dedupeKey": "live-rss-geminiteam标准版4个席位",
+      "sourceChannel": "开源羊毛榜",
+      "platform": "NodeSeek",
+      "category": "AI工具",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】Gemini Team 标准版 4 个席位",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：自开GeminiTeamStandard试用车，目前空余3个席位40元/人，直接开独享子账号交付（邮箱+初始密码）。GeminiTeamStandard试用版（非Premium非高级版，不含第三方Claude/GPT等模型；随用随付超额开关…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1143069-1"
+    },
+    {
+      "id": "live-rss-90bc336e53",
+      "dedupeKey": "live-rss-63x55huanuolshapeddualmotorelectricstandingdesk160sh",
       "sourceChannel": "出海基建监控",
-      "platform": "LowEndBox",
-      "category": "VPS服务器",
+      "platform": "Slickdeals",
+      "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【LowEndBox】Hostodo has a VPS in Tampa, Las Vegas, and Detroit for Your High-Powered AI Needs!",
-      "savingsDisplay": "优惠情报",
+      "title": "【Slickdeals】63\" x 55\" HUANUO L Shaped Dual Motor Electric Standing Desk $160 + Free S&H",
+      "savingsDisplay": "特价 $160",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1044,29 +1080,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
+        "originalPrice": "$160"
       },
       "steps": [
-        "活动内容：If you're looking for a VPS to power your AI workloads, then Hostodo is worth close examination. Check out their standal…",
+        "活动内容：Bestergo Direct via Amazon [amazon.com] has *HUANUO 63\" x 55\" L-Shaped Dual Motor Electric Standing Desk (Black)* on sal…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $160，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
+      "url": "https://slickdeals.net/f/20551182-huanuo-63-x-55-l-shaped-dual-motor-electric-standing-desk-black-159-99-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-c62e1500db",
-      "dedupeKey": "live-rss-90r出已学生认证的谷歌老号",
+      "id": "live-rss-fc7dfc137e",
+      "dedupeKey": "live-rss-cxkboneconductionbluetoothheadphoneswmicblack20sh",
       "sourceChannel": "官网直连",
-      "platform": "NodeSeek",
-      "category": "VPS服务器",
-      "trustLevel": "线报未验证",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】90r出已学生认证的谷歌老号",
-      "savingsDisplay": "优惠情报",
+      "title": "【Slickdeals】CXK Bone Conduction Bluetooth Headphones w/ Mic (Black) $20 + Free S&H",
+      "savingsDisplay": "特价 $20",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1079,29 +1115,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
+        "originalPrice": "$20"
       },
       "steps": [
-        "活动内容：12.20补货7个账号格式；邮箱+邮箱密码+辅助邮箱+2FA+节点订阅链接产品包1小时内首登，提供临时日区节点，非登录问题需要自行解决，有概率反重力验证需自行扫码解决售后处理联系客服并提供：订单号+问题账号+问题截图",
+        "活动内容：CXK *Bone Conduction IPX7 Waterproof Open Ear Headphones with Mic and 10H Playtime* $19.99 AC Balanced Audio, Lightweigh…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $20，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142674-1"
+      "url": "https://slickdeals.net/f/20557044-cxk-bone-conduction-ipx7-waterproof-open-ear-headphones-with-mic-and-10h-playtime-19-99-ac?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-08b951b807",
-      "dedupeKey": "live-rss-大妈jp补货如果是正价的话价格会降一些吗",
-      "sourceChannel": "官网直连",
-      "platform": "NodeSeek",
-      "category": "VPS服务器",
-      "trustLevel": "线报未验证",
+      "id": "live-rss-eded924c16",
+      "dedupeKey": "live-rss-energyconnoisseurspeakers2xcf30floorscc5center2xcb5bookshelf219s",
+      "sourceChannel": "出海基建监控",
+      "platform": "Slickdeals",
+      "category": "域名优惠",
+      "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】大妈JP补货如果是正价的话价格会降一些吗？",
-      "savingsDisplay": "优惠情报",
+      "title": "【Slickdeals】Energy Connoisseur Speakers: 2x CF-30 Floors + CC-5 Center + 2x CB-5 Bookshelf $219 + Free S&H",
+      "savingsDisplay": "特价 $219",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1114,29 +1150,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
+        "originalPrice": "$219"
       },
       "steps": [
-        "活动内容：大妈JP补货如果是正价的话价格会降一些吗？",
+        "活动内容：deal [adorama.com] *$219 + Free S/H* w/ code *JHCE9926*",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $219，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142670-1"
+      "url": "https://slickdeals.net/f/20556684-energy-speakers-2x-cf-30-floors-cc-5-center-cb-5-bookshelves-219-free-s-h?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-5032702e43",
-      "dedupeKey": "live-rss-摆摊出懒猫云日本狗妈jpp日本glbb美国pavft菲律宾phdt新加坡starhub",
-      "sourceChannel": "银行支付线报",
-      "platform": "NodeSeek",
-      "category": "话费充值",
-      "trustLevel": "线报未验证",
+      "id": "live-rss-8c7884149b",
+      "dedupeKey": "live-rss-primemembers8bitdoultimate2wirelessgamingcontrollerblack4450sh",
+      "sourceChannel": "出海基建监控",
+      "platform": "Slickdeals",
+      "category": "域名优惠",
+      "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】摆摊出懒猫云 日本狗妈jpp 日本glbb 美国pav ft 菲律宾phdt 新加坡starhub",
-      "savingsDisplay": "优惠情报",
+      "title": "【Slickdeals】Prime Members: 8BitDo Ultimate 2 Wireless Gaming Controller (Black) $44.50 + Free S&H",
+      "savingsDisplay": "特价 $44.50",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1149,29 +1185,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
+        "originalPrice": "$44.50"
       },
       "steps": [
-        "活动内容：1.日本狗妈jpp1折，每月11.5元续费，1080g(加了280g流量券)，388出2.日本动态家宽glbb3折，每月7.5元续费，400g，68出3.美国动态家宽pavlov2区5折，每月10元续费，220g，25出4.菲律宾动态家宽p…",
+        "活动内容：Amazon [amazon.com] has *8BitDo Ultimate 2 Wireless Controller for Windows & Android *(Black) for *$44.49*. *Shipping is…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $44.50，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142681-1"
+      "url": "https://slickdeals.net/f/20560386-prime-44-49-8bitdo-ultimate-2-wireless-controller-for-windows-android-black-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-a99a7af030",
-      "dedupeKey": "live-rss-12cupninjadualbrewprospecialtycoffeesystemwcarafe150sh",
+      "id": "live-rss-1eb9c2b5a2",
+      "dedupeKey": "live-rss-yubikeynfctwofactorsecurityauthenticatorkeyusba3220sh",
       "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
       "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】12-Cup Ninja DualBrew Pro Specialty Coffee System w/ Carafe $150 + Free S&H",
-      "savingsDisplay": "特价 $150",
+      "title": "【Slickdeals】YubiKey NFC Two-Factor Security Authenticator Key (USB-A) $32.20 + Free S&H",
+      "savingsDisplay": "特价 $32.20",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1184,164 +1220,24 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$150"
+        "originalPrice": "$32.20"
       },
       "steps": [
-        "活动内容：Ninja - DualBrew PRO 12-Cup Specialty Coffee System with Thermal Carafe, K-Cup Compatible, Hot Water System & Frother - …",
+        "活动内容：vipoutlet via eBay has *YubiKey NFC Two-Factor Security Authenticator Key* (USB-A) for $35 - $2.80 when you apply coupon…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $150，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $32.20，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20552316-149-99-ninja-dualbrew-pro-12-cup-coffee-maker-w-thermal-carafe-k-cup-compatibility-milk-frother-at-best-buy?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-c1b5a72da9",
-      "dedupeKey": "live-rss-24pk51ozfevertreetonicwatermixerwrealquinine1070wss",
-      "sourceChannel": "出海基建监控",
-      "platform": "Slickdeals",
-      "category": "域名优惠",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】24-Pk 5.1-Oz Fever-Tree Tonic Water Mixer w/ Real Quinine $10.70 w/ S&S",
-      "savingsDisplay": "特价 $10.70",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$10.70"
-      },
-      "steps": [
-        "活动内容：Amazon [amazon.com] has *24-Count Fever-Tree Tonic Water (Tonic)* for *$10.70* when you check out with Subscribe & Save.…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $10.70，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20539338-24-pack-5-1-oz-fever-tree-tonic-water-mixer-cans-10-70-w-s-s?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-4dffd6a28f",
-      "dedupeKey": "live-rss-astroaih2procordlesstireinflatorportableaircompressoryellow22sh",
-      "sourceChannel": "出海基建监控",
-      "platform": "Slickdeals",
-      "category": "域名优惠",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】AstroAI H2 Pro Cordless Tire Inflator Portable Air Compressor (Yellow) $22 + Free S&H",
-      "savingsDisplay": "特价 $22",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$22"
-      },
-      "steps": [
-        "活动内容：AstroAI Direct via Amazon has AstroAI H2 Pro Cordless Tire Inflator Portable Air Compressor 12VDC Battery for $21.99 whe…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $22，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20549325-astroai-h2-pro-cordless-tire-inflator-portable-air-compressor-yellow-22-free-s-h?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-7a63efed2b",
-      "dedupeKey": "live-rss-legendofzeldamasterswordhanayamalevel6metalbrainteaser1290more",
-      "sourceChannel": "出海基建监控",
-      "platform": "Slickdeals",
-      "category": "域名优惠",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】Legend of Zelda Master Sword Hanayama Level 6 Metal Brain Teaser $12.90 & More",
-      "savingsDisplay": "特价 $12.90",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$12.90"
-      },
-      "steps": [
-        "活动内容：Free shipping with Prime https://www.amazon.com/gp/product...smid=&th=1 Legend of Zelda Triforce Hanayama Metal Brain Te…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $12.90，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20561751-legend-of-zelda-master-sword-hanayama-metal-brain-teaser-level-6-12-88-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-36b72187a8",
-      "dedupeKey": "live-rss-sharkpowerdetectspeedcordlessvacuumwhepafiltrationupto60minrunti",
-      "sourceChannel": "官网直连",
-      "platform": "Slickdeals",
-      "category": "电商大促",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】Shark PowerDetect Speed Cordless Vacuum w/ HEPA Filtration & Up to 60-Min Runtime $200 + Free S&H",
-      "savingsDisplay": "特价 $200",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$200"
-      },
-      "steps": [
-        "活动内容：Available for pickup and free shipping Features THE BEST DEBRIS CLEANING* LIGHTWEIGHT** CORDLESS VACUUM Powerful suction…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $200，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20525640-shark-powerdetect-speed-cordless-vacuum-w-hepa-filtration-up-to-60-min-runtime-200-free-s-h?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20559489-50-pack-yubico-security-key-fido2-u2f-wireless-usb-with-built-in-nfc-chip-2-factor-authentication-free-shipping-32-20?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-437d153785",
       "dedupeKey": "live-rss-immichv4发布开源高性能自托管相册github收获122k星",
-      "sourceChannel": "官网直连",
+      "sourceChannel": "出海基建监控",
       "platform": "小众软件",
-      "category": "会员免费",
+      "category": "VPS服务器",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
@@ -1362,7 +1258,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Google Photos 替",
+        "活动内容：2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Google Photos 替代品，可以部署在自己的 NAS、家庭服务…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1397,7 +1293,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：今年 8 月，在时隔三年后，老牌开源下载工具 Motrix 发布了 2.0 测试版。带来了重构的界面，还加入了 Server、CLI、插件系统，以及跨设备任务管理能力。当时的版本号还是 2.0.0-b",
+        "活动内容：今年 8 月，在时隔三年后，老牌开源下载工具 Motrix 发布了 2.0 测试版。带来了重构的界面，还加入了 Server、CLI、插件系统，以及跨设备任务管理能力。当时的版本号还是 2.0.0-beta.12，没想到短短 4 个月，已经…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1432,7 +1328,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：Epic 圣诞送游戏活动又来了！今年圣诞活动期间，电脑端的每日神秘游戏通常在北京时间 0 点更换，一款只送 24 小时。免费领取后可保留在游戏库中。青小蛙会每天更新这篇文章。 最后更新：2026 年",
+        "活动内容：Epic 圣诞送游戏活动又来了！今年圣诞活动期间，电脑端的每日神秘游戏通常在北京时间 0 点更换，一款只送 24 小时。免费领取后可保留在游戏库中。青小蛙会每天更新这篇文章。 最后更新：2026 年 12 月 20 日。当前电脑端可领 1 …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
