@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T08:32:16Z",
-  "generatedAtCn": "2026-12-20 16:32 (UTC+8)",
+  "generatedAt": "2026-12-20T09:02:15Z",
+  "generatedAtCn": "2026-12-20 17:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "738da74c5f029d09",
-  "totalLiveItems": 36,
+  "itemsHash": "6941f1022a7662c8",
+  "totalLiveItems": 37,
   "sourceHealth": [
     {
       "id": "epic",
@@ -51,9 +51,8 @@
     {
       "id": "lowendbox",
       "name": "LowEndBox VPS",
-      "status": "unreachable",
-      "count": 0,
-      "note": "IncompleteRead"
+      "status": "ok",
+      "count": 1
     },
     {
       "id": "slickdeals",
@@ -321,6 +320,41 @@
       "expiresAt": "2026-12-20T23:59:00Z",
       "longTermLabel": "2026-12-21 07:59 (UTC+8)",
       "url": "https://www.gamerpower.com/open/nightholme-playtest-steam-key-giveaway"
+    },
+    {
+      "id": "live-rss-e478e984c0",
+      "dedupeKey": "live-rss-免费资源站更新38条羊毛一键配置生成器新手教程有羊毛欢迎分享",
+      "sourceChannel": "开源羊毛榜",
+      "platform": "NodeSeek",
+      "category": "AI工具",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 90,
+      "title": "【NodeSeek】免费资源站更新：38条羊毛+一键配置生成器+新手教程，有羊毛欢迎分享",
+      "savingsDisplay": "0 元限免",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "可能涉及绑卡/支付方式验证，请核实",
+        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：https://nakayama.us.ci现38条（免费小鸡/100GB节点/域名/DeepSeek免费模型/视频API/邮箱），无绑卡优先、失效核实下架、每日更新。新加一键配置生成器（领Key粘进去生成配置）和新手教程，论坛和AI助手可…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1143127-1"
     },
     {
       "id": "live-or-cd140ee4fc",
@@ -1023,15 +1057,15 @@
       "url": "https://www.gamerpower.com/open/bebok-invasion-xbox-giveaway"
     },
     {
-      "id": "live-rss-bae3454c61",
-      "dedupeKey": "live-rss-geminiteam标准版4个席位",
-      "sourceChannel": "开源羊毛榜",
-      "platform": "NodeSeek",
-      "category": "AI工具",
-      "trustLevel": "线报未验证",
+      "id": "live-rss-356dcecf7d",
+      "dedupeKey": "live-rss-hostodohasavpsintampalasvegasanddetroitforyourhighpoweredaineeds",
+      "sourceChannel": "出海基建监控",
+      "platform": "LowEndBox",
+      "category": "VPS服务器",
+      "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】Gemini Team 标准版 4 个席位",
+      "title": "【LowEndBox】Hostodo has a VPS in Tampa, Las Vegas, and Detroit for Your High-Powered AI Needs!",
       "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -1048,21 +1082,21 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：自开GeminiTeamStandard试用车，目前空余3个席位40元/人，直接开独享子账号交付（邮箱+初始密码）。GeminiTeamStandard试用版（非Premium非高级版，不含第三方Claude/GPT等模型；随用随付超额开关…",
+        "活动内容：If you're looking for a VPS to power your AI workloads, then Hostodo is worth close examination. Check out their standal…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
       "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1143069-1"
+      "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
       "id": "live-rss-90bc336e53",
       "dedupeKey": "live-rss-63x55huanuolshapeddualmotorelectricstandingdesk160sh",
-      "sourceChannel": "出海基建监控",
+      "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
-      "category": "域名优惠",
+      "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
@@ -1083,7 +1117,7 @@
         "originalPrice": "$160"
       },
       "steps": [
-        "活动内容：Bestergo Direct via Amazon [amazon.com] has *HUANUO 63\" x 55\" L-Shaped Dual Motor Electric Standing Desk (Black)* on sal…",
+        "活动内容：Bestergo Direct via Amazon has *63\" x 55\" HUANUO L Shaped Dual Motor Electric Standing Desk* (Black) on sale for $179.98…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1165,9 +1199,9 @@
     {
       "id": "live-rss-8c7884149b",
       "dedupeKey": "live-rss-primemembers8bitdoultimate2wirelessgamingcontrollerblack4450sh",
-      "sourceChannel": "出海基建监控",
+      "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
-      "category": "域名优惠",
+      "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
@@ -1188,7 +1222,7 @@
         "originalPrice": "$44.50"
       },
       "steps": [
-        "活动内容：Amazon [amazon.com] has *8BitDo Ultimate 2 Wireless Controller for Windows & Android *(Black) for *$44.49*. *Shipping is…",
+        "活动内容：Amazon has for *Prime Members: 8BitDo Ultimate 2 Wireless Gaming Controller* (Black, 81HE-SG) for *$44.49*. *Shipping is…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
