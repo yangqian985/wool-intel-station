@@ -1830,9 +1830,11 @@
         favorites: new Set(),
         ledger: [],                  // { id, itemId, title, platform, category, amount, note, claimedAt }
         watchKeywords: ['DeepSeek', 'eSIM', 'VPS', '国补', 'Epic', '学生'],
-        nextScanSeconds: 7200,       // 2 hours = 7200s
+        nextScanSeconds: 1800,       // 30 minutes = 1800s
         isScanning: false,
-        lastScanSources: []
+        lastScanSources: [],
+        liveItems: [],
+        liveMeta: null
       };
 
       // Load persisted state safely
@@ -2560,7 +2562,65 @@
         { name: '银行支付线报', desc: '云闪付/支付宝/话费' }
       ];
 
-      function runFullScan(isAuto = false) {
+      function getCombinedPool() {
+        return [...(state.liveItems || []), ...RAW_SOURCES_POOL];
+      }
+
+      async function fetchLiveDeals() {
+        try {
+          const resp = await fetch(`./live-deals.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!resp.ok) return { ok: false, error: `HTTP ${resp.status}` };
+          const data = await resp.json();
+          if (!data || !Array.isArray(data.items)) return { ok: false, error: 'Invalid schema' };
+          state.liveItems = data.items;
+          state.liveMeta = {
+            generatedAtCn: data.generatedAtCn || '刚刚',
+            generator: data.generator || 'cloud',
+            sourceHealth: Array.isArray(data.sourceHealth) ? data.sourceHealth : [],
+            totalLiveItems: data.items.length
+          };
+          return { ok: true, count: data.items.length, meta: state.liveMeta };
+        } catch (err) {
+          return { ok: false, error: String(err) };
+        }
+      }
+
+      function renderLiveSourceGrid(grid, failedSet) {
+        if (state.liveMeta && state.liveMeta.sourceHealth.length > 0) {
+          grid.innerHTML = state.liveMeta.sourceHealth.map(src => {
+            const isOk = src.status === 'ok';
+            const isManual = src.status === 'manual_only';
+            const borderCls = isOk ? 'border-[#242d27]' : (isManual ? 'border-[#38bdf8]/40' : 'border-[#ff9f1c]/60');
+            const badgeCls = isOk ? 'text-[#b8ff2c]' : (isManual ? 'text-[#38bdf8]' : 'text-[#ff9f1c]');
+            const badgeTxt = isOk ? `✓ ${src.count} 条` : (isManual ? '🔒 需人工登录' : '⚠ 暂不可达');
+            const subTxt = isOk ? '已实时同步' : (src.note || '跳过，已保留其余源');
+            return `
+              <div class="rounded-lg bg-[#090b0a] border ${borderCls} px-2.5 py-2">
+                <div class="font-bold text-[#f4f0e6] flex items-center justify-between gap-2">
+                  <span class="truncate">${escapeHtml(src.name)}</span>
+                  <span class="${badgeCls} shrink-0">${escapeHtml(badgeTxt)}</span>
+                </div>
+                <div class="text-[#6e6a61] truncate mt-0.5">${escapeHtml(subTxt)}</div>
+              </div>
+            `;
+          }).join('');
+          return;
+        }
+        grid.innerHTML = SCAN_CHANNELS.map(ch => {
+          const failed = failedSet.has(ch.name);
+          return `
+            <div class="rounded-lg bg-[#090b0a] border ${failed ? 'border-[#ff9f1c]/60' : 'border-[#242d27]'} px-2.5 py-2">
+              <div class="font-bold text-[#f4f0e6] flex items-center justify-between">
+                <span>${escapeHtml(ch.name)}</span>
+                <span class="${failed ? 'text-[#ff9f1c]' : 'text-[#b8ff2c]'}">${failed ? '超时·已保留旧情报' : '✓ 正常'}</span>
+              </div>
+              <div class="text-[#6e6a61] truncate mt-0.5">${escapeHtml(ch.desc)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function runFullScan(isAuto = false) {
         if (state.isScanning) return;
         state.isScanning = true;
 
@@ -2572,63 +2632,57 @@
 
         drawer.classList.remove('hidden');
         scanIcon.classList.add('animate-spin');
-        scanBtnText.textContent = '全网扫描中...';
+        scanBtnText.textContent = '实时同步中...';
 
-        document.getElementById('scanSummaryTitle').textContent = isAuto ? '每 2 小时自动全网扫描中...' : '正在执行手动全网扫描...';
-        document.getElementById('scanSummaryDesc').textContent = '正在核验来源可信度、合并重复报道并自动清理过期情报';
+        document.getElementById('scanSummaryTitle').textContent = isAuto ? '每 30 分钟自动同步实时情报中...' : '正在拉取最新全网实时情报...';
+        document.getElementById('scanSummaryDesc').textContent = '正在请求云端 live-deals.json、核验来源可信度、合并重复报道并自动清理过期情报';
 
         // Show scanning state per source
         grid.innerHTML = SCAN_CHANNELS.map(ch => `
           <div class="rounded-lg bg-[#090b0a] border border-[#242d27] px-2.5 py-2">
             <div class="font-bold text-[#f4f0e6] flex items-center justify-between">
               <span>${escapeHtml(ch.name)}</span>
-              <span class="text-[#b8ff2c]">扫描中…</span>
+              <span class="text-[#b8ff2c]">同步中…</span>
             </div>
             <div class="text-[#6e6a61] truncate mt-0.5">${escapeHtml(ch.desc)}</div>
           </div>
         `).join('');
 
-        setTimeout(() => {
-          const failedSet = new Set();
-          if (simulateFail) {
-            failedSet.add('银行支付线报');
-          }
+        const liveRes = await fetchLiveDeals();
 
-          const res = processRawPool(RAW_SOURCES_POOL, state.items, failedSet);
-          state.items = res.items;
-          state.stats.expiredCleaned = res.expiredCount;
-          state.stats.dedupedCount = res.dedupedCount;
-          state.nextScanSeconds = 7200; // Reset 2h timer
-          state.isScanning = false;
+        const failedSet = new Set();
+        if (simulateFail) {
+          failedSet.add('银行支付线报');
+        }
 
-          scanIcon.classList.remove('animate-spin');
-          scanBtnText.textContent = '立即全网扫描';
+        const res = processRawPool(getCombinedPool(), state.items, failedSet);
+        state.items = res.items;
+        state.stats.expiredCleaned = res.expiredCount;
+        state.stats.dedupedCount = res.dedupedCount;
+        state.nextScanSeconds = 1800; // Reset 30m timer
+        state.isScanning = false;
 
-          grid.innerHTML = SCAN_CHANNELS.map(ch => {
-            const failed = failedSet.has(ch.name);
-            return `
-              <div class="rounded-lg bg-[#090b0a] border ${failed ? 'border-[#ff9f1c]/60' : 'border-[#242d27]'} px-2.5 py-2">
-                <div class="font-bold text-[#f4f0e6] flex items-center justify-between">
-                  <span>${escapeHtml(ch.name)}</span>
-                  <span class="${failed ? 'text-[#ff9f1c]' : 'text-[#b8ff2c]'}">${failed ? '超时·已保留旧情报' : '✓ 正常'}</span>
-                </div>
-                <div class="text-[#6e6a61] truncate mt-0.5">${escapeHtml(ch.desc)}</div>
-              </div>
-            `;
-          }).join('');
+        scanIcon.classList.remove('animate-spin');
+        scanBtnText.textContent = '立即全网扫描';
 
-          if (failedSet.size > 0) {
-            document.getElementById('scanSummaryTitle').textContent = '部分来源超时，已安全保留原有情报';
-            document.getElementById('scanSummaryDesc').textContent = `「银行支付线报」本次超时，未清空页面数据；其余 5 源已更新，自动清理 ${res.expiredCount} 条过期、合并 ${res.dedupedCount} 条重复。`;
-            showToast('单源超时已容错：保留原有情报，未清空页面');
-          } else {
-            document.getElementById('scanSummaryTitle').textContent = '全网扫描完成';
-            document.getElementById('scanSummaryDesc').textContent = `6/6 来源正常 · 在线 ${res.items.length} 条 · 已自动清理 ${res.expiredCount} 条过期 · 合并 ${res.dedupedCount} 条重复报道。`;
-            showToast(`扫描完成：在线 ${res.items.length} 条有效情报`);
-          }
+        renderLiveSourceGrid(grid, failedSet);
 
-          renderAll();
-        }, 700);
+        if (failedSet.size > 0) {
+          document.getElementById('scanSummaryTitle').textContent = '部分来源超时，已安全保留原有情报';
+          document.getElementById('scanSummaryDesc').textContent = `「银行支付线报」模拟超时，未清空页面数据；当前在线 ${res.items.length} 条，自动清理 ${res.expiredCount} 条过期、合并 ${res.dedupedCount} 条重复。`;
+          showToast('单源超时已容错：保留原有情报，未清空页面');
+        } else if (liveRes.ok && state.liveMeta) {
+          const okCount = state.liveMeta.sourceHealth.filter(s => s.status === 'ok').length;
+          document.getElementById('scanSummaryTitle').textContent = `实时情报已同步（${state.liveMeta.generatedAtCn}）`;
+          document.getElementById('scanSummaryDesc').textContent = `${okCount}/${state.liveMeta.sourceHealth.length} 真实采集源在线 · 实时新增 ${liveRes.count} 条 + 常驻精选合并为 ${res.items.length} 条 · 已清理 ${res.expiredCount} 条过期 · 合并 ${res.dedupedCount} 条重复。`;
+          showToast(`已同步最新实时情报：在线 ${res.items.length} 条`);
+        } else {
+          document.getElementById('scanSummaryTitle').textContent = '离线兜底扫描完成（使用本地缓存库）';
+          document.getElementById('scanSummaryDesc').textContent = `暂未拉取到远端 live-deals.json，已安全保留 ${res.items.length} 条精选情报（清理 ${res.expiredCount} 条过期、合并 ${res.dedupedCount} 条重复）。`;
+          showToast(`扫描完成：在线 ${res.items.length} 条有效情报`);
+        }
+
+        renderAll();
       }
 
       // =========================================================================
@@ -3002,6 +3056,19 @@
         renderAll();
         updateBeijingClock();
         setInterval(tickTimers, 1000);
+
+        // Silently load real-time cloud/automation deals right after first paint
+        fetchLiveDeals().then(liveRes => {
+          if (!liveRes.ok) return;
+          const merged = processRawPool(getCombinedPool(), state.items, new Set());
+          state.items = merged.items;
+          state.stats.expiredCleaned = merged.expiredCount;
+          state.stats.dedupedCount = merged.dedupedCount;
+          renderAll();
+          if (state.liveMeta) {
+            showToast(`已加载实时情报 ${liveRes.count} 条（更新于 ${state.liveMeta.generatedAtCn}）`);
+          }
+        });
       }
 
       init();
