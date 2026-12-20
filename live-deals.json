@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T04:32:27Z",
-  "generatedAtCn": "2026-12-20 12:32 (UTC+8)",
+  "generatedAt": "2026-12-20T05:02:24Z",
+  "generatedAtCn": "2026-12-20 13:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "09401897fa1b2c56",
-  "totalLiveItems": 38,
+  "itemsHash": "bea2461a78718309",
+  "totalLiveItems": 39,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 2
+      "count": 3
     },
     {
       "id": "lowendbox",
@@ -1057,16 +1057,16 @@
       "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
-      "id": "live-rss-dc3db852b8",
-      "dedupeKey": "live-rss-gptteam上车60元上车质保30天30元质保15天",
+      "id": "live-rss-c62e1500db",
+      "dedupeKey": "live-rss-90r出已学生认证的谷歌老号",
       "sourceChannel": "官网直连",
       "platform": "NodeSeek",
       "category": "VPS服务器",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】gpt team上车 60元上车质保30天 30元质保15天",
-      "savingsDisplay": "特价 60元",
+      "title": "【NodeSeek】90r出已学生认证的谷歌老号",
+      "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1079,29 +1079,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "60元"
+        "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：gpt48team60元上车质保30天30元质保15天这次是质保。欢迎大家购买",
+        "活动内容：12.20补货7个账号格式；邮箱+邮箱密码+辅助邮箱+2FA+节点订阅链接产品包1小时内首登，提供临时日区节点，非登录问题需要自行解决，有概率反重力验证需自行扫码解决售后处理联系客服并提供：订单号+问题账号+问题截图",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 60元，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142611-1"
+      "url": "https://www.nodeseek.com/post-1142674-1"
     },
     {
-      "id": "live-rss-b6371b0e33",
-      "dedupeKey": "live-rss-出两个死绑谷歌的甲骨文oracle没升级的凤凰城号每个号带一个arm打包两个只要300元",
-      "sourceChannel": "出海基建监控",
+      "id": "live-rss-08b951b807",
+      "dedupeKey": "live-rss-大妈jp补货如果是正价的话价格会降一些吗",
+      "sourceChannel": "官网直连",
       "platform": "NodeSeek",
       "category": "VPS服务器",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】出两个死绑谷歌的甲骨文oracle没升级的凤凰城号 每个号带一个ARM 打包两个只要300元",
-      "savingsDisplay": "特价 300元",
+      "title": "【NodeSeek】大妈JP补货如果是正价的话价格会降一些吗？",
+      "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1114,29 +1114,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "300元"
+        "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：出两个死绑谷歌的甲骨文oracle没升级的凤凰城号每个号带一个ARM打包两个只要300元是你备份开发测试的好jj",
+        "活动内容：大妈JP补货如果是正价的话价格会降一些吗？",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 300元，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142610-1"
+      "url": "https://www.nodeseek.com/post-1142670-1"
     },
     {
-      "id": "live-rss-0c34e94358",
-      "dedupeKey": "live-rss-52craftsman2000series8drawersteeltoolchestredorblack299pickup",
-      "sourceChannel": "出海基建监控",
-      "platform": "Slickdeals",
-      "category": "域名优惠",
-      "trustLevel": "知名媒体",
+      "id": "live-rss-5032702e43",
+      "dedupeKey": "live-rss-摆摊出懒猫云日本狗妈jpp日本glbb美国pavft菲律宾phdt新加坡starhub",
+      "sourceChannel": "银行支付线报",
+      "platform": "NodeSeek",
+      "category": "话费充值",
+      "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】52\" Craftsman 2000 Series 8-Drawer Steel Tool Chest (Red or Black) $299 + Free Pickup",
-      "savingsDisplay": "特价 $299",
+      "title": "【NodeSeek】摆摊出懒猫云 日本狗妈jpp 日本glbb 美国pav ft 菲律宾phdt 新加坡starhub",
+      "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1149,29 +1149,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$299"
+        "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：CRAFTSMAN 2000 Series 51.72-in W x 24.7-in H x 16.32-in D 8 -Drawer Steel Tool Chest ( Red and Black ) CMST98272RB $299 …",
+        "活动内容：1.日本狗妈jpp1折，每月11.5元续费，1080g(加了280g流量券)，388出2.日本动态家宽glbb3折，每月7.5元续费，400g，68出3.美国动态家宽pavlov2区5折，每月10元续费，220g，25出4.菲律宾动态家宽p…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $299，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20552835-craftsman-2000-series-51-72-in-w-x-24-7-in-h-x-16-32-in-d-8-drawer-steel-tool-chest-299?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://www.nodeseek.com/post-1142681-1"
     },
     {
-      "id": "live-rss-ef134834fd",
-      "dedupeKey": "live-rss-bitvaed2rechargeableelectrictoothbrushblackw8brushheadscase10",
+      "id": "live-rss-a99a7af030",
+      "dedupeKey": "live-rss-12cupninjadualbrewprospecialtycoffeesystemwcarafe150sh",
       "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
       "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】Bitvae D2 Rechargeable Electric Toothbrush (Black) w/ 8 Brush Heads & Case $10",
-      "savingsDisplay": "特价 $10",
+      "title": "【Slickdeals】12-Cup Ninja DualBrew Pro Specialty Coffee System w/ Carafe $150 + Free S&H",
+      "savingsDisplay": "特价 $150",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1184,29 +1184,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$10"
+        "originalPrice": "$150"
       },
       "steps": [
-        "活动内容：Bitvae via Amazon has *Bitvae D2 Rechargeable Ultrasonic Electric Toothbrush* (Black) on sale for *$9.99*. *Shipping is …",
+        "活动内容：Ninja - DualBrew PRO 12-Cup Specialty Coffee System with Thermal Carafe, K-Cup Compatible, Hot Water System & Frother - …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $10，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $150，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20554503-9-99-bitvae-d2-rechargeable-electric-toothbrush-black-w-8-brush-heads-case-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20552316-149-99-ninja-dualbrew-pro-12-cup-coffee-maker-w-thermal-carafe-k-cup-compatibility-milk-frother-at-best-buy?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-d82c159b2c",
-      "dedupeKey": "live-rss-kleintoolsknect16in1impactratedhybridscrewdriver20",
+      "id": "live-rss-c1b5a72da9",
+      "dedupeKey": "live-rss-24pk51ozfevertreetonicwatermixerwrealquinine1070wss",
       "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
       "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】Klein Tools KNECT 16-in-1 Impact-Rated Hybrid Screwdriver $20",
-      "savingsDisplay": "特价 $20",
+      "title": "【Slickdeals】24-Pk 5.1-Oz Fever-Tree Tonic Water Mixer w/ Real Quinine $10.70 w/ S&S",
+      "savingsDisplay": "特价 $10.70",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1219,29 +1219,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$20"
+        "originalPrice": "$10.70"
       },
       "steps": [
-        "活动内容：Amazon [amazon.com] has *Klein Tools 32516HD KNECT 16-in-1 Impact-Rated Hybrid Screwdriver/Nut Driver Set* on sale for *…",
+        "活动内容：Amazon [amazon.com] has *24-Count Fever-Tree Tonic Water (Tonic)* for *$10.70* when you check out with Subscribe & Save.…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $20，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $10.70，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20551830-klein-tools-knect-16-in-1-impact-rated-hybrid-screwdriver-20-free-shipping-w-prime-or-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20539338-24-pack-5-1-oz-fever-tree-tonic-water-mixer-cans-10-70-w-s-s?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-2910f74724",
-      "dedupeKey": "live-rss-mead202715monthweeklymonthlyplanner55x85aralia295",
+      "id": "live-rss-4dffd6a28f",
+      "dedupeKey": "live-rss-astroaih2procordlesstireinflatorportableaircompressoryellow22sh",
       "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
       "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】Mead 2027 15-Month Weekly & Monthly Planner (5.5\" x 8.5\", Aralia) $2.95",
-      "savingsDisplay": "特价 $2.95",
+      "title": "【Slickdeals】AstroAI H2 Pro Cordless Tire Inflator Portable Air Compressor (Yellow) $22 + Free S&H",
+      "savingsDisplay": "特价 $22",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1254,29 +1254,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$2.95"
+        "originalPrice": "$22"
       },
       "steps": [
-        "活动内容：Amazon [amazon.com] has *Mead 2027 15-Month Weekly & Monthly Planner 5.5\" x 8.5\" (Various Colors)* on sale from *$2.96*.…",
+        "活动内容：AstroAI Direct via Amazon has AstroAI H2 Pro Cordless Tire Inflator Portable Air Compressor 12VDC Battery for $21.99 whe…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $2.95，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $22，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20551275-mead-2027-15-month-weekly-monthly-planner-5-5-x-8-5-various-colors-from-2-96-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20549325-astroai-h2-pro-cordless-tire-inflator-portable-air-compressor-yellow-22-free-s-h?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-4f23af9fd5",
-      "dedupeKey": "live-rss-samsclubmembersmagicthegatheringmarvelsuperheroesassembleplaybox",
+      "id": "live-rss-7a63efed2b",
+      "dedupeKey": "live-rss-legendofzeldamasterswordhanayamalevel6metalbrainteaser1290more",
       "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
       "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】Sam's Club Members: Magic The Gathering: Marvel Superheroes Assemble & Play Box $17.90 + Free S&H on $50+ w/ Plus",
-      "savingsDisplay": "特价 $17.90",
+      "title": "【Slickdeals】Legend of Zelda Master Sword Hanayama Level 6 Metal Brain Teaser $12.90 & More",
+      "savingsDisplay": "特价 $12.90",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1289,17 +1289,52 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$17.90"
+        "originalPrice": "$12.90"
       },
       "steps": [
-        "活动内容：6 pack of Marvel super heroes with 30 lands included. Includes a promo card as well. Perfect for a draft night! https://…",
+        "活动内容：Free shipping with Prime https://www.amazon.com/gp/product...smid=&th=1 Legend of Zelda Triforce Hanayama Metal Brain Te…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $17.90，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $12.90，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20556255-magic-the-gathering-marvel-6-pack-plus-lands-17-91?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20561751-legend-of-zelda-master-sword-hanayama-metal-brain-teaser-level-6-12-88-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-36b72187a8",
+      "dedupeKey": "live-rss-sharkpowerdetectspeedcordlessvacuumwhepafiltrationupto60minrunti",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Shark PowerDetect Speed Cordless Vacuum w/ HEPA Filtration & Up to 60-Min Runtime $200 + Free S&H",
+      "savingsDisplay": "特价 $200",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$200"
+      },
+      "steps": [
+        "活动内容：Available for pickup and free shipping Features THE BEST DEBRIS CLEANING* LIGHTWEIGHT** CORDLESS VACUUM Powerful suction…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $200，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20525640-shark-powerdetect-speed-cordless-vacuum-w-hepa-filtration-up-to-60-min-runtime-200-free-s-h?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-437d153785",
