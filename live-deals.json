@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T03:02:22Z",
-  "generatedAtCn": "2026-12-20 11:02 (UTC+8)",
+  "generatedAt": "2026-12-20T03:32:27Z",
+  "generatedAtCn": "2026-12-20 11:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "6b6f9dec54a3a233",
-  "totalLiveItems": 39,
+  "itemsHash": "c6349511e2b3988f",
+  "totalLiveItems": 37,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 3
+      "count": 1
     },
     {
       "id": "lowendbox",
@@ -320,41 +320,6 @@
       "expiresAt": "2026-12-20T23:59:00Z",
       "longTermLabel": "2026-12-21 07:59 (UTC+8)",
       "url": "https://www.gamerpower.com/open/nightholme-playtest-steam-key-giveaway"
-    },
-    {
-      "id": "live-rss-108a2c3dc9",
-      "dedupeKey": "live-rss-分享复仇者联盟5tc中字在线观看全集免费完整版这个可以发吗不可以我马上关闭",
-      "sourceChannel": "官网直连",
-      "platform": "NodeSeek",
-      "category": "VPS服务器",
-      "trustLevel": "线报未验证",
-      "mergedSources": 1,
-      "heat": 90,
-      "title": "【NodeSeek】分享《复仇者联盟5》TC中字在线观看全集免费完整版->这个可以发吗?不可以我马上关闭",
-      "savingsDisplay": "0 元限免",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
-      },
-      "steps": [
-        "活动内容：分享《复仇者联盟5》TC中字在线观看全集免费完整版->这个可以发吗?不可以我马上关闭",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：0 元（零成本免绑卡）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142473-1"
     },
     {
       "id": "live-or-cd140ee4fc",
@@ -1092,15 +1057,15 @@
       "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
-      "id": "live-rss-f8e9acbc0e",
-      "dedupeKey": "live-rss-出懒猫云lazycatcloud线路落地可小",
-      "sourceChannel": "银行支付线报",
+      "id": "live-rss-cff518436b",
+      "dedupeKey": "live-rss-收v6vpsminiv606刀",
+      "sourceChannel": "出海基建监控",
       "platform": "NodeSeek",
-      "category": "话费充值",
+      "category": "VPS服务器",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】「出」懒猫云 Lazycat Cloud｜线路/落地 ｜可小🔪",
+      "title": "【NodeSeek】【收】V6VPS mini V6 0.6刀",
       "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -1117,49 +1082,14 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：闲置小鸡清仓，均为循环优惠。🇭🇰香港HKG3｜优质线路🥤1折大杯：260元×1台（续费11.50元/月）580G流量/1000Mbps2027年1月10日到期🇺🇸美国Pavlov2区｜家宽🥤3折大杯：100元×1台（续费18元/月）850G…",
+        "活动内容：rt，帖子在就收",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
       "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142479-1"
-    },
-    {
-      "id": "live-rss-deaca05e29",
-      "dedupeKey": "live-rss-寻求5个mjj体验下开发的ai工具",
-      "sourceChannel": "开源羊毛榜",
-      "platform": "NodeSeek",
-      "category": "AI工具",
-      "trustLevel": "线报未验证",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【NodeSeek】寻求5个Mjj体验下开发的Ai工具",
-      "savingsDisplay": "优惠情报",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "可能涉及绑卡/支付方式验证，请核实",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
-      },
-      "steps": [
-        "活动内容：链接：https://app.2fa-2fa.com/充值测试信用卡：4242424242424242（剩余信息随便填），最好把plus套餐和积分都开了，这样无限免费用。还有些小问题，token免费用，用日志修复下bug。哈哈去年11月份就…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142477-1"
+      "url": "https://www.nodeseek.com/post-1142517-1"
     },
     {
       "id": "live-rss-5c08904052",
@@ -1187,7 +1117,7 @@
         "originalPrice": "$4"
       },
       "steps": [
-        "活动内容：Lowe's has *3-Pack Spyder Black Series 12\" Bi-metal 6 TPI Wood/Nail Demolition Reciprocating Saw Blades* (200306) on sal…",
+        "活动内容：Available for pickup and free shipping *Other Spyder Deals * Spyder Stinger 6 Piece Assorted x 6-in Woodboring Spade Dri…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1232,16 +1162,16 @@
       "url": "https://slickdeals.net/f/20559510-9-wm-cash-lego-botanicals-lucky-bamboo-10344-325-pieces-24?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-a4e8d0ed58",
-      "dedupeKey": "live-rss-6jazwarespokmonsuperarticulatedblastoisefigurewwatercannon14pick",
-      "sourceChannel": "出海基建监控",
+      "id": "live-rss-0c34e94358",
+      "dedupeKey": "live-rss-52craftsman2000series8drawersteeltoolchestredorblack299pickup",
+      "sourceChannel": "官网直连",
       "platform": "Slickdeals",
-      "category": "域名优惠",
+      "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】6\" Jazwares Pokémon Super-Articulated Blastoise Figure w/ Water Cannon $14 + Free Pickup",
-      "savingsDisplay": "特价 $14",
+      "title": "【Slickdeals】52\" Craftsman 2000 Series 8-Drawer Steel Tool Chest (Red or Black) $299 + Free Pickup",
+      "savingsDisplay": "特价 $299",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1254,29 +1184,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$14"
+        "originalPrice": "$299"
       },
       "steps": [
-        "活动内容：https://www.target.com/p/pok-233-...nk=sametab Highlights SELECT SUPER ARTICULATED FIGURE: Choose Blastoise, the Shellfi…",
+        "活动内容：Lowe's has *52\" Craftsman 2000 Series 8-Drawer Steel Tool Chest* (CMST98272RB / CMST98272BK) on sale for *$299*. Select …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $14，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $299，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20551461-6-jazwares-pok-mon-super-articulated-blastoise-figure-w-water-cannon-14-free-pickup?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20552835-craftsman-2000-series-51-72-in-w-x-24-7-in-h-x-16-32-in-d-8-drawer-steel-tool-chest-299?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-3072d5ce6a",
-      "dedupeKey": "live-rss-milwaukeem1212v1400lumenrocketledstandworklightw25ahbattery149sh",
-      "sourceChannel": "出海基建监控",
+      "id": "live-rss-912a52c8f7",
+      "dedupeKey": "live-rss-6pkadidasmensclassiccushionedrollercrewsockswhitelarge770sh",
+      "sourceChannel": "官网直连",
       "platform": "Slickdeals",
-      "category": "域名优惠",
+      "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】Milwaukee M12 12V 1400 Lumen ROCKET LED Stand Work Light w/ 2.5 Ah Battery $149 + Free S&H",
-      "savingsDisplay": "特价 $149",
+      "title": "【Slickdeals】6-Pk adidas Men’s Classic Cushioned Roller Crew Socks (White, Large) $7.70 + Free S&H",
+      "savingsDisplay": "特价 $7.70",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1289,29 +1219,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$149"
+        "originalPrice": "$7.70"
       },
       "steps": [
-        "活动内容：This is a Home Depot Daily Day. Price good for today only. Free in store pick up or free delivery from Home Depot. https…",
+        "活动内容：adidas has *6-Pack adidas Men's Classic Cushioned Roller Crew Socks* (White, Large) on sale for $11 - 30% when you apply…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $149，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $7.70，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20559204-milwaukee-m12-12v-lithium-ion-cordless-1400-lumen-rocket-led-stand-work-light-w-high-output-2-5-ah-battery-149?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20556630-adidas-men-s-classic-cushioned-roller-crew-socks-6-pack-7-7?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-0bb37b72b9",
-      "dedupeKey": "live-rss-selectaccts12ozcholulacookingsimmersaucebirria215wss",
-      "sourceChannel": "出海基建监控",
+      "id": "live-rss-6502cbb71e",
+      "dedupeKey": "live-rss-menardsmichelinproplussilicone2622windshieldwiperblades5morepick",
+      "sourceChannel": "官网直连",
       "platform": "Slickdeals",
-      "category": "域名优惠",
+      "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】Select Accts: 12-Oz Cholula Cooking & Simmer Sauce (Birria) $2.15 w/ S&S",
-      "savingsDisplay": "特价 $2.15",
+      "title": "【Slickdeals】Menards: Michelin Pro Plus Silicone 26\" & 22\" Windshield Wiper Blades $5 & More + Free Pickup",
+      "savingsDisplay": "特价 $5",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1324,17 +1254,17 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$2.15"
+        "originalPrice": "$5"
       },
       "steps": [
-        "活动内容：Amazon [amazon.com] has *Cholula Cooking & Simmer Sauce, Birria, 12 fl oz* on sale for $3.62 - $1.27 when you 'clip' the…",
+        "活动内容：Menards has wiper blades in brands and in sizes below for $4.99. Shipping to store is free. *Michelin Pro Plus Silicone …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $2.15，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $5，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20557800-cholula-birria-cooking-simmer-sauce-12-fl-oz-2-17-w-s-s?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20558085-4-99-free-ship-to-store-menards-michelin-pro-plus-silicone-26-22-windshield-wiper-blades-more?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-437d153785",
@@ -1407,15 +1337,15 @@
       "url": "https://www.appinn.com/motrix-2-7-1/"
     },
     {
-      "id": "live-rss-fb1d6a0ba4",
-      "dedupeKey": "live-rss-自建相册immich紧急安全更新上传图片可能触发远程代码执行漏洞",
-      "sourceChannel": "官网直连",
+      "id": "live-rss-8424bccd87",
+      "dedupeKey": "live-rss-每日赛博领鸡蛋2026圣诞特别版",
+      "sourceChannel": "游戏商店监控",
       "platform": "小众软件",
-      "category": "会员免费",
+      "category": "游戏限免",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【小众软件】自建相册 Immich 紧急安全更新：上传图片可能触发远程代码执行漏洞",
+      "title": "【小众软件】每日赛博领鸡蛋（2026 圣诞特别版）",
       "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -1432,14 +1362,14 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快升级。 如果你在 N",
+        "活动内容：Epic 圣诞送游戏活动又来了！今年圣诞活动期间，电脑端的每日神秘游戏通常在北京时间 0 点更换，一款只送 24 小时。免费领取后可保留在游戏库中。青小蛙会每天更新这篇文章。 最后更新：2026 年",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
       "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.appinn.com/immich-3-4-3-rce-security-update/"
+      "url": "https://www.appinn.com/eggs-christmas-2026/"
     }
   ]
 }
