@@ -4,8 +4,8 @@
   "description": "24小时全网薅羊毛情报台：AI工具、海外工具、虚拟卡、eSIM、VPS、域名与生活大促",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#090b0a",
-  "theme_color": "#090b0a",
+  "background_color": "#f4f6f5",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "./icon-192.png",

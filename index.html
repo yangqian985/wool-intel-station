@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>24小时全网薅羊毛情报站</title>
-  <meta name="theme-color" content="#090b0a" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="羊毛情报站" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
@@ -16,42 +16,53 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
-      --bg-void: #090b0a;
-      --bg-panel: #111513;
-      --bg-card: #151a17;
-      --bg-card-hover: #1a211d;
-      --border-dim: #242d27;
-      --border-bright: #334237;
-      --neon: #b8ff2c;
-      --neon-soft: rgba(184, 255, 44, 0.12);
-      --cream: #f4f0e6;
-      --cream-muted: #c8c2b4;
-      --cream-dim: #8f8a7e;
-      --amber: #ff9f1c;
-      --red: #ff4d4f;
-      --sky: #38bdf8;
+      --canvas: #f4f6f5;
+      --surface: #ffffff;
+      --surface-subtle: #edf2ef;
+      --surface-warm: #faf7ef;
+      --border: #dce4df;
+      --border-strong: #bcc9c1;
+      --ink: #111c16;
+      --ink-secondary: #43544b;
+      --ink-muted: #6c7d73;
+      --brand: #0b7a48;
+      --brand-hover: #08633a;
+      --brand-soft: #e6f5ee;
+      --brand-border: #b5e2cc;
+      --amber: #9a5200;
+      --amber-soft: #fef4e2;
+      --amber-border: #f5d49b;
+      --crimson: #c92a2a;
+      --crimson-soft: #fff1f1;
+      --crimson-border: #f8c7c7;
+      --sky: #0369a1;
+      --sky-soft: #e6f4fe;
+      --sky-border: #bae0fd;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-void);
-      color: var(--cream);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
     body {
       background-image:
-        radial-gradient(rgba(184, 255, 44, 0.055) 1px, transparent 1px),
-        radial-gradient(circle at 12% 0%, rgba(184, 255, 44, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(244, 240, 230, 0.045), transparent 32%);
-      background-size: 22px 22px, 100% 100%, 100% 100%;
+        radial-gradient(circle at 10% 0%, rgba(11, 122, 72, 0.055), transparent 34%),
+        radial-gradient(circle at 92% 4%, rgba(3, 105, 161, 0.045), transparent 30%);
     }
 
     .tabular-nums {
@@ -62,23 +73,29 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    /* Custom Scrollbar */
+    /* Clean light scrollbar */
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #0d100e;
+      background: #edf1ef;
     }
     ::-webkit-scrollbar-thumb {
-      background: #2b362f;
+      background: #c5d1ca;
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #b8ff2c;
+      background: #8fa397;
     }
 
-    /* Ticker animation */
+    /* Visible accessible focus ring */
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Ticker animation with pause control & reduced-motion support */
     @keyframes tickerMove {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -86,66 +103,157 @@
     .ticker-track {
       display: flex;
       width: max-content;
-      animation: tickerMove 42s linear infinite;
+      animation: tickerMove 48s linear infinite;
     }
-    .ticker-wrap:hover .ticker-track {
+    .ticker-wrap:hover .ticker-track,
+    .ticker-wrap:focus-within .ticker-track,
+    .ticker-wrap.is-paused .ticker-track {
       animation-play-state: paused;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
 
-    /* Pulse dot */
+    /* Live indicator pulse */
     @keyframes livePulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
+      50% { opacity: 0.4; transform: scale(0.84); }
     }
     .live-dot {
-      animation: livePulse 1.6s ease-in-out infinite;
+      animation: livePulse 1.8s ease-in-out infinite;
     }
 
     /* Card flash when jumped from ticker or calendar */
     @keyframes targetFlash {
-      0% { box-shadow: 0 0 0 0 rgba(184, 255, 44, 0.9); border-color: #b8ff2c; }
-      50% { box-shadow: 0 0 0 6px rgba(184, 255, 44, 0.25); border-color: #b8ff2c; }
-      100% { box-shadow: 0 0 0 0 rgba(184, 255, 44, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(11, 122, 72, 0.55); border-color: var(--brand); }
+      50% { box-shadow: 0 0 0 5px rgba(11, 122, 72, 0.16); border-color: var(--brand); }
+      100% { box-shadow: 0 0 0 0 rgba(11, 122, 72, 0); }
     }
     .card-flash {
-      animation: targetFlash 1.5s ease-out 2;
+      animation: targetFlash 1.3s ease-out 2;
     }
 
     .surface-panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-dim);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(17, 28, 22, 0.035);
     }
 
     .intel-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-dim);
-      transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(17, 28, 22, 0.04);
+      scroll-margin-top: 8.5rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .intel-card:hover {
-      border-color: var(--border-bright);
-      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 22px -10px rgba(17, 28, 22, 0.11);
     }
     .intel-card.keyword-hit {
-      border-color: rgba(184, 255, 44, 0.45);
-      box-shadow: inset 0 0 0 1px rgba(184, 255, 44, 0.16);
+      border-color: #7cc9a4;
+      box-shadow: 0 2px 10px -2px rgba(11, 122, 72, 0.09);
     }
 
-    .cream-paper {
-      background: var(--cream);
-      color: #111513;
+    .ticket-box {
+      background: var(--surface-warm);
+      border: 1px dashed #d5cbb4;
+      color: var(--ink);
     }
 
-    .neon-btn {
-      background: var(--neon);
-      color: #090b0a;
+    .brand-btn {
+      background: var(--brand);
+      color: #ffffff;
       font-weight: 700;
-      transition: transform 0.12s ease, filter 0.12s ease;
+      transition: background-color 0.14s ease, transform 0.1s ease;
     }
-    .neon-btn:hover {
-      filter: brightness(1.06);
+    .brand-btn:hover {
+      background: var(--brand-hover);
     }
-    .neon-btn:active {
-      transform: scale(0.98);
+    .brand-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Main navigation tab indicator (shape + color per WCAG 1.4.1) */
+    .nav-tab {
+      position: relative;
+    }
+    .nav-tab[aria-selected="true"] {
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .nav-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 10px 0 10px;
+      border-block-end: 2.5px solid var(--brand);
+      border-radius: 2px;
+    }
+
+    /* Progressive disclosure <details> for card parameters */
+    details.card-matrix > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    details.card-matrix > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.card-matrix > summary::before {
+      content: "";
+      width: 0.9rem;
+      height: 0.9rem;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      transform: rotate(-90deg);
+    }
+    details.card-matrix[open] > summary::before {
+      transform: rotate(0deg);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      details.card-matrix > summary::before {
+        transition: transform 0.18s ease;
+      }
+      details.card-matrix::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+        transition: block-size 0.22s ease, content-visibility 0.22s ease allow-discrete;
+      }
+      details.card-matrix:not([open])::details-content {
+        block-size: 0;
+      }
+    }
+
+    /* Native modal dialog + scroll containment */
+    dialog#claimModal {
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 0;
+      background: var(--surface);
+      color: var(--ink);
+      max-width: 28rem;
+      width: calc(100% - 1.5rem);
+      box-shadow: 0 24px 48px -12px rgba(17, 28, 22, 0.22);
+    }
+    dialog#claimModal:modal {
+      overscroll-behavior: contain;
+    }
+    dialog#claimModal::backdrop {
+      background: rgba(17, 28, 22, 0.42);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -155,82 +263,97 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    header {
+
+    header.site-header {
       padding-top: env(safe-area-inset-top);
     }
-    footer {
-      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    footer.site-footer {
+      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 768px) {
+      footer.site-footer {
+        padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+      }
+    }
+    nav.mobile-bottom-nav {
+      padding-bottom: env(safe-area-inset-bottom);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- TOP COMMAND BAR -->
-  <header class="sticky top-0 z-40 border-b border-[#242d27] bg-[#090b0a]/95 backdrop-blur-md">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+  <!-- TOP COMMAND BAR (Compact, Crisp Light) -->
+  <header class="site-header sticky top-0 z-40 border-b border-[#dce4df] bg-white/92 backdrop-blur-md">
+    <div class="max-w-[1400px] mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2.5">
       <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-[#b8ff2c] text-[#090b0a] flex items-center justify-center font-black text-base shrink-0 shadow-[0_0_16px_rgba(184,255,44,0.3)]">
+        <div class="w-9 h-9 rounded-xl bg-[#0b7a48] text-white flex items-center justify-center font-black text-sm tracking-tight shrink-0 shadow-sm">
           24H
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#f4f0e6] truncate">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#111c16] truncate">
               24小时全网薅羊毛情报站
             </h1>
-            <span class="hidden md:inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-semibold bg-[#b8ff2c]/15 text-[#b8ff2c] border border-[#b8ff2c]/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#b8ff2c] live-dot"></span>
-              全网值守中
+            <span id="liveSyncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#e6f5ee] text-[#085e37] border border-[#b5e2cc]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0b7a48] live-dot"></span>
+              <span id="liveSyncBadgeText">全网值守中</span>
             </span>
           </div>
-          <p class="text-[11px] text-[#8f8a7e] truncate">
-            打开就知道：现在最值什么 · 省多少 · 剩多久 · 怎么领 · 有啥坑
+          <p class="text-[11px] text-[#6c7d73] truncate">
+            零成本优先 · 自动去重清过期 · 一眼看清门槛与防坑提示
           </p>
         </div>
       </div>
 
-      <!-- Right Controls: Beijing Clock + Auto Scan + Manual Scan -->
-      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
-        <!-- Beijing Tactical Clock -->
-        <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#111513] border border-[#242d27]">
-          <i data-lucide="clock" class="w-3.5 h-3.5 text-[#b8ff2c] shrink-0"></i>
+      <!-- Right Controls: Beijing Clock + Next Sync + Overview Toggle + Manual Sync -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Beijing Clock -->
+        <div class="hidden lg:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#f4f6f5] border border-[#dce4df]">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-[#0b7a48] shrink-0"></i>
           <div class="leading-tight">
-            <div class="text-[10px] text-[#8f8a7e] uppercase tracking-wider">北京时间作战时钟</div>
-            <div id="bjClock" class="mono tabular-nums text-xs sm:text-sm font-bold text-[#f4f0e6]">--:--:--</div>
+            <div class="text-[10px] text-[#6c7d73]">北京时间</div>
+            <div id="bjClock" class="mono tabular-nums text-xs font-bold text-[#111c16]">--:--:--</div>
           </div>
         </div>
 
-        <!-- Next 2h Auto Scan -->
-        <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#111513] border border-[#242d27]">
-          <i data-lucide="radar" class="w-3.5 h-3.5 text-[#f4f0e6] shrink-0"></i>
+        <!-- Next 30m Auto Sync -->
+        <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#f4f6f5] border border-[#dce4df]" title="每 30 分钟自动拉取最新实时情报">
+          <i data-lucide="radar" class="w-3.5 h-3.5 text-[#0b7a48] shrink-0"></i>
           <div class="leading-tight">
-            <div class="text-[10px] text-[#8f8a7e]">下次自动扫描 (每2小时)</div>
-            <div id="nextScanCountdown" class="mono tabular-nums text-xs font-bold text-[#b8ff2c]">02:00:00</div>
+            <div class="text-[10px] text-[#6c7d73]">自动刷新 (30m)</div>
+            <div id="nextScanCountdown" class="mono tabular-nums text-xs font-bold text-[#0b7a48]">00:30:00</div>
           </div>
         </div>
+
+        <!-- Collapse / Expand Dashboard Overview -->
+        <button id="btnToggleOverview" type="button" aria-expanded="true" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[#dce4df] bg-white text-[#43544b] hover:bg-[#edf2ef] hover:text-[#111c16] flex items-center gap-1 cursor-pointer transition-colors" title="折叠或展开顶部数据总览，直接看情报列表">
+          <i data-lucide="panel-top-close" id="overviewToggleIcon" class="w-3.5 h-3.5"></i>
+          <span id="overviewToggleText" class="hidden md:inline">精简总览</span>
+        </button>
 
         <!-- Manual Scan Button -->
-        <button id="btnScanNow" type="button" class="neon-btn px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+        <button id="btnScanNow" type="button" class="brand-btn px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shadow-sm">
           <i data-lucide="refresh-cw" id="scanIcon" class="w-3.5 h-3.5"></i>
-          <span id="scanBtnText">立即全网扫描</span>
+          <span id="scanBtnText">同步最新情报</span>
         </button>
       </div>
     </div>
 
-    <!-- Scan Status Drawer (Hidden unless scanning or recently scanned) -->
-    <div id="scanDrawer" class="hidden border-t border-[#242d27] bg-[#111513]">
-      <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div class="flex items-center gap-2 text-xs">
-            <span class="font-bold text-[#b8ff2c]" id="scanSummaryTitle">多源全网扫描完成</span>
-            <span class="text-[#c8c2b4]" id="scanSummaryDesc">已核验全部来源，自动去重并清理过期情报。</span>
+    <!-- Scan Status Drawer (Hidden unless scanning or opened) -->
+    <div id="scanDrawer" class="hidden border-t border-[#dce4df] bg-[#f8faf9]">
+      <div class="max-w-[1400px] mx-auto px-3 sm:px-5 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-[#0b7a48]" id="scanSummaryTitle">实时情报已同步</span>
+            <span class="text-[#43544b]" id="scanSummaryDesc">已核验全部来源，自动去重并清理过期情报。</span>
           </div>
           <div class="flex items-center gap-3 text-xs">
-            <label class="inline-flex items-center gap-1.5 text-[#c8c2b4] cursor-pointer select-none" title="模拟某个来源超时失败，验证页面不清空且保留已有情报">
-              <input type="checkbox" id="chkSimulateFail" class="accent-[#b8ff2c] rounded cursor-pointer" />
-              <span>模拟单源失败（验证容错不清空）</span>
+            <label class="inline-flex items-center gap-1.5 text-[#43544b] cursor-pointer select-none" title="模拟某个来源超时失败，验证页面不清空且保留已有情报">
+              <input type="checkbox" id="chkSimulateFail" class="accent-[#0b7a48] rounded cursor-pointer" />
+              <span>模拟单源超时（验证容错）</span>
             </label>
-            <button type="button" id="btnCloseScanDrawer" class="text-[#8f8a7e] hover:text-[#f4f0e6] cursor-pointer">收起</button>
+            <button type="button" id="btnCloseScanDrawer" class="px-2 py-0.5 rounded border border-[#dce4df] bg-white text-[#43544b] hover:text-[#111c16] font-semibold cursor-pointer">收起</button>
           </div>
         </div>
         <div id="scanSourcesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]"></div>
@@ -238,258 +361,286 @@
     </div>
   </header>
 
-  <!-- HOT TICKER BAR -->
-  <div class="border-b border-[#242d27] bg-[#111513]/90 overflow-hidden">
-    <div class="max-w-[1440px] mx-auto flex items-center">
-      <div class="shrink-0 bg-[#b8ff2c] text-[#090b0a] font-black text-[11px] px-2.5 py-1.5 flex items-center gap-1 tracking-wide z-10">
+  <!-- HOT TICKER BAR (With Pause/Play button for easy mobile tapping) -->
+  <div class="border-b border-[#dce4df] bg-[#eef5f1] overflow-hidden">
+    <div class="max-w-[1400px] mx-auto flex items-center">
+      <div class="shrink-0 bg-[#0b7a48] text-white font-extrabold text-[11px] px-2.5 py-1.5 flex items-center gap-1 z-10">
         <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-        <span>实时热点</span>
+        <span>实时热榜</span>
       </div>
-      <div class="ticker-wrap flex-1 overflow-hidden py-1.5 relative">
+      <div id="tickerWrap" class="ticker-wrap flex-1 overflow-hidden py-1.5 relative">
         <div id="hotTickerTrack" class="ticker-track gap-6 px-4 text-xs"></div>
       </div>
+      <button id="btnToggleTicker" type="button" aria-pressed="false" class="shrink-0 px-2.5 py-1.5 text-[11px] font-semibold text-[#43544b] hover:text-[#111c16] border-l border-[#d1dfd7] bg-[#e6efe9] flex items-center gap-1 cursor-pointer" title="暂停或继续滚动热榜">
+        <span id="tickerToggleLabel">暂停</span>
+      </button>
     </div>
   </div>
 
   <!-- MAIN CONTAINER -->
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-4 space-y-4">
+  <main class="flex-1 max-w-[1400px] w-full mx-auto px-3 sm:px-5 py-4 space-y-3.5">
 
-    <!-- DASHBOARD KPI + WOOL INDEX ROW -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-      <!-- Today's Wool Index (3 cols) -->
-      <div class="lg:col-span-4 rounded-xl p-4 bg-[#f4f0e6] text-[#111513] border border-[#f4f0e6] flex flex-col justify-between relative overflow-hidden">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#111513] text-[#b8ff2c]">
-              <span>今日羊毛指数</span>
+    <!-- COLLAPSIBLE OVERVIEW WRAPPER (KPI + 3 SPOTLIGHT ZONES) -->
+    <div id="overviewContainer" class="space-y-3.5">
+      <!-- DASHBOARD KPI + WOOL INDEX ROW -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <!-- Today's Wool Index (4 cols) -->
+        <div class="lg:col-span-4 rounded-xl p-4 bg-gradient-to-br from-[#e7f6ee] via-[#f1faf5] to-white text-[#111c16] border border-[#b5e2cc] flex flex-col justify-between shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#0b7a48] text-white">
+                <span>今日羊毛指数</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="woolIndexScore" class="mono tabular-nums text-4xl font-black tracking-tight text-[#085e37]">--</span>
+                <span class="text-sm font-bold text-[#43544b]">/ 100</span>
+                <span id="woolIndexLabel" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-white text-[#0b7a48] border border-[#b5e2cc]">评估中</span>
+              </div>
             </div>
-            <div class="mt-2 flex items-baseline gap-2">
-              <span id="woolIndexScore" class="mono tabular-nums text-4xl font-black tracking-tight">--</span>
-              <span class="text-sm font-bold text-[#4a473f]">/ 100</span>
-              <span id="woolIndexLabel" class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#b8ff2c] text-[#090b0a]">评估中</span>
+            <div class="text-right text-[11px] text-[#43544b] leading-relaxed bg-white/80 px-2.5 py-1.5 rounded-lg border border-[#cde8da]">
+              <div>清理过期：<strong id="statExpiredCleaned" class="mono text-[#111c16]">0</strong> 条</div>
+              <div>合并重复：<strong id="statDedupedCount" class="mono text-[#111c16]">0</strong> 条</div>
             </div>
           </div>
-          <div class="text-right text-[11px] text-[#4a473f] leading-snug">
-            <div>自动清理过期：<strong id="statExpiredCleaned" class="mono text-[#111513]">0</strong> 条</div>
-            <div>自动合并重复：<strong id="statDedupedCount" class="mono text-[#111513]">0</strong> 条</div>
+          <div class="mt-3">
+            <div class="w-full h-2 rounded-full bg-[#cde8da] overflow-hidden">
+              <div id="woolIndexBar" class="h-full bg-[#0b7a48] rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="woolIndexComment" class="mt-2 text-xs font-medium text-[#2c3e34] leading-relaxed">
+              正在汇总今日全网高热情报...
+            </p>
           </div>
-        </div>
-        <div class="mt-3">
-          <div class="w-full h-2 rounded-full bg-[#dcd6c8] overflow-hidden">
-            <div id="woolIndexBar" class="h-full bg-[#111513] rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
-          <p id="woolIndexComment" class="mt-2 text-xs font-medium text-[#2d2b26] leading-relaxed">
-            正在汇总今日全网高热情报...
-          </p>
-        </div>
-      </div>
-
-      <!-- 6 Core Metrics (8 cols) -->
-      <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-        <div class="surface-panel rounded-xl p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
-            <span>在线情报数</span>
-            <i data-lucide="radio" class="w-3.5 h-3.5 text-[#b8ff2c]"></i>
-          </div>
-          <div class="mt-1.5 flex items-baseline gap-1.5">
-            <span id="kpiOnline" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#f4f0e6]">0</span>
-            <span class="text-[11px] text-[#8f8a7e]">条有效</span>
-          </div>
-          <div class="text-[11px] text-[#8f8a7e] mt-1">过期自动剔除，不凑数</div>
         </div>
 
-        <div class="surface-panel rounded-xl p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
-            <span>可信来源数</span>
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#38bdf8]"></i>
-          </div>
-          <div class="mt-1.5 flex items-baseline gap-1.5">
-            <span id="kpiTrusted" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#38bdf8]">0</span>
-            <span class="text-[11px] text-[#8f8a7e]">条已核实</span>
-          </div>
-          <div class="text-[11px] text-[#8f8a7e] mt-1">官网权威 / 多源互证 / 媒体</div>
-        </div>
+        <!-- 6 Core Interactive Metric Tiles (8 cols — clicking filters directly!) -->
+        <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-kpi-action="all" class="kpi-tile surface-panel rounded-xl p-3.5 text-left flex flex-col justify-between hover:border-[#0b7a48] transition-colors cursor-pointer">
+            <div class="flex items-center justify-between text-xs text-[#6c7d73] w-full">
+              <span>在线有效情报</span>
+              <i data-lucide="radio" class="w-3.5 h-3.5 text-[#0b7a48]"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-1.5">
+              <span id="kpiOnline" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#111c16]">0</span>
+              <span class="text-[11px] text-[#6c7d73]">条在线</span>
+            </div>
+            <div class="text-[11px] text-[#6c7d73] mt-1">点击查看全部有效情报</div>
+          </button>
 
-        <div class="surface-panel rounded-xl p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
-            <span>线报未验证数</span>
-            <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-[#ff9f1c]"></i>
-          </div>
-          <div class="mt-1.5 flex items-baseline gap-1.5">
-            <span id="kpiUnverified" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#ff9f1c]">0</span>
-            <span class="text-[11px] text-[#8f8a7e]">条待确认</span>
-          </div>
-          <div class="text-[11px] text-[#8f8a7e] mt-1">保留热点，领前平台内复核</div>
-        </div>
+          <button type="button" data-kpi-action="trusted" class="kpi-tile surface-panel rounded-xl p-3.5 text-left flex flex-col justify-between hover:border-[#0369a1] transition-colors cursor-pointer">
+            <div class="flex items-center justify-between text-xs text-[#6c7d73] w-full">
+              <span>已核实可信源</span>
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#0369a1]"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-1.5">
+              <span id="kpiTrusted" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#0369a1]">0</span>
+              <span class="text-[11px] text-[#6c7d73]">条已核实</span>
+            </div>
+            <div class="text-[11px] text-[#6c7d73] mt-1">点击只看官网 / 多源 / 媒体</div>
+          </button>
 
-        <div class="surface-panel rounded-xl p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
-            <span>24小时内过期</span>
-            <i data-lucide="timer" class="w-3.5 h-3.5 text-[#ff4d4f]"></i>
-          </div>
-          <div class="mt-1.5 flex items-baseline gap-1.5">
-            <span id="kpiExpiring24h" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#ff4d4f]">0</span>
-            <span class="text-[11px] text-[#8f8a7e]">条急抢</span>
-          </div>
-          <div class="text-[11px] text-[#8f8a7e] mt-1">错过等明年，优先看红标</div>
-        </div>
+          <button type="button" data-kpi-action="unverified" class="kpi-tile surface-panel rounded-xl p-3.5 text-left flex flex-col justify-between hover:border-[#9a5200] transition-colors cursor-pointer">
+            <div class="flex items-center justify-between text-xs text-[#6c7d73] w-full">
+              <span>社区待确认线报</span>
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-[#9a5200]"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-1.5">
+              <span id="kpiUnverified" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#9a5200]">0</span>
+              <span class="text-[11px] text-[#6c7d73]">条线报</span>
+            </div>
+            <div class="text-[11px] text-[#6c7d73] mt-1">点击筛选，领前平台内复核</div>
+          </button>
 
-        <div class="surface-panel rounded-xl p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
-            <span>最高可省合计</span>
-            <i data-lucide="wallet" class="w-3.5 h-3.5 text-[#b8ff2c]"></i>
-          </div>
-          <div class="mt-1.5 flex items-baseline gap-1">
-            <span class="text-sm font-bold text-[#b8ff2c]">¥</span>
-            <span id="kpiTotalSavings" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#b8ff2c]">0</span>
-          </div>
-          <div class="text-[11px] text-[#8f8a7e] mt-1">仅计已验证估值，不含浮动线报</div>
-        </div>
+          <button type="button" data-kpi-action="urgent" class="kpi-tile surface-panel rounded-xl p-3.5 text-left flex flex-col justify-between hover:border-[#c92a2a] transition-colors cursor-pointer">
+            <div class="flex items-center justify-between text-xs text-[#6c7d73] w-full">
+              <span>24小时内截止</span>
+              <i data-lucide="timer" class="w-3.5 h-3.5 text-[#c92a2a]"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-1.5">
+              <span id="kpiExpiring24h" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#c92a2a]">0</span>
+              <span class="text-[11px] text-[#c92a2a] font-semibold">条急抢</span>
+            </div>
+            <div class="text-[11px] text-[#6c7d73] mt-1">点击一键筛选临期急抢项</div>
+          </button>
 
-        <div id="kpiClaimedTile" class="surface-panel rounded-xl p-3.5 flex flex-col justify-between cursor-pointer hover:border-[#b8ff2c]/60 transition-colors">
-          <div class="flex items-center justify-between text-xs text-[#8f8a7e]">
-            <span>我已薅到单数</span>
-            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#b8ff2c]"></i>
-          </div>
-          <div class="mt-1.5 flex items-baseline gap-1.5">
-            <span id="kpiClaimedCount" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#f4f0e6]">0</span>
-            <span class="text-[11px] text-[#b8ff2c]" id="kpiClaimedRmb">已省 ¥0</span>
-          </div>
-          <div class="text-[11px] text-[#8f8a7e] mt-1">点此直达「我的账本」→</div>
-        </div>
-      </div>
-    </section>
+          <button type="button" data-kpi-action="savings" class="kpi-tile surface-panel rounded-xl p-3.5 text-left flex flex-col justify-between hover:border-[#0b7a48] transition-colors cursor-pointer">
+            <div class="flex items-center justify-between text-xs text-[#6c7d73] w-full">
+              <span>最高可省合计</span>
+              <i data-lucide="wallet" class="w-3.5 h-3.5 text-[#0b7a48]"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-1">
+              <span class="text-sm font-bold text-[#0b7a48]">¥</span>
+              <span id="kpiTotalSavings" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#0b7a48]">0</span>
+            </div>
+            <div class="text-[11px] text-[#6c7d73] mt-1">点击按省钱金额从高到低排</div>
+          </button>
 
-    <!-- THREE FEATURED SPOTLIGHT ZONES: AI羊毛专区 / 海外工具专区 / 出海基建专区(虚拟卡·eSIM·VPS·域名) -->
-    <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-      <!-- AI Zone -->
-      <div class="surface-panel rounded-xl p-4 border-l-4 border-l-[#b8ff2c] flex flex-col justify-between gap-3">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="px-2 py-0.5 rounded bg-[#b8ff2c] text-[#090b0a] font-black text-xs shrink-0">AI羊毛专区</span>
-            <span class="text-xs text-[#c8c2b4] truncate">大模型API · 学生包 · 编程 · 邀请码</span>
-          </div>
-          <button type="button" id="btnJumpAiZone" class="text-xs font-bold text-[#b8ff2c] hover:underline shrink-0 cursor-pointer">
-            看全部 (<span id="aiZoneCount">0</span>) →
+          <button type="button" id="kpiClaimedTile" class="surface-panel rounded-xl p-3.5 text-left flex flex-col justify-between cursor-pointer hover:border-[#0b7a48] transition-colors">
+            <div class="flex items-center justify-between text-xs text-[#6c7d73] w-full">
+              <span>我已薅到战绩</span>
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#0b7a48]"></i>
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-1.5">
+              <span id="kpiClaimedCount" class="mono tabular-nums text-2xl sm:text-3xl font-black text-[#111c16]">0</span>
+              <span class="text-[11px] font-bold text-[#0b7a48]" id="kpiClaimedRmb">已省 ¥0</span>
+            </div>
+            <div class="text-[11px] text-[#0b7a48] font-semibold mt-1">点此直达「我的账本」→</div>
           </button>
         </div>
-        <div id="aiZoneTopCard" class="rounded-lg bg-[#0d100e] border border-[#242d27] p-3"></div>
-      </div>
+      </section>
 
-      <!-- Overseas Tools Zone -->
-      <div class="surface-panel rounded-xl p-4 border-l-4 border-l-[#f4f0e6] flex flex-col justify-between gap-3">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="px-2 py-0.5 rounded bg-[#f4f0e6] text-[#090b0a] font-black text-xs shrink-0">海外工具专区</span>
-            <span class="text-xs text-[#c8c2b4] truncate">海外SaaS · 免费托管 · 建站工具</span>
+      <!-- THREE FEATURED SPOTLIGHT ZONES -->
+      <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+        <!-- AI Zone -->
+        <div class="surface-panel rounded-xl p-3.5 border-t-[3px] border-t-[#0b7a48] flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded-md bg-[#e6f5ee] text-[#085e37] border border-[#b5e2cc] font-extrabold text-xs shrink-0">AI羊毛专区</span>
+              <span class="text-xs text-[#6c7d73] truncate">免费API · 学生包 · 编程额度</span>
+            </div>
+            <button type="button" id="btnJumpAiZone" class="text-xs font-bold text-[#0b7a48] hover:underline shrink-0 cursor-pointer">
+              全部 (<span id="aiZoneCount">0</span>) →
+            </button>
           </div>
-          <button type="button" id="btnJumpOverseasZone" class="text-xs font-bold text-[#f4f0e6] hover:text-[#b8ff2c] hover:underline shrink-0 cursor-pointer">
-            看全部 (<span id="overseasZoneCount">0</span>) →
-          </button>
+          <div id="aiZoneTopCard" class="rounded-lg bg-[#f6f9f7] border border-[#dce4df] p-3"></div>
         </div>
-        <div id="overseasZoneTopCard" class="rounded-lg bg-[#0d100e] border border-[#242d27] p-3"></div>
-      </div>
 
-      <!-- Global Infra Zone: 虚拟卡 / eSIM / VPS / 域名 -->
-      <div class="surface-panel rounded-xl p-4 border-l-4 border-l-[#38bdf8] flex flex-col justify-between gap-3 md:col-span-2 xl:col-span-1">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="px-2 py-0.5 rounded bg-[#38bdf8] text-[#090b0a] font-black text-xs shrink-0">出海基建专区</span>
-            <span class="text-xs text-[#c8c2b4] truncate">虚拟卡 · eSIM · VPS · 域名</span>
+        <!-- Overseas Tools Zone -->
+        <div class="surface-panel rounded-xl p-3.5 border-t-[3px] border-t-[#334155] flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded-md bg-[#f1f5f9] text-[#1e293b] border border-[#cbd5e1] font-extrabold text-xs shrink-0">海外工具专区</span>
+              <span class="text-xs text-[#6c7d73] truncate">海外SaaS · 免费托管 · 建站</span>
+            </div>
+            <button type="button" id="btnJumpOverseasZone" class="text-xs font-bold text-[#334155] hover:text-[#0b7a48] hover:underline shrink-0 cursor-pointer">
+              全部 (<span id="overseasZoneCount">0</span>) →
+            </button>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-infra-cat="虚拟卡" class="infra-quick-btn text-[11px] font-bold text-[#38bdf8] hover:text-[#b8ff2c] cursor-pointer">虚拟卡</button>
-            <span class="text-[#334237]">/</span>
-            <button type="button" data-infra-cat="eSIM" class="infra-quick-btn text-[11px] font-bold text-[#38bdf8] hover:text-[#b8ff2c] cursor-pointer">eSIM</button>
-            <span class="text-[#334237]">/</span>
-            <button type="button" data-infra-cat="VPS服务器" class="infra-quick-btn text-[11px] font-bold text-[#38bdf8] hover:text-[#b8ff2c] cursor-pointer">VPS</button>
-            <span class="text-[#334237]">/</span>
-            <button type="button" data-infra-cat="域名优惠" class="infra-quick-btn text-[11px] font-bold text-[#38bdf8] hover:text-[#b8ff2c] cursor-pointer">域名</button>
-          </div>
+          <div id="overseasZoneTopCard" class="rounded-lg bg-[#f6f9f7] border border-[#dce4df] p-3"></div>
         </div>
-        <div id="infraZoneTopCard" class="rounded-lg bg-[#0d100e] border border-[#242d27] p-3"></div>
-      </div>
-    </section>
+
+        <!-- Global Infra Zone: 虚拟卡 / eSIM / VPS / 域名 -->
+        <div class="surface-panel rounded-xl p-3.5 border-t-[3px] border-t-[#0369a1] flex flex-col justify-between gap-2.5 md:col-span-2 xl:col-span-1">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded-md bg-[#e6f4fe] text-[#0369a1] border border-[#bae0fd] font-extrabold text-xs shrink-0">出海基建专区</span>
+              <span class="text-xs text-[#6c7d73] truncate">虚拟卡 · eSIM · VPS · 域名</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-infra-cat="虚拟卡" class="infra-quick-btn px-1.5 py-0.5 rounded hover:bg-[#e6f4fe] text-[11px] font-bold text-[#0369a1] cursor-pointer">虚拟卡</button>
+              <button type="button" data-infra-cat="eSIM" class="infra-quick-btn px-1.5 py-0.5 rounded hover:bg-[#e6f4fe] text-[11px] font-bold text-[#0369a1] cursor-pointer">eSIM</button>
+              <button type="button" data-infra-cat="VPS服务器" class="infra-quick-btn px-1.5 py-0.5 rounded hover:bg-[#e6f4fe] text-[11px] font-bold text-[#0369a1] cursor-pointer">VPS</button>
+              <button type="button" data-infra-cat="域名优惠" class="infra-quick-btn px-1.5 py-0.5 rounded hover:bg-[#e6f4fe] text-[11px] font-bold text-[#0369a1] cursor-pointer">域名</button>
+            </div>
+          </div>
+          <div id="infraZoneTopCard" class="rounded-lg bg-[#f6f9f7] border border-[#dce4df] p-3"></div>
+        </div>
+      </section>
+    </div>
 
     <!-- MAIN NAVIGATION TABS + TRUST LEVEL SWITCHER -->
-    <section class="surface-panel rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- 4 Main Feature Views -->
-      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="功能分区">
-        <button type="button" data-tab="feed" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+    <section class="surface-panel rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 4 Main Feature Views (Desktop/Tablet primary nav) -->
+      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="功能分区">
+        <button type="button" data-tab="feed" aria-selected="true" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors">
           <i data-lucide="layers" class="w-4 h-4"></i>
           <span>情报流</span>
         </button>
-        <button type="button" data-tab="codes" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+        <button type="button" data-tab="codes" aria-selected="false" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors">
           <i data-lucide="copy" class="w-4 h-4"></i>
           <span>口令墙</span>
-          <span id="badgeCodeCount" class="mono text-[11px] px-1.5 py-0.2 rounded bg-black/25">0</span>
+          <span id="badgeCodeCount" class="mono text-[11px] px-1.5 py-0.5 rounded-full bg-[#edf2ef] text-[#43544b]">0</span>
         </button>
-        <button type="button" data-tab="calendar" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+        <button type="button" data-tab="calendar" aria-selected="false" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors">
           <i data-lucide="calendar-clock" class="w-4 h-4"></i>
           <span>抢券日历</span>
         </button>
-        <button type="button" data-tab="ledger" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+        <button type="button" data-tab="ledger" aria-selected="false" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors">
           <i data-lucide="book-open-check" class="w-4 h-4"></i>
           <span>我的账本</span>
-          <span id="badgeLedgerCount" class="mono text-[11px] px-1.5 py-0.2 rounded bg-black/25">0</span>
+          <span id="badgeLedgerCount" class="mono text-[11px] px-1.5 py-0.5 rounded-full bg-[#edf2ef] text-[#43544b]">0</span>
         </button>
       </nav>
 
       <!-- Top Trust Filter Switcher: 全部情报 / 可信来源 / 线报未验证 -->
-      <div id="trustSwitcherWrap" class="flex items-center gap-1 bg-[#090b0a] p-1 rounded-lg border border-[#242d27]">
+      <div id="trustSwitcherWrap" class="flex items-center gap-1 bg-[#edf2ef] p-1 rounded-lg border border-[#dce4df]">
         <button type="button" data-trust="all" class="trust-btn px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer">全部情报</button>
-        <button type="button" data-trust="trusted" class="trust-btn px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer">可信来源</button>
-        <button type="button" data-trust="unverified" class="trust-btn px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer">线报未验证</button>
+        <button type="button" data-trust="trusted" class="trust-btn px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer">已核实源</button>
+        <button type="button" data-trust="unverified" class="trust-btn px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer">社区线报</button>
       </div>
     </section>
 
     <!-- ================= VIEW 1: 情报流 ================= -->
     <section id="view-feed" class="space-y-3">
-      <!-- Search, Sort, Toggles, Watch Keywords -->
-      <div class="surface-panel rounded-xl p-3 space-y-3">
-        <div class="flex flex-col md:flex-row gap-2.5">
-          <!-- Search input -->
+      <!-- Search, Smart Quick Chips, Categories, Watch Keywords -->
+      <div class="surface-panel rounded-xl p-3.5 space-y-3">
+        <div class="flex flex-col lg:flex-row gap-2.5">
+          <!-- Search input with "/" shortcut hint -->
           <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-[#8f8a7e] absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <i data-lucide="search" class="w-4 h-4 text-[#6c7d73] absolute left-3 top-1/2 -translate-y-1/2"></i>
             <input
               id="searchInput"
-              type="text"
-              placeholder="搜平台、工具、口令、优惠码（比如：虚拟卡、eSIM、VPS、域名、DeepSeek、国补、Epic）..."
-              class="w-full bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg pl-9 pr-9 py-2 text-xs sm:text-sm text-[#f4f0e6] placeholder-[#6e6a61]"
+              type="search"
+              placeholder="搜平台、工具、口令、优惠码（按 / 快速搜索，如 DeepSeek、VPS、国补、Epic）..."
+              class="w-full bg-[#f8faf9] border border-[#dce4df] focus:bg-white focus:border-[#0b7a48] outline-none rounded-lg pl-9 pr-14 py-2 text-xs sm:text-sm text-[#111c16] placeholder-[#829389] transition-colors"
             />
-            <button type="button" id="btnClearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8f8a7e] hover:text-[#f4f0e6] cursor-pointer">
+            <kbd id="searchShortcutHint" class="hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] mono font-semibold text-[#6c7d73] bg-white border border-[#dce4df] rounded pointer-events-none">/</kbd>
+            <button type="button" id="btnClearSearch" aria-label="清空搜索" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6c7d73] hover:text-[#111c16] p-0.5 cursor-pointer">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
 
-          <!-- Sort & Quick Toggles -->
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="sortSelect" class="bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-xs font-semibold text-[#f4f0e6] cursor-pointer">
+          <!-- Sort & Card Density Toggle -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="sortSelect" aria-label="排序方式" class="bg-[#f8faf9] border border-[#dce4df] focus:border-[#0b7a48] outline-none rounded-lg px-3 py-2 text-xs font-bold text-[#111c16] cursor-pointer">
               <option value="heat">按热度排序（默认）</option>
-              <option value="expiring">即将过期优先</option>
-              <option value="savings">能省最多优先</option>
+              <option value="expiring">即将截止优先</option>
+              <option value="savings">省钱最多优先</option>
             </select>
 
-            <button type="button" id="btnOnlyFav" class="px-3 py-2 rounded-lg text-xs font-bold border border-[#242d27] bg-[#090b0a] text-[#c8c2b4] hover:border-[#b8ff2c] flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="star" class="w-3.5 h-3.5"></i>
-              <span>只看收藏 (<span id="favCountBadge">0</span>)</span>
-            </button>
-
-            <button type="button" id="btnOnlyWatch" class="px-3 py-2 rounded-lg text-xs font-bold border border-[#242d27] bg-[#090b0a] text-[#c8c2b4] hover:border-[#b8ff2c] flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
-              <span>只看关注命中 (<span id="watchHitCountBadge">0</span>)</span>
+            <button type="button" id="btnToggleMatrixAll" aria-expanded="false" class="px-3 py-2 rounded-lg text-xs font-bold border border-[#dce4df] bg-[#f8faf9] text-[#43544b] hover:border-[#0b7a48] hover:text-[#0b7a48] flex items-center gap-1.5 cursor-pointer transition-colors" title="一键展开或收起所有卡片中的 6 项门槛参数详表">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+              <span id="matrixToggleLabel">展开参数表</span>
             </button>
           </div>
         </div>
 
-        <!-- 11 Categories Bar -->
+        <!-- One-Tap Smart Filter Chips (升级交互：一键筛零成本、免绑卡、24h急抢、实时新抓、收藏、关注命中) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="text-[11px] font-bold text-[#6c7d73] shrink-0 mr-0.5">快捷筛选：</span>
+          <button type="button" id="btnOnlyZeroCost" class="quick-chip shrink-0 px-2.5 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1 cursor-pointer transition-colors">
+            <span>✨ 零成本/免费</span>
+            <span id="zeroCostCountBadge" class="mono text-[10px] opacity-80">0</span>
+          </button>
+          <button type="button" id="btnOnlyNoCard" class="quick-chip shrink-0 px-2.5 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1 cursor-pointer transition-colors">
+            <span>🪪 免绑卡</span>
+            <span id="noCardCountBadge" class="mono text-[10px] opacity-80">0</span>
+          </button>
+          <button type="button" id="btnOnlyUrgent" class="quick-chip shrink-0 px-2.5 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1 cursor-pointer transition-colors">
+            <span>⚡ 24h急抢</span>
+            <span id="urgentCountBadge" class="mono text-[10px] opacity-80">0</span>
+          </button>
+          <button type="button" id="btnOnlyLive" class="quick-chip shrink-0 px-2.5 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1 cursor-pointer transition-colors">
+            <span>📡 实时新抓</span>
+            <span id="liveCountBadge" class="mono text-[10px] opacity-80">0</span>
+          </button>
+          <button type="button" id="btnOnlyFav" class="quick-chip shrink-0 px-2.5 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1 cursor-pointer transition-colors">
+            <i data-lucide="star" class="w-3.5 h-3.5"></i>
+            <span>收藏 (<span id="favCountBadge">0</span>)</span>
+          </button>
+          <button type="button" id="btnOnlyWatch" class="quick-chip shrink-0 px-2.5 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1 cursor-pointer transition-colors">
+            <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+            <span>关注命中 (<span id="watchHitCountBadge">0</span>)</span>
+          </button>
+        </div>
+
+        <!-- 15 Categories Bar -->
         <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
 
-        <!-- Watch Keywords Strip -->
-        <div class="pt-2 border-t border-[#202823] flex flex-wrap items-center gap-2 text-xs">
-          <span class="text-[#8f8a7e] font-semibold flex items-center gap-1 shrink-0">
-            <i data-lucide="tag" class="w-3.5 h-3.5 text-[#b8ff2c]"></i>
-            <span>关注关键词：</span>
+        <!-- Watch Keywords Strip (Clicking a keyword filters immediately!) -->
+        <div class="pt-2.5 border-t border-[#edf2ef] flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-[#6c7d73] font-semibold flex items-center gap-1 shrink-0" title="点击任意关注词即可直接筛选对应情报">
+            <i data-lucide="tag" class="w-3.5 h-3.5 text-[#0b7a48]"></i>
+            <span>我的关注词（点词即筛）：</span>
           </span>
           <div id="watchKeywordsList" class="flex flex-wrap items-center gap-1.5"></div>
           <form id="watchKeywordForm" class="inline-flex items-center gap-1">
@@ -497,24 +648,24 @@
               id="watchKeywordInput"
               type="text"
               maxlength="16"
-              placeholder="+ 添加关注词"
-              class="w-28 sm:w-32 bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-md px-2 py-1 text-xs text-[#f4f0e6] placeholder-[#6e6a61]"
+              placeholder="+ 新增关注词"
+              class="w-28 sm:w-32 bg-[#f8faf9] border border-[#dce4df] focus:bg-white focus:border-[#0b7a48] outline-none rounded-md px-2 py-1 text-xs text-[#111c16] placeholder-[#829389]"
             />
-            <button type="submit" class="px-2 py-1 rounded-md bg-[#242d27] hover:bg-[#b8ff2c] hover:text-[#090b0a] text-[#f4f0e6] font-bold text-xs cursor-pointer transition-colors">
-              关注
+            <button type="submit" class="px-2.5 py-1 rounded-md bg-[#edf2ef] hover:bg-[#0b7a48] hover:text-white text-[#111c16] font-bold text-xs cursor-pointer transition-colors">
+              添加
             </button>
           </form>
         </div>
       </div>
 
-      <!-- Feed Result Meta -->
-      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#8f8a7e]">
-        <div>
-          当前展示 <strong id="feedShowingCount" class="mono text-[#f4f0e6]">0</strong> 条情报
-          <span id="feedActiveFilterText" class="ml-1 text-[#b8ff2c]"></span>
+      <!-- Feed Result Meta & Active Filter Chips -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#6c7d73]">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span>当前展示 <strong id="feedShowingCount" class="mono text-[#111c16] font-extrabold">0</strong> 条情报</span>
+          <span id="feedActiveFilterText" class="text-[#0b7a48] font-semibold"></span>
         </div>
-        <button type="button" id="btnResetFilters" class="hidden text-[#b8ff2c] hover:underline font-semibold cursor-pointer">
-          重置全部筛选
+        <button type="button" id="btnResetFilters" class="hidden px-2.5 py-1 rounded-md bg-[#e6f5ee] text-[#085e37] hover:bg-[#d3efe2] font-bold cursor-pointer transition-colors">
+          清空筛选条件
         </button>
       </div>
 
@@ -522,23 +673,25 @@
       <div id="intelGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
 
       <!-- Empty State -->
-      <div id="feedEmptyState" class="hidden surface-panel rounded-xl p-10 text-center space-y-2">
-        <div class="text-2xl">🔍</div>
-        <div class="text-sm font-bold text-[#f4f0e6]">当前筛选条件下没有匹配的情报</div>
-        <p class="text-xs text-[#8f8a7e]">可以切换「全部情报」、放宽分类或清空搜索词再看看。</p>
-        <button type="button" id="btnEmptyReset" class="mt-2 neon-btn px-4 py-2 rounded-lg text-xs cursor-pointer">显示全部情报</button>
+      <div id="feedEmptyState" class="hidden surface-panel rounded-xl p-10 text-center space-y-2.5">
+        <div class="w-10 h-10 rounded-full bg-[#edf2ef] text-[#0b7a48] mx-auto flex items-center justify-center">
+          <i data-lucide="search-x" class="w-5 h-5"></i>
+        </div>
+        <div class="text-sm font-extrabold text-[#111c16]">当前筛选组合下没有匹配的情报</div>
+        <p class="text-xs text-[#6c7d73]">可以点击下方按钮一键恢复全部情报，或取消部分快捷筛选标签。</p>
+        <button type="button" id="btnEmptyReset" class="mt-1 brand-btn px-4 py-2 rounded-lg text-xs cursor-pointer">恢复显示全部情报</button>
       </div>
     </section>
 
     <!-- ================= VIEW 2: 口令墙 ================= -->
     <section id="view-codes" class="hidden space-y-3">
       <!-- Anti-Scam Banner -->
-      <div class="rounded-xl p-3.5 bg-[#ff9f1c]/12 border border-[#ff9f1c]/40 flex flex-wrap items-center justify-between gap-2">
+      <div class="rounded-xl p-3.5 bg-[#fef4e2] border border-[#f5d49b] flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-start gap-2.5">
-          <i data-lucide="shield-alert" class="w-5 h-5 text-[#ff9f1c] shrink-0 mt-0.5"></i>
-          <div class="text-xs leading-relaxed">
-            <strong class="text-[#ff9f1c] text-sm">口令与邀请码防坑铁律：</strong>
-            <span class="text-[#f4f0e6]">所有官方邀请码、搜索口令都是免费公开的，<strong>千万不要花钱买码</strong>！标有「线报未验证」的口令随时可能调整，复制后请在对应 APP 内核实实际面额再下单。</span>
+          <i data-lucide="shield-alert" class="w-5 h-5 text-[#9a5200] shrink-0 mt-0.5"></i>
+          <div class="text-xs leading-relaxed text-[#4a3519]">
+            <strong class="text-[#9a5200] text-sm">口令与邀请码防坑铁律：</strong>
+            <span>所有官方邀请码、搜索口令均免费公开，<strong>切勿花钱买码</strong>！标有「线报未验证」的口令随时可能调整，复制后请在对应 APP 内核实实际面额再下单。</span>
           </div>
         </div>
       </div>
@@ -550,14 +703,14 @@
     <section id="view-calendar" class="hidden space-y-3">
       <div class="surface-panel rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-base font-extrabold text-[#f4f0e6] flex items-center gap-2">
-            <i data-lucide="calendar-days" class="w-4 h-4 text-[#b8ff2c]"></i>
-            <span>2026 年末 — 2027 年初抢券与限免作战日历</span>
+          <h2 class="text-base font-extrabold text-[#111c16] flex items-center gap-2">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-[#0b7a48]"></i>
+            <span>2026 年末 — 2027 年初抢券与限免日历</span>
           </h2>
-          <p class="text-xs text-[#8f8a7e] mt-0.5">按北京时间排好队，一眼看清今天明天该蹲什么，点任意条目直接跳回情报详情。</p>
+          <p class="text-xs text-[#6c7d73] mt-0.5">按北京时间整理关键限免与领券节点，点任意条目直接定位到对应情报卡片。</p>
         </div>
-        <span class="text-xs px-2.5 py-1 rounded-md bg-[#b8ff2c]/15 text-[#b8ff2c] font-bold border border-[#b8ff2c]/30">
-          所有时间均为北京时间 (UTC+8)
+        <span class="text-xs px-2.5 py-1 rounded-md bg-[#e6f5ee] text-[#085e37] font-bold border border-[#b5e2cc]">
+          北京时间 (UTC+8)
         </span>
       </div>
 
@@ -568,26 +721,26 @@
     <section id="view-ledger" class="hidden space-y-3">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <!-- Summary Card -->
-        <div class="lg:col-span-4 rounded-xl p-4 cream-paper flex flex-col justify-between gap-4">
+        <div class="lg:col-span-4 rounded-xl p-4 bg-gradient-to-br from-[#e7f6ee] to-white border border-[#b5e2cc] flex flex-col justify-between gap-4 shadow-sm">
           <div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-[#4a473f]">我的省钱战绩</div>
-            <div class="mt-2 flex items-baseline gap-1.5">
-              <span class="text-lg font-black">¥</span>
+            <div class="text-xs font-extrabold text-[#085e37]">我的省钱战绩</div>
+            <div class="mt-2 flex items-baseline gap-1.5 text-[#111c16]">
+              <span class="text-lg font-black text-[#0b7a48]">¥</span>
               <span id="ledgerTotalSaved" class="mono tabular-nums text-4xl font-black">0.00</span>
             </div>
-            <div class="text-xs text-[#4a473f] mt-1">
-              累计已薅 <strong id="ledgerTotalCount" class="mono text-[#111513]">0</strong> 单
+            <div class="text-xs text-[#43544b] mt-1">
+              累计已薅 <strong id="ledgerTotalCount" class="mono text-[#111c16]">0</strong> 单
             </div>
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="btnManualLedger" class="px-3.5 py-2 rounded-lg bg-[#111513] text-[#b8ff2c] text-xs font-bold hover:opacity-90 cursor-pointer flex items-center gap-1.5">
+            <button type="button" id="btnManualLedger" class="brand-btn px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span>手动记一笔</span>
             </button>
-            <button type="button" id="btnExportLedger" class="px-3.5 py-2 rounded-lg bg-[#dfd9ca] text-[#111513] text-xs font-bold hover:bg-[#d2cbb8] cursor-pointer flex items-center gap-1.5">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>导出账本 JSON</span>
+            <button type="button" id="btnExportLedger" class="px-3.5 py-2 rounded-lg bg-white border border-[#dce4df] text-[#111c16] text-xs font-bold hover:bg-[#edf2ef] cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>复制账本 JSON</span>
             </button>
           </div>
         </div>
@@ -595,8 +748,8 @@
         <!-- Category Breakdown -->
         <div class="lg:col-span-8 surface-panel rounded-xl p-4">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-[#f4f0e6]">按分类省钱分布</h3>
-            <span class="text-[11px] text-[#8f8a7e]">每标记一单自动更新</span>
+            <h3 class="text-sm font-bold text-[#111c16]">按分类省钱分布</h3>
+            <span class="text-[11px] text-[#6c7d73]">每标记一单自动更新</span>
           </div>
           <div id="ledgerBreakdown" class="space-y-2.5 text-xs"></div>
         </div>
@@ -604,27 +757,52 @@
 
       <!-- Ledger Table / List -->
       <div class="surface-panel rounded-xl overflow-hidden">
-        <div class="px-4 py-3 border-b border-[#242d27] flex items-center justify-between">
-          <h3 class="text-sm font-bold text-[#f4f0e6]">已薅明细记录</h3>
-          <button type="button" id="btnClearLedger" class="hidden text-xs text-[#ff4d4f] hover:underline cursor-pointer">清空账本</button>
+        <div class="px-4 py-3 border-b border-[#dce4df] flex items-center justify-between">
+          <h3 class="text-sm font-bold text-[#111c16]">已薅明细记录</h3>
+          <button type="button" id="btnClearLedger" class="hidden text-xs font-semibold text-[#c92a2a] hover:underline cursor-pointer">清空账本</button>
         </div>
-        <div id="ledgerListWrap" class="divide-y divide-[#202823]"></div>
+        <div id="ledgerListWrap" class="divide-y divide-[#edf2ef]"></div>
       </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer class="mt-8 border-t border-[#1c231f] py-5 text-center text-[11px] text-[#6e6a61] px-4">
-    <p>24小时全网薅羊毛情报站 · 仅收纳真实可查的优惠与工具福利，不收广告软文与掺水教程。标有「线报未验证」的金额与口令请在平台内以实时页面为准。</p>
+  <footer class="site-footer mt-8 border-t border-[#dce4df] bg-white/70 py-5 text-center text-[11px] text-[#6c7d73] px-4">
+    <p>24小时全网薅羊毛情报站 · 仅收纳真实可查的优惠与工具福利，涉及登录、绑卡、付款或填写个人信息时请在官方页面自行核实确认。</p>
   </footer>
 
-  <!-- MODAL: MARK AS CLAIMED / MANUAL LEDGER ENTRY -->
-  <div id="claimModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-xl bg-[#151a17] border border-[#334237] p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="claimModalTitle" class="text-base font-extrabold text-[#f4f0e6]">记录一笔已薅战绩</h3>
-        <button type="button" id="btnCloseClaimModal" class="text-[#8f8a7e] hover:text-[#f4f0e6] cursor-pointer">
+  <!-- MOBILE PWA BOTTOM TAB BAR (Thumb-friendly native App feel) -->
+  <nav class="mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#dce4df] grid grid-cols-4" aria-label="移动端主导航">
+    <button type="button" data-tab="feed" class="mobile-nav-btn py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-[#0b7a48] cursor-pointer">
+      <i data-lucide="layers" class="w-4 h-4"></i>
+      <span>情报流</span>
+    </button>
+    <button type="button" data-tab="codes" class="mobile-nav-btn py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-[#6c7d73] cursor-pointer">
+      <i data-lucide="copy" class="w-4 h-4"></i>
+      <span>口令墙</span>
+    </button>
+    <button type="button" data-tab="calendar" class="mobile-nav-btn py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-[#6c7d73] cursor-pointer">
+      <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+      <span>日历</span>
+    </button>
+    <button type="button" data-tab="ledger" class="mobile-nav-btn py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-[#6c7d73] cursor-pointer">
+      <i data-lucide="book-open-check" class="w-4 h-4"></i>
+      <span>账本</span>
+    </button>
+  </nav>
+
+  <!-- BACK TO TOP FLOATING BUTTON -->
+  <button id="btnBackToTop" type="button" aria-label="回到顶部" class="hidden fixed bottom-20 md:bottom-6 right-4 z-30 w-10 h-10 rounded-full bg-white border border-[#dce4df] text-[#111c16] hover:border-[#0b7a48] hover:text-[#0b7a48] shadow-md items-center justify-center cursor-pointer transition-colors">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </button>
+
+  <!-- NATIVE MODAL DIALOG: MARK AS CLAIMED / MANUAL LEDGER ENTRY (Light-dismiss & Esc enabled) -->
+  <dialog id="claimModal" closedby="any" aria-labelledby="claimModalTitle">
+    <div class="p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#edf2ef] pb-3">
+        <h1 id="claimModalTitle" class="text-base font-extrabold text-[#111c16] m-0">记录一笔已薅战绩</h1>
+        <button type="button" id="btnCloseClaimModal" aria-label="关闭弹窗" class="p-1 rounded-lg text-[#6c7d73] hover:text-[#111c16] hover:bg-[#edf2ef] cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -632,39 +810,39 @@
       <form id="claimForm" class="space-y-3">
         <input type="hidden" id="claimItemId" />
         <div>
-          <label class="block text-xs text-[#c8c2b4] mb-1">项目名称</label>
-          <input id="claimTitleInput" type="text" required class="w-full bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-sm text-[#f4f0e6]" />
+          <label for="claimTitleInput" class="block text-xs font-semibold text-[#43544b] mb-1">项目名称</label>
+          <input id="claimTitleInput" type="text" required class="w-full bg-[#f8faf9] border border-[#dce4df] focus:bg-white focus:border-[#0b7a48] outline-none rounded-lg px-3 py-2 text-sm text-[#111c16]" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs text-[#c8c2b4] mb-1">平台</label>
-            <input id="claimPlatformInput" type="text" required class="w-full bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-sm text-[#f4f0e6]" />
+            <label for="claimPlatformInput" class="block text-xs font-semibold text-[#43544b] mb-1">平台</label>
+            <input id="claimPlatformInput" type="text" required class="w-full bg-[#f8faf9] border border-[#dce4df] focus:bg-white focus:border-[#0b7a48] outline-none rounded-lg px-3 py-2 text-sm text-[#111c16]" />
           </div>
           <div>
-            <label class="block text-xs text-[#c8c2b4] mb-1">分类</label>
-            <select id="claimCategoryInput" class="w-full bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-sm text-[#f4f0e6]"></select>
+            <label for="claimCategoryInput" class="block text-xs font-semibold text-[#43544b] mb-1">分类</label>
+            <select id="claimCategoryInput" class="w-full bg-[#f8faf9] border border-[#dce4df] focus:bg-white focus:border-[#0b7a48] outline-none rounded-lg px-3 py-2 text-sm text-[#111c16]"></select>
           </div>
         </div>
         <div>
-          <label class="block text-xs text-[#c8c2b4] mb-1">实际省下金额（人民币 元，填 0 表示纯免费体验/待折算）</label>
-          <input id="claimAmountInput" type="number" min="0" step="0.01" required class="w-full mono bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-sm text-[#b8ff2c] font-bold" />
+          <label for="claimAmountInput" class="block text-xs font-semibold text-[#43544b] mb-1">实际省下金额（元，填 0 表示纯免费白嫖）</label>
+          <input id="claimAmountInput" type="number" min="0" step="0.01" required class="w-full mono bg-[#f8faf9] border border-[#dce4df] focus:bg-white focus:border-[#0b7a48] outline-none rounded-lg px-3 py-2 text-sm text-[#0b7a48] font-extrabold" />
         </div>
         <div>
-          <label class="block text-xs text-[#c8c2b4] mb-1">备注（可选，比如到期提醒日期）</label>
-          <input id="claimNoteInput" type="text" placeholder="例如：已设14天后取消自动续费提醒" class="w-full bg-[#090b0a] border border-[#242d27] focus:border-[#b8ff2c] outline-none rounded-lg px-3 py-2 text-xs text-[#f4f0e6]" />
+          <label for="claimNoteInput" class="block text-xs font-semibold text-[#43544b] mb-1">备注（可选，比如到期取消提醒）</label>
+          <input id="claimNoteInput" type="text" placeholder="例如：已设14天后取消自动续费提醒" class="w-full bg-[#f8faf9] border border-[#dce4df] focus:bg-white focus:border-[#0b7a48] outline-none rounded-lg px-3 py-2 text-xs text-[#111c16]" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="btnCancelClaim" class="px-4 py-2 rounded-lg border border-[#242d27] text-xs font-bold text-[#c8c2b4] hover:text-[#f4f0e6] cursor-pointer">取消</button>
-          <button type="submit" class="neon-btn px-4 py-2 rounded-lg text-xs cursor-pointer">写入我的账本</button>
+          <button type="button" id="btnCancelClaim" class="px-4 py-2 rounded-lg border border-[#dce4df] bg-white text-xs font-bold text-[#43544b] hover:text-[#111c16] hover:bg-[#edf2ef] cursor-pointer">取消</button>
+          <button type="submit" class="brand-btn px-4 py-2 rounded-lg text-xs cursor-pointer">保存入账</button>
         </div>
       </form>
     </div>
-  </div>
+  </dialog>
 
   <!-- TOAST -->
-  <div id="toastEl" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
-    <div class="px-4 py-2.5 rounded-lg bg-[#f4f0e6] text-[#090b0a] text-xs font-extrabold shadow-xl border border-[#b8ff2c] flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-[#090b0a]"></span>
+  <div id="toastEl" role="status" aria-live="polite" class="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-3.5 py-2.5 rounded-xl bg-[#111c16] text-white text-xs font-bold shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#34d399]"></span>
       <span id="toastMsg">已复制</span>
     </div>
   </div>
@@ -674,7 +852,7 @@
       'use strict';
 
       // =========================================================================
-      // 1. CONSTANTS & CATEGORIES (All 11 required categories)
+      // 1. CONSTANTS & CATEGORIES (All 15 categories preserved)
       // =========================================================================
       const CATEGORIES = [
         '全部',
@@ -705,7 +883,8 @@
       const STORAGE_KEYS = {
         favorites: 'wool_station_favs_v1',
         ledger: 'wool_station_ledger_v1',
-        watchKeywords: 'wool_station_watch_v1'
+        watchKeywords: 'wool_station_watch_v1',
+        uiPrefs: 'wool_station_ui_prefs_v1'
       };
 
       // Helper to compute future ISO timestamps relative to now so countdowns are always live & accurate
@@ -1822,6 +2001,13 @@
         searchQuery: '',
         onlyFavorites: false,
         onlyWatchHits: false,
+        onlyZeroCost: false,
+        onlyNoCard: false,
+        onlyUrgent: false,
+        onlyLive: false,
+        expandAllMatrices: false,
+        overviewCollapsed: false,
+        tickerPaused: false,
         items: [],                   // Clean, deduped, non-expired items
         stats: {
           expiredCleaned: 0,
@@ -1855,6 +2041,14 @@
             const arr = JSON.parse(watchRaw);
             if (Array.isArray(arr) && arr.length > 0) state.watchKeywords = arr;
           }
+          const prefsRaw = localStorage.getItem(STORAGE_KEYS.uiPrefs);
+          if (prefsRaw) {
+            const p = JSON.parse(prefsRaw);
+            if (p && typeof p === 'object') {
+              state.overviewCollapsed = Boolean(p.overviewCollapsed);
+              state.expandAllMatrices = Boolean(p.expandAllMatrices);
+            }
+          }
         } catch (e) {
           // Ignore storage restrictions in sandbox
         }
@@ -1865,6 +2059,10 @@
           localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify([...state.favorites]));
           localStorage.setItem(STORAGE_KEYS.ledger, JSON.stringify(state.ledger));
           localStorage.setItem(STORAGE_KEYS.watchKeywords, JSON.stringify(state.watchKeywords));
+          localStorage.setItem(STORAGE_KEYS.uiPrefs, JSON.stringify({
+            overviewCollapsed: state.overviewCollapsed,
+            expandAllMatrices: state.expandAllMatrices
+          }));
         } catch (e) {
           // Ignore storage restrictions
         }
@@ -1919,7 +2117,7 @@
       }
 
       // =========================================================================
-      // 6. HELPERS: TIME, COPY, MATCHING, TOAST
+      // 6. HELPERS: TIME, COPY, SMART CLASSIFICATION, TOAST
       // =========================================================================
       let toastTimer = null;
       function showToast(msg) {
@@ -1933,10 +2131,24 @@
         toastTimer = setTimeout(() => {
           el.classList.add('opacity-0', 'translate-y-2');
           el.classList.remove('opacity-100', 'translate-y-0');
-        }, 2400);
+        }, 2300);
       }
 
-      function copyText(text, label = '口令') {
+      function copyText(text, label = '口令', triggerBtn = null) {
+        const onCopied = () => {
+          showToast(`已复制${label}：${text.length > 28 ? text.slice(0, 28) + '…' : text}`);
+          if (triggerBtn && !triggerBtn.dataset.copying) {
+            triggerBtn.dataset.copying = '1';
+            const prevHtml = triggerBtn.innerHTML;
+            triggerBtn.innerHTML = '<span>✓ 已复制</span>';
+            setTimeout(() => {
+              triggerBtn.innerHTML = prevHtml;
+              delete triggerBtn.dataset.copying;
+              lucide.createIcons();
+            }, 1600);
+          }
+        };
+
         const doFallback = () => {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -1946,7 +2158,7 @@
           ta.select();
           try {
             document.execCommand('copy');
-            showToast(`已复制${label}：${text}`);
+            onCopied();
           } catch (e) {
             showToast('复制失败，请手动选中复制');
           }
@@ -1954,9 +2166,7 @@
         };
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => {
-            showToast(`已复制${label}：${text}`);
-          }).catch(doFallback);
+          navigator.clipboard.writeText(text).then(onCopied).catch(doFallback);
         } else {
           doFallback();
         }
@@ -1977,6 +2187,21 @@
           return { text: `剩 ${days}天 ${pad(hrs)}:${pad(mins)}:${pad(secs)}`, urgent, expired: false, msLeft };
         }
         return { text: `急！剩 ${pad(hrs)}:${pad(mins)}:${pad(secs)}`, urgent: true, expired: false, msLeft };
+      }
+
+      function isZeroCostItem(item) {
+        const pit = item.pitfall || '';
+        if (/非零成本|参考标价|特价\s*[\$¥￥]/.test(pit + ' ' + item.savingsDisplay)) return false;
+        const combined = `${item.title} ${item.savingsDisplay} ${pit} ${item.restrictions ? item.restrictions.originalPrice : ''}`;
+        return /0\s*元|0\s*费率|免费|白嫖|限免|零成本|\$0\b/i.test(combined);
+      }
+
+      function isNoCardItem(item) {
+        if (item.restrictions && item.restrictions.card) {
+          const c = item.restrictions.card;
+          return /免绑卡|无需绑卡|不用绑卡/.test(c) && !/必须绑|需绑/.test(c);
+        }
+        return /免绑卡|无需绑卡/.test(item.pitfall || '');
       }
 
       function getMatchedKeywords(item) {
@@ -2009,22 +2234,22 @@
         let cls = '';
         let icon = '';
         if (level === '官网权威') {
-          cls = 'bg-[#38bdf8]/15 text-[#38bdf8] border-[#38bdf8]/40';
+          cls = 'bg-[#e6f4fe] text-[#0369a1] border-[#bae0fd]';
           icon = 'badge-check';
         } else if (level === '多源互证') {
-          cls = 'bg-[#b8ff2c]/15 text-[#b8ff2c] border-[#b8ff2c]/40';
+          cls = 'bg-[#e6f5ee] text-[#085e37] border-[#b5e2cc]';
           icon = 'check-check';
         } else if (level === '知名媒体') {
-          cls = 'bg-[#f4f0e6]/15 text-[#f4f0e6] border-[#f4f0e6]/30';
+          cls = 'bg-[#f1f5f9] text-[#334155] border-[#cbd5e1]';
           icon = 'newspaper';
         } else {
-          cls = 'bg-[#ff9f1c]/15 text-[#ff9f1c] border-[#ff9f1c]/40';
+          cls = 'bg-[#fef4e2] text-[#9a5200] border-[#f5d49b]';
           icon = 'alert-circle';
         }
         const mergedTag = (mergedSources && mergedSources > 1)
-          ? `<span class="opacity-80 ml-1">· 已合${mergedSources}源</span>`
+          ? `<span class="opacity-80 ml-0.5">· 合${mergedSources}源</span>`
           : '';
-        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold border ${cls}">
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border ${cls}">
           <i data-lucide="${icon}" class="w-3 h-3"></i>${escapeHtml(level)}${mergedTag}
         </span>`;
       }
@@ -2032,7 +2257,21 @@
       // =========================================================================
       // 7. RENDER: DASHBOARD KPI, WOOL INDEX, TICKER, SPOTLIGHT ZONES
       // =========================================================================
+      function applyOverviewCollapseUI() {
+        const box = document.getElementById('overviewContainer');
+        const btn = document.getElementById('btnToggleOverview');
+        const txt = document.getElementById('overviewToggleText');
+        const icon = document.getElementById('overviewToggleIcon');
+        if (!box || !btn) return;
+        box.classList.toggle('hidden', state.overviewCollapsed);
+        btn.setAttribute('aria-expanded', String(!state.overviewCollapsed));
+        if (txt) txt.textContent = state.overviewCollapsed ? '展开总览' : '精简总览';
+        if (icon) icon.setAttribute('data-lucide', state.overviewCollapsed ? 'panel-top-open' : 'panel-top-close');
+      }
+
       function renderDashboard() {
+        applyOverviewCollapseUI();
+
         const items = state.items;
         const totalOnline = items.length;
         const trustedCount = items.filter(i => i.trustLevel !== '线报未验证').length;
@@ -2047,13 +2286,13 @@
         const trustRatio = totalOnline > 0 ? trustedCount / totalOnline : 0;
         const score = Math.min(98, Math.round(52 + Math.min(24, totalOnline * 1.1) + trustRatio * 14 + Math.min(8, expiring24h * 4)));
         let indexLabel = '值得逛逛';
-        let indexComment = '今日情报充足，建议优先看 AI 工具免费额度与 24 小时内急抢项。';
+        let indexComment = '今日情报充足，建议优先看「零成本/免费」与「24h急抢」标签项。';
         if (score >= 88) {
           indexLabel = '极度肥美';
-          indexComment = '今日含金量极高！GitHub 学生包、AI 免费 API、京东国补与 Epic 日更限免同时在线，闭眼冲。';
+          indexComment = '今日含金量极高！GitHub 学生包、OpenRouter 免费 API、京东国补与 Epic 限免同时在线。';
         } else if (score >= 75) {
           indexLabel = '值得出手';
-          indexComment = '可信来源占比稳健，AI 工具与海外云免费额度都很能打，线报项注意领前核对。';
+          indexComment = '已核实来源占比稳健，AI 工具与海外云免费层都很能打，社区线报领前注意核对。';
         }
 
         document.getElementById('woolIndexScore').textContent = score;
@@ -2076,17 +2315,23 @@
         document.getElementById('badgeCodeCount').textContent = codeCount;
         document.getElementById('badgeLedgerCount').textContent = ledgerTotalCount;
 
+        // Live header badge
+        const badgeText = document.getElementById('liveSyncBadgeText');
+        if (badgeText && state.liveMeta) {
+          badgeText.textContent = `已同步 ${state.liveMeta.totalLiveItems} 条实时源 · ${state.liveMeta.generatedAtCn.replace(' (UTC+8)', '')}`;
+        }
+
         // Render Hot Ticker (top 8 by heat, duplicated for seamless loop)
         const topHot = [...items].sort((a, b) => b.heat - a.heat).slice(0, 8);
         const tickerHtml = topHot.map(item => `
-          <button type="button" data-jump-id="${escapeHtml(item.id)}" class="ticker-jump inline-flex items-center gap-2 text-[#f4f0e6] hover:text-[#b8ff2c] transition-colors cursor-pointer shrink-0">
-            <span class="px-1.5 py-0.5 rounded bg-[#202823] text-[#b8ff2c] mono font-bold text-[10px]">🔥${item.heat}</span>
-            <span class="font-bold text-[#c8c2b4]">[${escapeHtml(item.platform)}]</span>
-            <span class="max-w-[260px] truncate">${escapeHtml(item.title)}</span>
-            <span class="text-[#b8ff2c] font-bold">${escapeHtml(item.savingsDisplay)}</span>
+          <button type="button" data-jump-id="${escapeHtml(item.id)}" class="ticker-jump inline-flex items-center gap-1.5 text-[#111c16] hover:text-[#0b7a48] transition-colors cursor-pointer shrink-0">
+            <span class="px-1.5 py-0.5 rounded bg-white border border-[#cde0d5] text-[#0b7a48] mono font-extrabold text-[10px]">🔥${item.heat}</span>
+            <span class="font-bold text-[#43544b]">[${escapeHtml(item.platform)}]</span>
+            <span class="max-w-[260px] truncate font-medium">${escapeHtml(item.title)}</span>
+            <span class="text-[#0b7a48] font-extrabold">${escapeHtml(item.savingsDisplay)}</span>
           </button>
-        `).join('<span class="text-[#334237]">•</span>');
-        document.getElementById('hotTickerTrack').innerHTML = tickerHtml + '<span class="text-[#334237]">•</span>' + tickerHtml;
+        `).join('<span class="text-[#b8cabe]">•</span>');
+        document.getElementById('hotTickerTrack').innerHTML = tickerHtml + '<span class="text-[#b8cabe]">•</span>' + tickerHtml;
 
         // Render AI Zone & Overseas Tools Zone
         const aiItems = items.filter(i => i.category === 'AI工具').sort((a, b) => b.heat - a.heat);
@@ -2104,26 +2349,26 @@
       function renderSpotlightTopCard(containerId, item, zoneName) {
         const el = document.getElementById(containerId);
         if (!item) {
-          el.innerHTML = `<div class="text-xs text-[#8f8a7e]">暂无${zoneName}在线情报</div>`;
+          el.innerHTML = `<div class="text-xs text-[#6c7d73]">暂无${zoneName}在线情报</div>`;
           return;
         }
         el.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
+          <div class="flex items-start justify-between gap-2.5">
             <div class="min-w-0 space-y-1">
               <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span class="px-1.5 py-0.5 rounded bg-[#b8ff2c]/15 text-[#b8ff2c] font-bold">最热 TOP 1 · 🔥${item.heat}</span>
-                <span class="font-bold text-[#f4f0e6]">${escapeHtml(item.platform)}</span>
-                <span class="text-[#8f8a7e]">${escapeHtml(item.trustLevel)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[#e6f5ee] text-[#085e37] font-extrabold">TOP 1 · 🔥${item.heat}</span>
+                <span class="font-bold text-[#111c16]">${escapeHtml(item.platform)}</span>
+                <span class="text-[#6c7d73]">${escapeHtml(item.trustLevel)}</span>
               </div>
-              <div class="text-xs sm:text-sm font-bold text-[#f4f0e6] line-clamp-2 leading-snug">${escapeHtml(item.title)}</div>
-              <div class="text-[11px] text-[#c8c2b4]">
-                门槛速览：${escapeHtml(item.restrictions ? `${item.restrictions.card} · ${item.restrictions.region}` : item.pitfall)}
+              <div class="text-xs sm:text-sm font-extrabold text-[#111c16] line-clamp-2 leading-snug">${escapeHtml(item.title)}</div>
+              <div class="text-[11px] text-[#43544b] line-clamp-1">
+                门槛：${escapeHtml(item.restrictions ? `${item.restrictions.card} · ${item.restrictions.region}` : item.pitfall)}
               </div>
             </div>
             <div class="shrink-0 text-right space-y-1.5">
-              <div class="text-xs sm:text-sm font-black text-[#b8ff2c] whitespace-nowrap">${escapeHtml(item.savingsDisplay)}</div>
-              <button type="button" data-jump-id="${escapeHtml(item.id)}" class="ticker-jump px-2.5 py-1 rounded bg-[#202823] hover:bg-[#b8ff2c] hover:text-[#090b0a] text-[#f4f0e6] text-[11px] font-bold transition-colors cursor-pointer">
-                直达详情
+              <div class="text-xs sm:text-sm font-black text-[#0b7a48] whitespace-nowrap">${escapeHtml(item.savingsDisplay)}</div>
+              <button type="button" data-jump-id="${escapeHtml(item.id)}" class="ticker-jump px-2.5 py-1 rounded-md bg-white border border-[#dce4df] hover:border-[#0b7a48] hover:text-[#0b7a48] text-[#111c16] text-[11px] font-bold transition-colors cursor-pointer">
+                查看卡片
               </button>
             </div>
           </div>
@@ -2143,16 +2388,22 @@
 
         const html = CATEGORIES.map(cat => {
           const active = state.category === cat;
+          const cnt = counts[cat] || 0;
           const isHighlight = ['AI工具', '海外工具', '虚拟卡', 'eSIM', 'VPS服务器', '域名优惠'].includes(cat);
-          const baseCls = active
-            ? 'bg-[#b8ff2c] text-[#090b0a] border-[#b8ff2c]'
-            : isHighlight
-              ? 'bg-[#1a221d] text-[#f4f0e6] border-[#394b3e] hover:border-[#b8ff2c]'
-              : 'bg-[#090b0a] text-[#c8c2b4] border-[#242d27] hover:border-[#3c4a40] hover:text-[#f4f0e6]';
+          let baseCls = '';
+          if (active) {
+            baseCls = 'bg-[#0b7a48] text-white border-[#0b7a48] shadow-sm';
+          } else if (cnt === 0) {
+            baseCls = 'bg-[#f8faf9] text-[#9aa8a0] border-[#e6ece8] hover:border-[#c5d1ca]';
+          } else if (isHighlight) {
+            baseCls = 'bg-[#f2f8f5] text-[#111c16] border-[#c8dfd2] hover:border-[#0b7a48]';
+          } else {
+            baseCls = 'bg-white text-[#43544b] border-[#dce4df] hover:border-[#0b7a48] hover:text-[#111c16]';
+          }
           return `
             <button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer flex items-center gap-1 ${baseCls}">
               <span>${escapeHtml(cat)}</span>
-              <span class="mono text-[10px] opacity-75">${counts[cat] || 0}</span>
+              <span class="mono text-[10px] ${active ? 'text-white/90' : 'opacity-75'}">${cnt}</span>
             </button>
           `;
         }).join('');
@@ -2160,13 +2411,22 @@
       }
 
       function renderWatchKeywords() {
-        const html = state.watchKeywords.map(kw => `
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#b8ff2c]/12 border border-[#b8ff2c]/35 text-[#b8ff2c] font-semibold">
-            <span>${escapeHtml(kw)}</span>
-            <button type="button" data-remove-kw="${escapeHtml(kw)}" class="hover:text-[#ff4d4f] cursor-pointer leading-none" title="取消关注">×</button>
-          </span>
-        `).join('');
-        document.getElementById('watchKeywordsList').innerHTML = html || '<span class="text-[#6e6a61]">暂无关注词</span>';
+        const currentQ = state.searchQuery.trim().toLowerCase();
+        const html = state.watchKeywords.map(kw => {
+          const isActiveFilter = currentQ === kw.trim().toLowerCase();
+          const pillCls = isActiveFilter
+            ? 'bg-[#0b7a48] text-white border-[#0b7a48]'
+            : 'bg-[#e6f5ee] border-[#b5e2cc] text-[#085e37] hover:border-[#0b7a48]';
+          return `
+            <span class="inline-flex items-center rounded-md border text-xs font-semibold transition-colors ${pillCls}">
+              <button type="button" data-filter-kw="${escapeHtml(kw)}" class="px-2 py-0.5 cursor-pointer" title="点击按「${escapeHtml(kw)}」筛选（再次点击取消）">
+                ${escapeHtml(kw)}
+              </button>
+              <button type="button" data-remove-kw="${escapeHtml(kw)}" aria-label="移除关注词 ${escapeHtml(kw)}" class="pr-1.5 pl-0.5 py-0.5 opacity-70 hover:opacity-100 hover:text-[#c92a2a] cursor-pointer leading-none" title="删除该关注词">×</button>
+            </span>
+          `;
+        }).join('');
+        document.getElementById('watchKeywordsList').innerHTML = html || '<span class="text-[#6c7d73]">暂无关注词</span>';
       }
 
       function getFilteredItems() {
@@ -2177,6 +2437,10 @@
           if (state.category !== '全部' && item.category !== state.category) return false;
           if (state.onlyFavorites && !state.favorites.has(item.id)) return false;
           if (state.onlyWatchHits && getMatchedKeywords(item).length === 0) return false;
+          if (state.onlyZeroCost && !isZeroCostItem(item)) return false;
+          if (state.onlyNoCard && !isNoCardItem(item)) return false;
+          if (state.onlyUrgent && !(item.expiresAt && formatCountdown(item.expiresAt).urgent)) return false;
+          if (state.onlyLive && !item.isLiveFeed) return false;
           if (q) {
             const haystack = [
               item.platform,
@@ -2208,21 +2472,33 @@
         const filtered = getFilteredItems();
         const favTotal = state.items.filter(i => state.favorites.has(i.id)).length;
         const watchTotal = state.items.filter(i => getMatchedKeywords(i).length > 0).length;
+        const zeroCostTotal = state.items.filter(isZeroCostItem).length;
+        const noCardTotal = state.items.filter(isNoCardItem).length;
+        const urgentTotal = state.items.filter(i => i.expiresAt && formatCountdown(i.expiresAt).urgent).length;
+        const liveTotal = state.items.filter(i => i.isLiveFeed).length;
 
         document.getElementById('favCountBadge').textContent = favTotal;
         document.getElementById('watchHitCountBadge').textContent = watchTotal;
+        document.getElementById('zeroCostCountBadge').textContent = zeroCostTotal;
+        document.getElementById('noCardCountBadge').textContent = noCardTotal;
+        document.getElementById('urgentCountBadge').textContent = urgentTotal;
+        document.getElementById('liveCountBadge').textContent = liveTotal;
         document.getElementById('feedShowingCount').textContent = filtered.length;
 
         // Active filter hints
         const activeHints = [];
-        if (state.trustFilter === 'trusted') activeHints.push('仅可信来源');
-        if (state.trustFilter === 'unverified') activeHints.push('仅线报未验证');
+        if (state.trustFilter === 'trusted') activeHints.push('已核实源');
+        if (state.trustFilter === 'unverified') activeHints.push('社区线报');
         if (state.category !== '全部') activeHints.push(`分类：${state.category}`);
+        if (state.onlyZeroCost) activeHints.push('零成本/免费');
+        if (state.onlyNoCard) activeHints.push('免绑卡');
+        if (state.onlyUrgent) activeHints.push('24h急抢');
+        if (state.onlyLive) activeHints.push('实时新抓');
         if (state.onlyFavorites) activeHints.push('只看收藏');
-        if (state.onlyWatchHits) activeHints.push('只看命中关注词');
+        if (state.onlyWatchHits) activeHints.push('命中关注词');
         if (state.searchQuery.trim()) activeHints.push(`搜索：“${state.searchQuery.trim()}”`);
 
-        document.getElementById('feedActiveFilterText').textContent = activeHints.length ? `· ${activeHints.join(' / ')}` : '';
+        document.getElementById('feedActiveFilterText').textContent = activeHints.length ? `· 已按 [${activeHints.join(' + ')}] 过滤` : '';
         document.getElementById('btnResetFilters').classList.toggle('hidden', activeHints.length === 0);
 
         const grid = document.getElementById('intelGrid');
@@ -2231,6 +2507,7 @@
         if (filtered.length === 0) {
           grid.innerHTML = '';
           empty.classList.remove('hidden');
+          lucide.createIcons();
           return;
         }
         empty.classList.add('hidden');
@@ -2244,50 +2521,66 @@
         const isFav = state.favorites.has(item.id);
         const claimed = isItemClaimed(item.id);
         const cd = formatCountdown(item.expiresAt);
+        const zeroCost = isZeroCostItem(item);
+        const noCard = isNoCardItem(item);
 
-        // AI & Overseas Restrictions Matrix (Requirement 8)
+        // Quick at-a-glance tags (1-second decision pills) + Collapsible 6-field matrix
+        const quickTags = [];
+        if (item.isLiveFeed) {
+          quickTags.push(`<span class="px-2 py-0.5 rounded bg-[#e6f5ee] text-[#085e37] font-bold text-[11px]">📡 实时采集</span>`);
+        }
+        if (zeroCost) {
+          quickTags.push(`<span class="px-2 py-0.5 rounded bg-[#e6f5ee] text-[#085e37] font-semibold text-[11px]">零成本</span>`);
+        }
+        if (noCard) {
+          quickTags.push(`<span class="px-2 py-0.5 rounded bg-[#f1f5f9] text-[#334155] font-semibold text-[11px]">免绑卡</span>`);
+        } else if (item.restrictions && item.restrictions.card) {
+          quickTags.push(`<span class="px-2 py-0.5 rounded bg-[#fef4e2] text-[#9a5200] font-semibold text-[11px]">需核对绑卡要求</span>`);
+        }
+        if (item.restrictions && item.restrictions.region) {
+          const shortRegion = item.restrictions.region.length > 14 ? item.restrictions.region.slice(0, 14) + '…' : item.restrictions.region;
+          quickTags.push(`<span class="px-2 py-0.5 rounded bg-[#f4f6f5] text-[#43544b] text-[11px]">${escapeHtml(shortRegion)}</span>`);
+        }
+
         let restrictionsHtml = '';
         if (item.restrictions) {
           const r = item.restrictions;
           restrictionsHtml = `
-            <div class="rounded-lg bg-[#0d100e] border border-[#242d27] p-2.5 space-y-1.5">
-              <div class="flex items-center justify-between text-[11px] font-bold text-[#c8c2b4]">
-                <span class="flex items-center gap-1 text-[#b8ff2c]">
-                  <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
-                  门槛与防坑参数速查（地区/身份/绑卡/续费/原价）
-                </span>
-                <span class="text-[#f4f0e6] mono">${escapeHtml(r.originalPrice)}</span>
+            <details class="card-matrix rounded-lg bg-[#f8faf9] border border-[#e3eae6] px-3 py-2" ${state.expandAllMatrices ? 'open' : ''}>
+              <summary class="text-xs font-bold text-[#43544b] hover:text-[#0b7a48] w-full justify-between">
+                <span>门槛与防坑参数详表（地区 / 身份 / 绑卡 / 续费）</span>
+                <span class="mono text-[11px] font-semibold text-[#6c7d73] ml-auto">${escapeHtml(r.originalPrice)}</span>
+              </summary>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] leading-snug pt-2.5 mt-2 border-t border-[#e5ece8]">
+                <div class="bg-white border border-[#edf2ef] rounded px-2 py-1.5"><span class="text-[#6c7d73]">适用地区：</span><span class="text-[#111c16] font-medium">${escapeHtml(r.region)}</span></div>
+                <div class="bg-white border border-[#edf2ef] rounded px-2 py-1.5"><span class="text-[#6c7d73]">身份要求：</span><span class="text-[#111c16] font-medium">${escapeHtml(r.student)}</span></div>
+                <div class="bg-white border border-[#edf2ef] rounded px-2 py-1.5"><span class="text-[#6c7d73]">绑卡要求：</span><span class="text-[#111c16] font-medium">${escapeHtml(r.card)}</span></div>
+                <div class="bg-white border border-[#edf2ef] rounded px-2 py-1.5"><span class="text-[#6c7d73]">续费机制：</span><span class="text-[#111c16] font-medium">${escapeHtml(r.autoRenew)}</span></div>
+                <div class="bg-white border border-[#edf2ef] rounded px-2 py-1.5"><span class="text-[#6c7d73]">水印限制：</span><span class="text-[#111c16] font-medium">${escapeHtml(r.watermark)}</span></div>
+                <div class="bg-white border border-[#edf2ef] rounded px-2 py-1.5"><span class="text-[#6c7d73]">商用规则：</span><span class="text-[#111c16] font-medium">${escapeHtml(r.commercial)}</span></div>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] leading-snug">
-                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">地区：</span><span class="text-[#f4f0e6]">${escapeHtml(r.region)}</span></div>
-                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">学生资格：</span><span class="text-[#f4f0e6]">${escapeHtml(r.student)}</span></div>
-                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">是否绑卡：</span><span class="text-[#f4f0e6]">${escapeHtml(r.card)}</span></div>
-                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">自动续费：</span><span class="text-[#f4f0e6]">${escapeHtml(r.autoRenew)}</span></div>
-                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">免费水印：</span><span class="text-[#f4f0e6]">${escapeHtml(r.watermark)}</span></div>
-                <div class="bg-[#151a17] rounded px-2 py-1"><span class="text-[#8f8a7e]">商用限制：</span><span class="text-[#f4f0e6]">${escapeHtml(r.commercial)}</span></div>
-              </div>
-            </div>
+            </details>
           `;
         }
 
-        // Copyable Code / Invite Code Box (Requirement 4 & 8)
+        // Copyable Code / Invite Code Ticket
         let codeBoxHtml = '';
         if (item.code) {
           const inviteStrip = item.inviteMeta ? `
-            <div class="mt-2 pt-2 border-t border-[#d8d2c3] text-[11px] text-[#2d2b26] space-y-0.5">
-              <div><strong>邀请码规则：</strong>${escapeHtml(item.inviteMeta.newUserOnly)} · ${escapeHtml(item.inviteMeta.deadline)} · ${escapeHtml(item.inviteMeta.limit)}</div>
-              <div class="text-[#b91c1c] font-extrabold">⚠️ 提醒：不要付费买码！官方邀请码均免费，花钱买码易被骗。</div>
+            <div class="mt-2 pt-2 border-t border-[#e5dec9] text-[11px] text-[#43544b] space-y-0.5">
+              <div><strong>适用规则：</strong>${escapeHtml(item.inviteMeta.newUserOnly)} · ${escapeHtml(item.inviteMeta.deadline)} · ${escapeHtml(item.inviteMeta.limit)}</div>
+              <div class="text-[#c92a2a] font-bold">提醒：官方邀请码均免费公开，请勿付费买码。</div>
             </div>
           ` : '';
 
           codeBoxHtml = `
-            <div class="rounded-lg cream-paper p-2.5">
+            <div class="rounded-lg ticket-box p-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="text-[10px] font-bold text-[#5a564c] uppercase">${escapeHtml(item.codeType || '口令 / 优惠码')}${item.savingsUncertain ? ' · 领前请在平台内确认' : ''}</div>
-                  <div class="mono font-black text-xs sm:text-sm text-[#090b0a] break-all">${escapeHtml(item.code)}</div>
+                  <div class="text-[10px] font-bold text-[#6c7d73]">${escapeHtml(item.codeType || '口令 / 优惠码')}${item.savingsUncertain ? ' · 领前请在平台内确认' : ''}</div>
+                  <div class="mono font-black text-xs sm:text-sm text-[#111c16] break-all mt-0.5">${escapeHtml(item.code)}</div>
                 </div>
-                <button type="button" data-copy="${escapeHtml(item.code)}" class="copy-code-btn shrink-0 px-3 py-1.5 rounded-md bg-[#111513] text-[#b8ff2c] text-xs font-extrabold hover:opacity-90 cursor-pointer flex items-center gap-1">
+                <button type="button" data-copy="${escapeHtml(item.code)}" class="copy-code-btn shrink-0 px-3 py-1.5 rounded-md bg-[#111c16] hover:bg-[#0b7a48] text-white text-xs font-bold cursor-pointer flex items-center gap-1 transition-colors">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                   <span>一键复制</span>
                 </button>
@@ -2297,86 +2590,90 @@
           `;
         }
 
-        // Unverified warning banner (Requirement 5)
+        // Unverified warning banner
         const unverifiedBanner = item.trustLevel === '线报未验证' ? `
-          <div class="text-[11px] px-2.5 py-1.5 rounded-md bg-[#ff9f1c]/12 border border-[#ff9f1c]/35 text-[#ff9f1c] font-semibold flex items-center gap-1.5">
+          <div class="text-[11px] px-2.5 py-1.5 rounded-lg bg-[#fef4e2] border border-[#f5d49b] text-[#9a5200] font-semibold flex items-center gap-1.5">
             <i data-lucide="help-circle" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>线报未验证：金额、名额或口令可能随时变动，请先在平台内确认再操作。</span>
+            <span>社区线报待核实：金额、名额或口令可能随时变动，请以官方页面实时说明为准。</span>
           </div>
         ` : '';
 
         // Countdown Pill
         const countdownHtml = item.expiresAt
-          ? `<span data-countdown-id="${escapeHtml(item.id)}" class="countdown-el mono tabular-nums text-[11px] font-bold px-2 py-1 rounded ${cd.urgent ? 'bg-[#ff4d4f]/15 text-[#ff4d4f] border border-[#ff4d4f]/40' : 'bg-[#202823] text-[#f4f0e6]'}">${escapeHtml(cd.text)}</span>`
-          : `<span class="text-[11px] font-semibold px-2 py-1 rounded bg-[#202823] text-[#c8c2b4]">${escapeHtml(item.longTermLabel || '长期有效')}</span>`;
+          ? `<span data-countdown-id="${escapeHtml(item.id)}" class="countdown-el mono tabular-nums text-[11px] font-bold px-2 py-1 rounded-md ${cd.urgent ? 'bg-[#fff1f1] text-[#c92a2a] border border-[#f8c7c7]' : 'bg-[#f4f6f5] text-[#43544b] border border-[#dce4df]'}">${escapeHtml(cd.text)}</span>`
+          : `<span class="text-[11px] font-semibold px-2 py-1 rounded-md bg-[#f4f6f5] text-[#6c7d73] border border-[#e5ece8]">${escapeHtml(item.longTermLabel || '长期有效')}</span>`;
 
         return `
           <article id="card-${escapeHtml(item.id)}" class="intel-card rounded-xl p-4 flex flex-col justify-between gap-3 ${matchedKws.length ? 'keyword-hit' : ''}">
-            <div class="space-y-3">
+            <div class="space-y-2.5">
               <!-- Top Meta Row -->
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded bg-[#f4f0e6] text-[#090b0a] font-black text-xs">${escapeHtml(item.platform)}</span>
-                  <span class="px-2 py-0.5 rounded bg-[#202823] text-[#c8c2b4] font-bold text-[11px]">${escapeHtml(item.category)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#111c16] text-white font-extrabold text-xs">${escapeHtml(item.platform)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#edf2ef] text-[#43544b] font-bold text-[11px]">${escapeHtml(item.category)}</span>
                   ${trustBadgeHtml(item.trustLevel, item.mergedSources)}
-                  ${matchedKws.length ? `<span class="px-2 py-0.5 rounded bg-[#b8ff2c] text-[#090b0a] font-black text-[11px]">命中：${escapeHtml(matchedKws.join('/'))}</span>` : ''}
+                  ${matchedKws.length ? `<span class="px-2 py-0.5 rounded-md bg-[#e6f5ee] text-[#085e37] border border-[#b5e2cc] font-extrabold text-[11px]">命中：${escapeHtml(matchedKws.join('/'))}</span>` : ''}
                 </div>
-                <div class="mono text-xs font-extrabold text-[#b8ff2c] flex items-center gap-1 shrink-0" title="全网综合热度">
+                <div class="mono text-xs font-extrabold text-[#0b7a48] flex items-center gap-0.5 shrink-0" title="全网综合热度">
                   <span>🔥</span><span>${item.heat}</span>
                 </div>
               </div>
 
               <!-- Title & Savings Hero -->
               <div class="flex items-start justify-between gap-3">
-                <h3 class="text-sm sm:text-[15px] font-extrabold text-[#f4f0e6] leading-snug">
+                <h3 class="text-sm sm:text-[15px] font-extrabold text-[#111c16] leading-snug">
                   ${escapeHtml(item.title)}
                 </h3>
                 <div class="shrink-0 text-right">
-                  <div class="text-[10px] text-[#8f8a7e]">能省多少</div>
-                  <div class="text-sm sm:text-base font-black whitespace-nowrap ${item.savingsUncertain ? 'text-[#ff9f1c]' : 'text-[#b8ff2c]'}">
+                  <div class="text-[10px] text-[#6c7d73]">预估优惠</div>
+                  <div class="text-sm sm:text-base font-black whitespace-nowrap ${item.savingsUncertain ? 'text-[#9a5200]' : 'text-[#0b7a48]'}">
                     ${escapeHtml(item.savingsDisplay)}
                   </div>
                 </div>
               </div>
 
+              <!-- Quick 1-second scan chips -->
+              ${quickTags.length ? `<div class="flex flex-wrap items-center gap-1.5">${quickTags.join('')}</div>` : ''}
+
               ${unverifiedBanner}
               ${codeBoxHtml}
-              ${restrictionsHtml}
 
               <!-- How to Claim Steps -->
-              <div class="space-y-1">
-                <div class="text-[11px] font-bold text-[#8f8a7e]">怎么领（说人话版）：</div>
-                <ol class="space-y-1 text-xs text-[#dfd9cc] leading-relaxed pl-4 list-decimal">
+              <div class="space-y-1 pt-0.5">
+                <div class="text-[11px] font-bold text-[#6c7d73]">领取指南：</div>
+                <ol class="space-y-1 text-xs text-[#2c3c33] leading-relaxed pl-4 list-decimal">
                   ${(item.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}
                 </ol>
               </div>
 
+              ${restrictionsHtml}
+
               <!-- Pitfall Warning -->
-              <div class="rounded-lg bg-[#ff4d4f]/8 border border-[#ff4d4f]/30 px-3 py-2 text-xs leading-relaxed">
-                <span class="font-extrabold text-[#ff7875]">防坑提醒：</span>
-                <span class="text-[#f4f0e6]/90">${escapeHtml(item.pitfall)}</span>
+              <div class="rounded-lg bg-[#fff5f5] border border-[#f8d0d0] px-3 py-2 text-xs leading-relaxed">
+                <span class="font-extrabold text-[#c92a2a]">防坑与费用提示：</span>
+                <span class="text-[#4a2525]">${escapeHtml(item.pitfall)}</span>
               </div>
             </div>
 
-            <!-- Footer Actions -->
-            <div class="pt-2.5 border-t border-[#222b25] flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
+            <!-- Footer Actions (Clear primary CTA + secondary actions) -->
+            <div class="pt-2.5 border-t border-[#edf2ef] flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
                 ${countdownHtml}
-                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#c8c2b4] hover:text-[#b8ff2c] inline-flex items-center gap-1">
-                  <span>来源链接</span>
-                  <i data-lucide="external-link" class="w-3 h-3"></i>
-                </a>
               </div>
 
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-fav-id="${escapeHtml(item.id)}" class="fav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer flex items-center gap-1 ${isFav ? 'bg-[#b8ff2c]/15 text-[#b8ff2c] border-[#b8ff2c]/50' : 'bg-[#0d100e] text-[#c8c2b4] border-[#242d27] hover:border-[#b8ff2c]'}">
-                  <i data-lucide="star" class="w-3.5 h-3.5 ${isFav ? 'fill-[#b8ff2c]' : ''}"></i>
+              <div class="flex items-center gap-1.5 ml-auto">
+                <button type="button" data-fav-id="${escapeHtml(item.id)}" aria-pressed="${isFav}" class="fav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer flex items-center gap-1 ${isFav ? 'bg-[#fef4e2] text-[#9a5200] border-[#f5d49b]' : 'bg-white text-[#43544b] border-[#dce4df] hover:border-[#0b7a48] hover:text-[#111c16]'}" title="${isFav ? '取消收藏' : '加入收藏'}">
+                  <i data-lucide="star" class="w-3.5 h-3.5 ${isFav ? 'fill-[#f59e0b] text-[#f59e0b]' : ''}"></i>
                   <span>${isFav ? '已收藏' : '收藏'}</span>
                 </button>
-                <button type="button" data-claim-id="${escapeHtml(item.id)}" class="claim-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer flex items-center gap-1 ${claimed ? 'bg-[#b8ff2c] text-[#090b0a]' : 'bg-[#202823] text-[#f4f0e6] hover:bg-[#b8ff2c] hover:text-[#090b0a]'}">
+                <button type="button" data-claim-id="${escapeHtml(item.id)}" class="claim-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer flex items-center gap-1 ${claimed ? 'bg-[#e6f5ee] text-[#085e37] border-[#b5e2cc]' : 'bg-white text-[#43544b] border-[#dce4df] hover:border-[#0b7a48] hover:text-[#0b7a48]'}">
                   <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                  <span>${claimed ? '已薅到' : '标记已薅'}</span>
+                  <span>${claimed ? '已记账' : '记一笔'}</span>
                 </button>
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="brand-btn px-3 py-1.5 rounded-lg text-xs inline-flex items-center gap-1 no-underline">
+                  <span>直达领取</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
               </div>
             </div>
           </article>
@@ -2390,29 +2687,29 @@
         const withCodes = state.items.filter(i => i.code).sort((a, b) => b.heat - a.heat);
         const grid = document.getElementById('codeWallGrid');
         if (!withCodes.length) {
-          grid.innerHTML = `<div class="col-span-full surface-panel rounded-xl p-8 text-center text-xs text-[#8f8a7e]">当前没有可复制的口令或邀请码。</div>`;
+          grid.innerHTML = `<div class="col-span-full surface-panel rounded-xl p-8 text-center text-xs text-[#6c7d73]">当前没有可复制的口令或邀请码。</div>`;
           return;
         }
         grid.innerHTML = withCodes.map(item => `
           <div class="surface-panel rounded-xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-2">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded bg-[#f4f0e6] text-[#090b0a] font-black text-xs">${escapeHtml(item.platform)}</span>
-                  <span class="text-[11px] text-[#8f8a7e]">${escapeHtml(item.category)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#111c16] text-white font-extrabold text-xs">${escapeHtml(item.platform)}</span>
+                  <span class="text-[11px] text-[#6c7d73] font-semibold">${escapeHtml(item.category)}</span>
                 </div>
                 ${trustBadgeHtml(item.trustLevel, item.mergedSources)}
               </div>
-              <div class="text-xs font-bold text-[#f4f0e6] leading-snug">${escapeHtml(item.title)}</div>
-              <div class="rounded-lg cream-paper p-2.5 flex items-center justify-between gap-2">
-                <div class="mono font-black text-xs text-[#090b0a] break-all">${escapeHtml(item.code)}</div>
-                <button type="button" data-copy="${escapeHtml(item.code)}" class="copy-code-btn shrink-0 px-2.5 py-1 rounded bg-[#111513] text-[#b8ff2c] text-[11px] font-bold cursor-pointer">复制</button>
+              <div class="text-xs sm:text-sm font-extrabold text-[#111c16] leading-snug">${escapeHtml(item.title)}</div>
+              <div class="rounded-lg ticket-box p-2.5 flex items-center justify-between gap-2">
+                <div class="mono font-black text-xs text-[#111c16] break-all">${escapeHtml(item.code)}</div>
+                <button type="button" data-copy="${escapeHtml(item.code)}" class="copy-code-btn shrink-0 px-2.5 py-1.5 rounded-md bg-[#0b7a48] hover:bg-[#08633a] text-white text-[11px] font-bold cursor-pointer">复制</button>
               </div>
-              <div class="text-[11px] text-[#c8c2b4]">${escapeHtml(item.pitfall)}</div>
+              <div class="text-[11px] text-[#43544b] leading-relaxed">${escapeHtml(item.pitfall)}</div>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-[#202823] text-[11px]">
-              <span class="font-bold ${item.savingsUncertain ? 'text-[#ff9f1c]' : 'text-[#b8ff2c]'}">${escapeHtml(item.savingsDisplay)}</span>
-              <button type="button" data-jump-id="${escapeHtml(item.id)}" class="ticker-jump text-[#f4f0e6] hover:text-[#b8ff2c] font-bold cursor-pointer">看完整步骤 →</button>
+            <div class="flex items-center justify-between pt-2.5 border-t border-[#edf2ef] text-xs">
+              <span class="font-extrabold ${item.savingsUncertain ? 'text-[#9a5200]' : 'text-[#0b7a48]'}">${escapeHtml(item.savingsDisplay)}</span>
+              <button type="button" data-jump-id="${escapeHtml(item.id)}" class="ticker-jump text-[#111c16] hover:text-[#0b7a48] font-bold cursor-pointer">查看完整步骤 →</button>
             </div>
           </div>
         `).join('');
@@ -2424,18 +2721,18 @@
       // =========================================================================
       function renderCalendar() {
         const html = CALENDAR_EVENTS.map(ev => `
-          <div class="surface-panel rounded-xl p-4 flex flex-col justify-between gap-3 ${ev.urgent ? 'border-[#b8ff2c]/50' : ''}">
+          <div class="surface-panel rounded-xl p-4 flex flex-col justify-between gap-3 ${ev.urgent ? 'border-[#b5e2cc] bg-gradient-to-b from-[#f4fbf7] to-white' : ''}">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="mono text-xs font-black px-2 py-0.5 rounded ${ev.urgent ? 'bg-[#b8ff2c] text-[#090b0a]' : 'bg-[#202823] text-[#f4f0e6]'}">${escapeHtml(ev.date)}</span>
-                <span class="mono text-[11px] text-[#8f8a7e]">${escapeHtml(ev.time)}</span>
+                <span class="mono text-xs font-extrabold px-2 py-0.5 rounded-md ${ev.urgent ? 'bg-[#0b7a48] text-white' : 'bg-[#edf2ef] text-[#111c16]'}">${escapeHtml(ev.date)}</span>
+                <span class="mono text-[11px] font-semibold text-[#6c7d73]">${escapeHtml(ev.time)}</span>
               </div>
-              <div class="text-sm font-extrabold text-[#f4f0e6]">${escapeHtml(ev.title)}</div>
-              <p class="text-xs text-[#c8c2b4] leading-relaxed">${escapeHtml(ev.desc)}</p>
+              <div class="text-sm font-extrabold text-[#111c16]">${escapeHtml(ev.title)}</div>
+              <p class="text-xs text-[#43544b] leading-relaxed">${escapeHtml(ev.desc)}</p>
             </div>
-            <div class="pt-2 border-t border-[#202823] flex items-center justify-between">
-              <span class="text-[11px] font-bold ${ev.urgent ? 'text-[#ff4d4f]' : 'text-[#b8ff2c]'}">${escapeHtml(ev.tag)}</span>
-              <button type="button" data-jump-id="${escapeHtml(ev.targetId)}" class="ticker-jump text-xs font-bold text-[#f4f0e6] hover:text-[#b8ff2c] cursor-pointer">定位到该情报 →</button>
+            <div class="pt-2.5 border-t border-[#edf2ef] flex items-center justify-between">
+              <span class="text-[11px] font-extrabold ${ev.urgent ? 'text-[#c92a2a]' : 'text-[#0b7a48]'}">${escapeHtml(ev.tag)}</span>
+              <button type="button" data-jump-id="${escapeHtml(ev.targetId)}" class="ticker-jump text-xs font-bold text-[#0b7a48] hover:underline cursor-pointer">定位到该情报 →</button>
             </div>
           </div>
         `).join('');
@@ -2454,7 +2751,7 @@
         // Category breakdown bars
         const breakdownEl = document.getElementById('ledgerBreakdown');
         if (state.ledger.length === 0) {
-          breakdownEl.innerHTML = `<div class="py-6 text-center text-[#8f8a7e]">还没有已薅记录。去「情报流」点任意卡片右下角的「标记已薅」，或者点左侧「手动记一笔」开始记账。</div>`;
+          breakdownEl.innerHTML = `<div class="py-6 text-center text-[#6c7d73]">还没有已薅记录。去「情报流」点任意卡片右下角的「记一笔」，或点左侧「手动记一笔」开始累计省钱战绩。</div>`;
         } else {
           const byCat = {};
           for (const row of state.ledger) {
@@ -2467,11 +2764,11 @@
             return `
               <div class="space-y-1">
                 <div class="flex justify-between">
-                  <span class="font-bold text-[#f4f0e6]">${escapeHtml(cat)}</span>
-                  <span class="mono font-bold text-[#b8ff2c]">¥${amt.toFixed(2)}</span>
+                  <span class="font-bold text-[#111c16]">${escapeHtml(cat)}</span>
+                  <span class="mono font-bold text-[#0b7a48]">¥${amt.toFixed(2)}</span>
                 </div>
-                <div class="h-2 rounded-full bg-[#090b0a] overflow-hidden">
-                  <div class="h-full bg-[#b8ff2c] rounded-full" style="width:${pct}%"></div>
+                <div class="h-2 rounded-full bg-[#edf2ef] overflow-hidden">
+                  <div class="h-full bg-[#0b7a48] rounded-full" style="width:${pct}%"></div>
                 </div>
               </div>
             `;
@@ -2481,38 +2778,45 @@
         // List rows
         const listEl = document.getElementById('ledgerListWrap');
         if (state.ledger.length === 0) {
-          listEl.innerHTML = `<div class="p-8 text-center text-xs text-[#8f8a7e]">账本目前干干净净，等你拿下今天第一单！</div>`;
+          listEl.innerHTML = `<div class="p-8 text-center text-xs text-[#6c7d73]">账本目前还是空的，拿下今天第一单免费福利吧！</div>`;
           return;
         }
         listEl.innerHTML = state.ledger.map(entry => `
-          <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 hover:bg-[#161c18]">
+          <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 hover:bg-[#f8faf9]">
             <div class="min-w-0 space-y-0.5">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-1.5 py-0.5 rounded bg-[#f4f0e6] text-[#090b0a] font-black text-[11px]">${escapeHtml(entry.platform)}</span>
-                <span class="px-1.5 py-0.5 rounded bg-[#202823] text-[#c8c2b4] text-[11px]">${escapeHtml(entry.category)}</span>
-                <span class="text-xs sm:text-sm font-bold text-[#f4f0e6]">${escapeHtml(entry.title)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[#111c16] text-white font-bold text-[11px]">${escapeHtml(entry.platform)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[#edf2ef] text-[#43544b] text-[11px] font-semibold">${escapeHtml(entry.category)}</span>
+                <span class="text-xs sm:text-sm font-bold text-[#111c16]">${escapeHtml(entry.title)}</span>
               </div>
-              <div class="text-[11px] text-[#8f8a7e]">
+              <div class="text-[11px] text-[#6c7d73]">
                 记录时间：${escapeHtml(entry.claimedAt)}${entry.note ? ` · 备注：${escapeHtml(entry.note)}` : ''}
               </div>
             </div>
             <div class="flex items-center gap-3 shrink-0">
-              <span class="mono font-black text-sm text-[#b8ff2c]">+¥${Number(entry.amount || 0).toFixed(2)}</span>
-              <button type="button" data-del-ledger="${escapeHtml(entry.id)}" class="del-ledger-btn text-xs text-[#8f8a7e] hover:text-[#ff4d4f] cursor-pointer">删除</button>
+              <span class="mono font-black text-sm text-[#0b7a48]">+¥${Number(entry.amount || 0).toFixed(2)}</span>
+              <button type="button" data-del-ledger="${escapeHtml(entry.id)}" class="del-ledger-btn text-xs font-semibold text-[#6c7d73] hover:text-[#c92a2a] cursor-pointer">删除</button>
             </div>
           </div>
         `).join('');
       }
 
       // =========================================================================
-      // 12. TAB & TRUST SWITCHER UI
+      // 12. TAB & FILTER CHIP STATE UI
       // =========================================================================
       function switchTab(tab) {
         state.activeTab = tab;
         document.querySelectorAll('.nav-tab').forEach(btn => {
           const active = btn.dataset.tab === tab;
+          btn.setAttribute('aria-selected', String(active));
           btn.className = `nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors ${
-            active ? 'bg-[#b8ff2c] text-[#090b0a]' : 'text-[#c8c2b4] hover:text-[#f4f0e6] hover:bg-[#1a211d]'
+            active ? 'text-[#0b7a48] bg-[#e6f5ee]' : 'text-[#43544b] hover:text-[#111c16] hover:bg-[#f4f6f5]'
+          }`;
+        });
+        document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+          const active = btn.dataset.tab === tab;
+          btn.className = `mobile-nav-btn py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold cursor-pointer transition-colors ${
+            active ? 'text-[#0b7a48] bg-[#f2faf6]' : 'text-[#6c7d73] hover:text-[#111c16]'
           }`;
         });
         ['feed', 'codes', 'calendar', 'ledger'].forEach(v => {
@@ -2530,28 +2834,48 @@
         document.querySelectorAll('.trust-btn').forEach(btn => {
           const active = btn.dataset.trust === state.trustFilter;
           btn.className = `trust-btn px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer transition-colors ${
-            active ? 'bg-[#f4f0e6] text-[#090b0a]' : 'text-[#8f8a7e] hover:text-[#f4f0e6]'
+            active ? 'bg-white text-[#111c16] shadow-sm' : 'text-[#6c7d73] hover:text-[#111c16]'
           }`;
         });
       }
 
-      function updateToggleButtons() {
-        const favBtn = document.getElementById('btnOnlyFav');
-        favBtn.className = `px-3 py-2 rounded-lg text-xs font-bold border flex items-center gap-1.5 cursor-pointer transition-colors ${
-          state.onlyFavorites
-            ? 'bg-[#b8ff2c]/15 text-[#b8ff2c] border-[#b8ff2c]'
-            : 'bg-[#090b0a] text-[#c8c2b4] border-[#242d27] hover:border-[#b8ff2c]'
-        }`;
-        const watchBtn = document.getElementById('btnOnlyWatch');
-        watchBtn.className = `px-3 py-2 rounded-lg text-xs font-bold border flex items-center gap-1.5 cursor-pointer transition-colors ${
-          state.onlyWatchHits
-            ? 'bg-[#b8ff2c]/15 text-[#b8ff2c] border-[#b8ff2c]'
-            : 'bg-[#090b0a] text-[#c8c2b4] border-[#242d27] hover:border-[#b8ff2c]'
+      function styleQuickChip(id, active, activeStyle = 'emerald') {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.setAttribute('aria-pressed', String(active));
+        const activeCls = activeStyle === 'crimson'
+          ? 'bg-[#fff1f1] text-[#c92a2a] border-[#f09898]'
+          : activeStyle === 'amber'
+            ? 'bg-[#fef4e2] text-[#9a5200] border-[#efb960]'
+            : 'bg-[#e6f5ee] text-[#085e37] border-[#6ec29b]';
+        el.className = `quick-chip shrink-0 px-2.5 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1 cursor-pointer transition-colors ${
+          active ? activeCls : 'bg-white text-[#43544b] border-[#dce4df] hover:border-[#0b7a48] hover:text-[#111c16]'
         }`;
       }
 
+      function updateToggleButtons() {
+        styleQuickChip('btnOnlyZeroCost', state.onlyZeroCost, 'emerald');
+        styleQuickChip('btnOnlyNoCard', state.onlyNoCard, 'emerald');
+        styleQuickChip('btnOnlyUrgent', state.onlyUrgent, 'crimson');
+        styleQuickChip('btnOnlyLive', state.onlyLive, 'emerald');
+        styleQuickChip('btnOnlyFav', state.onlyFavorites, 'amber');
+        styleQuickChip('btnOnlyWatch', state.onlyWatchHits, 'emerald');
+
+        const matrixBtn = document.getElementById('btnToggleMatrixAll');
+        const matrixLbl = document.getElementById('matrixToggleLabel');
+        if (matrixBtn && matrixLbl) {
+          matrixBtn.setAttribute('aria-expanded', String(state.expandAllMatrices));
+          matrixLbl.textContent = state.expandAllMatrices ? '折叠参数表' : '展开参数表';
+          matrixBtn.className = `px-3 py-2 rounded-lg text-xs font-bold border flex items-center gap-1.5 cursor-pointer transition-colors ${
+            state.expandAllMatrices
+              ? 'bg-[#e6f5ee] text-[#085e37] border-[#6ec29b]'
+              : 'bg-[#f8faf9] text-[#43544b] border-[#dce4df] hover:border-[#0b7a48] hover:text-[#0b7a48]'
+          }`;
+        }
+      }
+
       // =========================================================================
-      // 13. FULL-WEB SCAN PIPELINE (Every 2h auto + manual + fault tolerance)
+      // 13. FULL-WEB SCAN PIPELINE (Every 30m auto + manual + fault tolerance)
       // =========================================================================
       const SCAN_CHANNELS = [
         { name: '官网直连', desc: 'GitHub/Google/Oracle/Vercel' },
@@ -2590,17 +2914,17 @@
           grid.innerHTML = state.liveMeta.sourceHealth.map(src => {
             const isOk = src.status === 'ok';
             const isManual = src.status === 'manual_only';
-            const borderCls = isOk ? 'border-[#242d27]' : (isManual ? 'border-[#38bdf8]/40' : 'border-[#ff9f1c]/60');
-            const badgeCls = isOk ? 'text-[#b8ff2c]' : (isManual ? 'text-[#38bdf8]' : 'text-[#ff9f1c]');
-            const badgeTxt = isOk ? `✓ ${src.count} 条` : (isManual ? '🔒 需人工登录' : '⚠ 暂不可达');
-            const subTxt = isOk ? '已实时同步' : (src.note || '跳过，已保留其余源');
+            const borderCls = isOk ? 'border-[#dce4df] bg-white' : (isManual ? 'border-[#bae0fd] bg-[#f4faff]' : 'border-[#f5d49b] bg-[#fffbf2]');
+            const badgeCls = isOk ? 'text-[#0b7a48]' : (isManual ? 'text-[#0369a1]' : 'text-[#9a5200]');
+            const badgeTxt = isOk ? `✓ ${src.count} 条` : (isManual ? '🔒 人工登录' : '⚠ 暂不可达');
+            const subTxt = isOk ? '已实时同步' : (src.note || '已优雅跳过，不影响其余源');
             return `
-              <div class="rounded-lg bg-[#090b0a] border ${borderCls} px-2.5 py-2">
-                <div class="font-bold text-[#f4f0e6] flex items-center justify-between gap-2">
+              <div class="rounded-lg border ${borderCls} px-2.5 py-2">
+                <div class="font-bold text-[#111c16] flex items-center justify-between gap-2">
                   <span class="truncate">${escapeHtml(src.name)}</span>
                   <span class="${badgeCls} shrink-0">${escapeHtml(badgeTxt)}</span>
                 </div>
-                <div class="text-[#6e6a61] truncate mt-0.5">${escapeHtml(subTxt)}</div>
+                <div class="text-[#6c7d73] truncate mt-0.5">${escapeHtml(subTxt)}</div>
               </div>
             `;
           }).join('');
@@ -2609,12 +2933,12 @@
         grid.innerHTML = SCAN_CHANNELS.map(ch => {
           const failed = failedSet.has(ch.name);
           return `
-            <div class="rounded-lg bg-[#090b0a] border ${failed ? 'border-[#ff9f1c]/60' : 'border-[#242d27]'} px-2.5 py-2">
-              <div class="font-bold text-[#f4f0e6] flex items-center justify-between">
+            <div class="rounded-lg bg-white border ${failed ? 'border-[#f5d49b]' : 'border-[#dce4df]'} px-2.5 py-2">
+              <div class="font-bold text-[#111c16] flex items-center justify-between">
                 <span>${escapeHtml(ch.name)}</span>
-                <span class="${failed ? 'text-[#ff9f1c]' : 'text-[#b8ff2c]'}">${failed ? '超时·已保留旧情报' : '✓ 正常'}</span>
+                <span class="${failed ? 'text-[#9a5200]' : 'text-[#0b7a48]'}">${failed ? '超时·已保留旧情报' : '✓ 正常'}</span>
               </div>
-              <div class="text-[#6e6a61] truncate mt-0.5">${escapeHtml(ch.desc)}</div>
+              <div class="text-[#6c7d73] truncate mt-0.5">${escapeHtml(ch.desc)}</div>
             </div>
           `;
         }).join('');
@@ -2632,19 +2956,18 @@
 
         drawer.classList.remove('hidden');
         scanIcon.classList.add('animate-spin');
-        scanBtnText.textContent = '实时同步中...';
+        scanBtnText.textContent = '同步中...';
 
         document.getElementById('scanSummaryTitle').textContent = isAuto ? '每 30 分钟自动同步实时情报中...' : '正在拉取最新全网实时情报...';
         document.getElementById('scanSummaryDesc').textContent = '正在请求云端 live-deals.json、核验来源可信度、合并重复报道并自动清理过期情报';
 
-        // Show scanning state per source
         grid.innerHTML = SCAN_CHANNELS.map(ch => `
-          <div class="rounded-lg bg-[#090b0a] border border-[#242d27] px-2.5 py-2">
-            <div class="font-bold text-[#f4f0e6] flex items-center justify-between">
+          <div class="rounded-lg bg-white border border-[#dce4df] px-2.5 py-2">
+            <div class="font-bold text-[#111c16] flex items-center justify-between">
               <span>${escapeHtml(ch.name)}</span>
-              <span class="text-[#b8ff2c]">同步中…</span>
+              <span class="text-[#0b7a48]">同步中…</span>
             </div>
-            <div class="text-[#6e6a61] truncate mt-0.5">${escapeHtml(ch.desc)}</div>
+            <div class="text-[#6c7d73] truncate mt-0.5">${escapeHtml(ch.desc)}</div>
           </div>
         `).join('');
 
@@ -2663,7 +2986,7 @@
         state.isScanning = false;
 
         scanIcon.classList.remove('animate-spin');
-        scanBtnText.textContent = '立即全网扫描';
+        scanBtnText.textContent = '同步最新情报';
 
         renderLiveSourceGrid(grid, failedSet);
 
@@ -2674,10 +2997,10 @@
         } else if (liveRes.ok && state.liveMeta) {
           const okCount = state.liveMeta.sourceHealth.filter(s => s.status === 'ok').length;
           document.getElementById('scanSummaryTitle').textContent = `实时情报已同步（${state.liveMeta.generatedAtCn}）`;
-          document.getElementById('scanSummaryDesc').textContent = `${okCount}/${state.liveMeta.sourceHealth.length} 真实采集源在线 · 实时新增 ${liveRes.count} 条 + 常驻精选合并为 ${res.items.length} 条 · 已清理 ${res.expiredCount} 条过期 · 合并 ${res.dedupedCount} 条重复。`;
+          document.getElementById('scanSummaryDesc').textContent = `${okCount}/${state.liveMeta.sourceHealth.length} 采集源在线 · 实时 ${liveRes.count} 条 + 常驻精选合并为 ${res.items.length} 条 · 已清理 ${res.expiredCount} 条过期 · 合并 ${res.dedupedCount} 条重复。`;
           showToast(`已同步最新实时情报：在线 ${res.items.length} 条`);
         } else {
-          document.getElementById('scanSummaryTitle').textContent = '离线兜底扫描完成（使用本地缓存库）';
+          document.getElementById('scanSummaryTitle').textContent = '离线兜底扫描完成（使用本地精选库）';
           document.getElementById('scanSummaryDesc').textContent = `暂未拉取到远端 live-deals.json，已安全保留 ${res.items.length} 条精选情报（清理 ${res.expiredCount} 条过期、合并 ${res.dedupedCount} 条重复）。`;
           showToast(`扫描完成：在线 ${res.items.length} 条有效情报`);
         }
@@ -2686,14 +3009,15 @@
       }
 
       // =========================================================================
-      // 14. LIVE CLOCKS & COUNTDOWNS (Beijing UTC+8 + 2h scan + card timers)
+      // 14. LIVE CLOCKS & COUNTDOWNS (Beijing UTC+8 + 30m scan + card timers)
       // =========================================================================
       function updateBeijingClock() {
+        const clockEl = document.getElementById('bjClock');
+        if (!clockEl) return;
         try {
           const now = new Date();
           const fmt = new Intl.DateTimeFormat('zh-CN', {
             timeZone: 'Asia/Shanghai',
-            year: 'numeric',
             month: '2-digit',
             day: '2-digit',
             weekday: 'short',
@@ -2702,28 +3026,27 @@
             second: '2-digit',
             hour12: false
           });
-          document.getElementById('bjClock').textContent = fmt.format(now);
+          clockEl.textContent = fmt.format(now);
         } catch (e) {
-          document.getElementById('bjClock').textContent = new Date().toLocaleString('zh-CN');
+          clockEl.textContent = new Date().toLocaleTimeString('zh-CN');
         }
       }
 
       function tickTimers() {
         updateBeijingClock();
 
-        // Next 2h auto-scan countdown
         if (!state.isScanning) {
           state.nextScanSeconds = Math.max(0, state.nextScanSeconds - 1);
           const h = String(Math.floor(state.nextScanSeconds / 3600)).padStart(2, '0');
           const m = String(Math.floor((state.nextScanSeconds % 3600) / 60)).padStart(2, '0');
           const s = String(state.nextScanSeconds % 60).padStart(2, '0');
-          document.getElementById('nextScanCountdown').textContent = `${h}:${m}:${s}`;
+          const nextEl = document.getElementById('nextScanCountdown');
+          if (nextEl) nextEl.textContent = `${h}:${m}:${s}`;
           if (state.nextScanSeconds === 0) {
             runFullScan(true);
           }
         }
 
-        // Update visible card countdown badges & auto-clean if any hits 0
         let anyExpiredJustNow = false;
         document.querySelectorAll('.countdown-el').forEach(el => {
           const id = el.dataset.countdownId;
@@ -2745,7 +3068,7 @@
       }
 
       // =========================================================================
-      // 15. CLAIM / LEDGER MODAL
+      // 15. NATIVE <DIALOG> CLAIM / LEDGER MODAL (With Light-Dismiss Fallback)
       // =========================================================================
       function openClaimModal(item) {
         const modal = document.getElementById('claimModal');
@@ -2754,11 +3077,11 @@
           .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 
         if (item) {
-          document.getElementById('claimModalTitle').textContent = '标记已薅 · 写入我的账本';
+          document.getElementById('claimModalTitle').textContent = '记一笔已薅战绩';
           document.getElementById('claimItemId').value = item.id;
           document.getElementById('claimTitleInput').value = item.title;
           document.getElementById('claimPlatformInput').value = item.platform;
-          catSelect.value = item.category;
+          catSelect.value = CATEGORIES.includes(item.category) ? item.category : '其他';
           document.getElementById('claimAmountInput').value = item.savingsRmb || 0;
           document.getElementById('claimNoteInput').value = '';
         } else {
@@ -2770,24 +3093,48 @@
           document.getElementById('claimAmountInput').value = '';
           document.getElementById('claimNoteInput').value = '';
         }
-        modal.classList.remove('hidden');
+
+        if (typeof modal.showModal === 'function') {
+          if (!modal.open) modal.showModal();
+        } else {
+          modal.setAttribute('open', '');
+        }
+        setTimeout(() => {
+          const focusTarget = item ? document.getElementById('claimAmountInput') : document.getElementById('claimTitleInput');
+          focusTarget?.focus();
+        }, 30);
       }
 
       function closeClaimModal() {
-        document.getElementById('claimModal').classList.add('hidden');
+        const modal = document.getElementById('claimModal');
+        if (modal && modal.open) {
+          modal.close();
+        }
+      }
+
+      function resetAllFilters() {
+        state.trustFilter = 'all';
+        state.category = '全部';
+        state.onlyFavorites = false;
+        state.onlyWatchHits = false;
+        state.onlyZeroCost = false;
+        state.onlyNoCard = false;
+        state.onlyUrgent = false;
+        state.onlyLive = false;
+        state.searchQuery = '';
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) searchInput.value = '';
+        document.getElementById('btnClearSearch')?.classList.add('hidden');
+        document.getElementById('searchShortcutHint')?.classList.remove('hidden');
+        renderCategoryBar();
+        renderWatchKeywords();
+        updateTrustButtons();
+        updateToggleButtons();
+        renderFeed();
       }
 
       function jumpToCard(itemId) {
-        state.category = '全部';
-        state.trustFilter = 'all';
-        state.onlyFavorites = false;
-        state.onlyWatchHits = false;
-        state.searchQuery = '';
-        document.getElementById('searchInput').value = '';
-        document.getElementById('btnClearSearch').classList.add('hidden');
-        updateTrustButtons();
-        updateToggleButtons();
-        renderCategoryBar();
+        resetAllFilters();
         switchTab('feed');
 
         setTimeout(() => {
@@ -2797,6 +3144,8 @@
             card.classList.remove('card-flash');
             void card.offsetWidth;
             card.classList.add('card-flash');
+          } else {
+            showToast('该条目可能已过期清理或不在当前列表中');
           }
         }, 60);
       }
@@ -2824,41 +3173,72 @@
           document.getElementById('scanDrawer').classList.add('hidden');
         });
 
-        // KPI Claimed tile -> jump to ledger
-        document.getElementById('kpiClaimedTile').addEventListener('click', () => switchTab('ledger'));
-
-        // Spotlight zone buttons
-        document.getElementById('btnJumpAiZone').addEventListener('click', () => {
-          state.category = 'AI工具';
-          state.trustFilter = 'all';
-          renderCategoryBar();
-          updateTrustButtons();
-          switchTab('feed');
-          document.getElementById('view-feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-        document.getElementById('btnJumpOverseasZone').addEventListener('click', () => {
-          state.category = '海外工具';
-          state.trustFilter = 'all';
-          renderCategoryBar();
-          updateTrustButtons();
-          switchTab('feed');
-          document.getElementById('view-feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Overview collapse/expand toggle
+        document.getElementById('btnToggleOverview').addEventListener('click', () => {
+          state.overviewCollapsed = !state.overviewCollapsed;
+          savePersistedState();
+          applyOverviewCollapseUI();
+          lucide.createIcons();
         });
 
-        document.querySelectorAll('.infra-quick-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.category = btn.dataset.infraCat;
-            state.trustFilter = 'all';
-            renderCategoryBar();
+        // Ticker pause/play toggle
+        document.getElementById('btnToggleTicker').addEventListener('click', e => {
+          state.tickerPaused = !state.tickerPaused;
+          const wrap = document.getElementById('tickerWrap');
+          const lbl = document.getElementById('tickerToggleLabel');
+          wrap.classList.toggle('is-paused', state.tickerPaused);
+          e.currentTarget.setAttribute('aria-pressed', String(state.tickerPaused));
+          lbl.textContent = state.tickerPaused ? '继续' : '暂停';
+        });
+
+        // Interactive KPI tiles (clicking filters directly!)
+        document.querySelectorAll('.kpi-tile').forEach(tile => {
+          tile.addEventListener('click', () => {
+            const action = tile.dataset.kpiAction;
+            resetAllFilters();
+            if (action === 'trusted') state.trustFilter = 'trusted';
+            if (action === 'unverified') state.trustFilter = 'unverified';
+            if (action === 'urgent') {
+              state.onlyUrgent = true;
+              state.sortBy = 'expiring';
+              document.getElementById('sortSelect').value = 'expiring';
+            }
+            if (action === 'savings') {
+              state.sortBy = 'savings';
+              document.getElementById('sortSelect').value = 'savings';
+            }
             updateTrustButtons();
+            updateToggleButtons();
             switchTab('feed');
             document.getElementById('view-feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
         });
 
-        // Main tabs
-        document.querySelectorAll('.nav-tab').forEach(btn => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        // KPI Claimed tile -> jump to ledger
+        document.getElementById('kpiClaimedTile').addEventListener('click', () => switchTab('ledger'));
+
+        // Spotlight zone buttons
+        const jumpToCategory = cat => {
+          resetAllFilters();
+          state.category = cat;
+          renderCategoryBar();
+          switchTab('feed');
+          document.getElementById('view-feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        document.getElementById('btnJumpAiZone').addEventListener('click', () => jumpToCategory('AI工具'));
+        document.getElementById('btnJumpOverseasZone').addEventListener('click', () => jumpToCategory('海外工具'));
+        document.querySelectorAll('.infra-quick-btn').forEach(btn => {
+          btn.addEventListener('click', () => jumpToCategory(btn.dataset.infraCat));
+        });
+
+        // Main tabs & Mobile bottom tabs
+        document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            switchTab(btn.dataset.tab);
+            if (btn.classList.contains('mobile-nav-btn')) {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
         });
 
         // Trust switcher
@@ -2870,19 +3250,49 @@
           });
         });
 
-        // Search input
+        // Search input + keyboard "/" shortcut & Esc clear
         const searchInput = document.getElementById('searchInput');
         const btnClearSearch = document.getElementById('btnClearSearch');
+        const shortcutHint = document.getElementById('searchShortcutHint');
+        const syncSearchUi = () => {
+          const hasVal = Boolean(state.searchQuery);
+          btnClearSearch.classList.toggle('hidden', !hasVal);
+          if (shortcutHint) shortcutHint.classList.toggle('hidden', hasVal);
+        };
         searchInput.addEventListener('input', e => {
           state.searchQuery = e.target.value;
-          btnClearSearch.classList.toggle('hidden', !state.searchQuery);
+          syncSearchUi();
+          renderWatchKeywords();
           renderFeed();
+        });
+        searchInput.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && searchInput.value) {
+            e.stopPropagation();
+            state.searchQuery = '';
+            searchInput.value = '';
+            syncSearchUi();
+            renderWatchKeywords();
+            renderFeed();
+          }
         });
         btnClearSearch.addEventListener('click', () => {
           state.searchQuery = '';
           searchInput.value = '';
-          btnClearSearch.classList.add('hidden');
+          syncSearchUi();
+          renderWatchKeywords();
           renderFeed();
+          searchInput.focus();
+        });
+
+        document.addEventListener('keydown', e => {
+          if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            const tag = (document.activeElement?.tagName || '').toLowerCase();
+            if (tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !document.getElementById('claimModal')?.open) {
+              e.preventDefault();
+              if (state.activeTab !== 'feed') switchTab('feed');
+              searchInput.focus();
+            }
+          }
         });
 
         // Sort select
@@ -2891,34 +3301,34 @@
           renderFeed();
         });
 
-        // Only favorites / Only watch hits
-        document.getElementById('btnOnlyFav').addEventListener('click', () => {
-          state.onlyFavorites = !state.onlyFavorites;
+        // Expand / Collapse all parameter matrices
+        document.getElementById('btnToggleMatrixAll').addEventListener('click', () => {
+          state.expandAllMatrices = !state.expandAllMatrices;
+          savePersistedState();
           updateToggleButtons();
-          renderFeed();
-        });
-        document.getElementById('btnOnlyWatch').addEventListener('click', () => {
-          state.onlyWatchHits = !state.onlyWatchHits;
-          updateToggleButtons();
-          renderFeed();
+          document.querySelectorAll('details.card-matrix').forEach(d => {
+            d.open = state.expandAllMatrices;
+          });
         });
 
-        // Reset filters
-        const resetFilters = () => {
-          state.trustFilter = 'all';
-          state.category = '全部';
-          state.onlyFavorites = false;
-          state.onlyWatchHits = false;
-          state.searchQuery = '';
-          searchInput.value = '';
-          btnClearSearch.classList.add('hidden');
-          renderCategoryBar();
-          updateTrustButtons();
-          updateToggleButtons();
-          renderFeed();
+        // Smart Quick Filter Chips
+        const bindQuickToggle = (id, key) => {
+          document.getElementById(id).addEventListener('click', () => {
+            state[key] = !state[key];
+            updateToggleButtons();
+            renderFeed();
+          });
         };
-        document.getElementById('btnResetFilters').addEventListener('click', resetFilters);
-        document.getElementById('btnEmptyReset').addEventListener('click', resetFilters);
+        bindQuickToggle('btnOnlyZeroCost', 'onlyZeroCost');
+        bindQuickToggle('btnOnlyNoCard', 'onlyNoCard');
+        bindQuickToggle('btnOnlyUrgent', 'onlyUrgent');
+        bindQuickToggle('btnOnlyLive', 'onlyLive');
+        bindQuickToggle('btnOnlyFav', 'onlyFavorites');
+        bindQuickToggle('btnOnlyWatch', 'onlyWatchHits');
+
+        // Reset filters
+        document.getElementById('btnResetFilters').addEventListener('click', resetAllFilters);
+        document.getElementById('btnEmptyReset').addEventListener('click', resetAllFilters);
 
         // Watch keyword add
         document.getElementById('watchKeywordForm').addEventListener('submit', e => {
@@ -2931,29 +3341,49 @@
             savePersistedState();
             renderWatchKeywords();
             renderFeed();
-            showToast(`已关注关键词：${val}`);
+            showToast(`已添加关注词：${val}`);
           } else {
-            showToast('该关键词已经在关注列表里了');
+            showToast('该关注词已在列表中');
           }
           input.value = '';
         });
 
         // Ledger buttons
         document.getElementById('btnManualLedger').addEventListener('click', () => openClaimModal(null));
-        document.getElementById('btnExportLedger').addEventListener('click', () => {
+        document.getElementById('btnExportLedger').addEventListener('click', e => {
           const json = JSON.stringify(state.ledger, null, 2);
-          copyText(json, '账本 JSON');
+          copyText(json, '账本 JSON', e.currentTarget);
         });
         document.getElementById('btnClearLedger').addEventListener('click', () => {
+          if (state.ledger.length === 0) return;
+          if (!window.confirm('确定要清空全部已薅账本记录吗？')) return;
           state.ledger = [];
           savePersistedState();
           renderAll();
           showToast('已清空我的账本');
         });
 
-        // Modal controls
+        // Native <dialog> Modal controls + Safari closedby="any" light-dismiss fallback
+        const claimModal = document.getElementById('claimModal');
         document.getElementById('btnCloseClaimModal').addEventListener('click', closeClaimModal);
         document.getElementById('btnCancelClaim').addEventListener('click', closeClaimModal);
+        if (claimModal && !('closedBy' in HTMLDialogElement.prototype)) {
+          let pressedOutside = false;
+          const isOutside = ev => {
+            const r = claimModal.getBoundingClientRect();
+            return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+          };
+          claimModal.addEventListener('pointerdown', ev => {
+            pressedOutside = (ev.target === claimModal) && isOutside(ev);
+          });
+          claimModal.addEventListener('pointerup', ev => {
+            if (pressedOutside && (ev.target === claimModal) && isOutside(ev)) {
+              claimModal.close();
+            }
+            pressedOutside = false;
+          });
+        }
+
         document.getElementById('claimForm').addEventListener('submit', e => {
           e.preventDefault();
           const entry = {
@@ -2964,21 +3394,52 @@
             category: document.getElementById('claimCategoryInput').value,
             amount: parseFloat(document.getElementById('claimAmountInput').value) || 0,
             note: document.getElementById('claimNoteInput').value.trim(),
-            claimedAt: document.getElementById('bjClock').textContent
+            claimedAt: document.getElementById('bjClock')?.textContent || new Date().toLocaleString('zh-CN')
           };
           state.ledger.unshift(entry);
           savePersistedState();
           closeClaimModal();
           renderAll();
-          showToast(`已入账：省下 ¥${entry.amount.toFixed(2)}`);
+          showToast(`已记入账本：省下 ¥${entry.amount.toFixed(2)}`);
         });
 
-        // Event Delegation for dynamic buttons
+        // Back-to-top button visibility & click
+        const backBtn = document.getElementById('btnBackToTop');
+        window.addEventListener('scroll', () => {
+          const show = window.scrollY > 420;
+          backBtn.classList.toggle('hidden', !show);
+          backBtn.classList.toggle('flex', show);
+        }, { passive: true });
+        backBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Event Delegation for dynamic elements
         document.body.addEventListener('click', e => {
           const catBtn = e.target.closest('.cat-pill');
           if (catBtn) {
-            state.category = catBtn.dataset.cat;
+            const clickedCat = catBtn.dataset.cat;
+            // Tapping an active category again resets back to 全部!
+            state.category = (state.category === clickedCat && clickedCat !== '全部') ? '全部' : clickedCat;
             renderCategoryBar();
+            renderFeed();
+            const activePill = document.querySelector(`.cat-pill[data-cat="${CSS.escape(state.category)}"]`);
+            activePill?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            return;
+          }
+
+          const filterKwBtn = e.target.closest('[data-filter-kw]');
+          if (filterKwBtn) {
+            const kw = filterKwBtn.dataset.filterKw;
+            if (state.searchQuery.trim().toLowerCase() === kw.trim().toLowerCase()) {
+              state.searchQuery = '';
+              searchInput.value = '';
+            } else {
+              state.searchQuery = kw;
+              searchInput.value = kw;
+            }
+            syncSearchUi();
+            renderWatchKeywords();
             renderFeed();
             return;
           }
@@ -2987,6 +3448,11 @@
           if (removeKwBtn) {
             const kw = removeKwBtn.dataset.removeKw;
             state.watchKeywords = state.watchKeywords.filter(k => k !== kw);
+            if (state.searchQuery.trim().toLowerCase() === kw.trim().toLowerCase()) {
+              state.searchQuery = '';
+              searchInput.value = '';
+              syncSearchUi();
+            }
             savePersistedState();
             renderWatchKeywords();
             renderFeed();
@@ -2995,7 +3461,7 @@
 
           const copyBtn = e.target.closest('.copy-code-btn');
           if (copyBtn) {
-            copyText(copyBtn.dataset.copy, '口令');
+            copyText(copyBtn.dataset.copy, '口令', copyBtn);
             return;
           }
 
@@ -3065,9 +3531,6 @@
           state.stats.expiredCleaned = merged.expiredCount;
           state.stats.dedupedCount = merged.dedupedCount;
           renderAll();
-          if (state.liveMeta) {
-            showToast(`已加载实时情报 ${liveRes.count} 条（更新于 ${state.liveMeta.generatedAtCn}）`);
-          }
         });
       }
 
