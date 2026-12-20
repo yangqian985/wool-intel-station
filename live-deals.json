@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T11:32:22Z",
-  "generatedAtCn": "2026-12-20 19:32 (UTC+8)",
+  "generatedAt": "2026-12-20T12:02:27Z",
+  "generatedAtCn": "2026-12-20 20:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "dbfe03a5c7ba65a2",
-  "totalLiveItems": 37,
+  "itemsHash": "64294eecfe01b5e7",
+  "totalLiveItems": 38,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 1
+      "count": 2
     },
     {
       "id": "lowendbox",
@@ -320,6 +320,41 @@
       "expiresAt": "2026-12-20T23:59:00Z",
       "longTermLabel": "2026-12-21 07:59 (UTC+8)",
       "url": "https://www.gamerpower.com/open/nightholme-playtest-steam-key-giveaway"
+    },
+    {
+      "id": "live-rss-c01742da4f",
+      "dedupeKey": "live-rss-住宅代理白嫖10g",
+      "sourceChannel": "银行支付线报",
+      "platform": "NodeSeek",
+      "category": "话费充值",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 90,
+      "title": "【NodeSeek】住宅代理白嫖 10G 🎁",
+      "savingsDisplay": "0 元限免",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "可能涉及绑卡/支付方式验证，请核实",
+        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：住宅代理白嫖10G🎁BifrostNetwork新用户活动：注册并绑定Telegram，自动送10G住宅代理流量，无需绑卡。•覆盖195+国家•支持HTTP(S)/SOCKS5/UDP/QUIC•用完续费$0.5/GB起，流量永久有效👉ht…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1143417-1"
     },
     {
       "id": "live-or-cd140ee4fc",
@@ -1022,15 +1057,15 @@
       "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
-      "id": "live-rss-3aad957dfd",
-      "dedupeKey": "live-rss-xqc已经充分说明了用ai光靠需求不够还得有知识",
-      "sourceChannel": "开源羊毛榜",
+      "id": "live-rss-408306e432",
+      "dedupeKey": "live-rss-eukvps5r月涨价9r了吗",
+      "sourceChannel": "出海基建监控",
       "platform": "NodeSeek",
-      "category": "AI工具",
+      "category": "VPS服务器",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】xqc已经充分说明了，用AI，光靠需求不够，还得有知识。",
+      "title": "【NodeSeek】Eukvps 5R/月 涨价9R了吗?",
       "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -1047,14 +1082,14 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：无限token，都能说出我去学习下，多看几本书。确实用ai快一年了，明显觉得，有基础和没基础完全不一样，ai很容易带偏或者打转。",
+        "活动内容：Eukvps 5R/月 涨价9R了吗?",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
       "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1143349-1"
+      "url": "https://www.nodeseek.com/post-1143406-1"
     },
     {
       "id": "live-rss-c93300e790",
@@ -1127,11 +1162,46 @@
       "url": "https://slickdeals.net/f/20503749-disney-marvel-spider-man-toddler-clogs-4-colors-7?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
+      "id": "live-rss-63c0903e81",
+      "dedupeKey": "live-rss-masseffectlegendaryeditionps4digitaldownload6",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Mass Effect Legendary Edition (PS4 Digital Download) $6",
+      "savingsDisplay": "特价 $6",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$6"
+      },
+      "steps": [
+        "活动内容：PlayStation Store has *Mass Effect Legendary Edition* (PS4 Digital Download) for *$5.99*. Thanks to Community Member *ph…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $6，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20552925-5-99-mass-effect-legendary-edition-ps4-digital-download-at-playstation-store?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
       "id": "live-rss-5b4f4bf18c",
       "dedupeKey": "live-rss-primemembers8bitdomicrobluetoothgamepadpocketsizedminicontroller",
-      "sourceChannel": "出海基建监控",
+      "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
-      "category": "域名优惠",
+      "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
@@ -1152,7 +1222,7 @@
         "originalPrice": "$16"
       },
       "steps": [
-        "活动内容：Amazon [amazon.com] has *8Bitdo Micro Bluetooth Gamepad Pocket-sized Mini Controller* for *$15.99*. *Shipping is free* w…",
+        "活动内容：Amazon has for *Prime Members:* *8Bitdo Micro Bluetooth Gamepad Pocket-sized Mini Controller* (Blue or Green) on sale fo…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1160,41 +1230,6 @@
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
       "url": "https://slickdeals.net/f/20560746-prime-15-99-8bitdo-micro-bluetooth-gamepad-pocket-sized-mini-controller-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-2edf1dffd5",
-      "dedupeKey": "live-rss-reicoopmembers32lpatagoniafieldsmithrolltoppackgreen47sh",
-      "sourceChannel": "出海基建监控",
-      "platform": "Slickdeals",
-      "category": "域名优惠",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】REI Co-Op Members: 32L Patagonia Fieldsmith Roll-Top Pack (Green) $47 + Free S&H",
-      "savingsDisplay": "特价 $47",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$47"
-      },
-      "steps": [
-        "活动内容：REI Co-op [rei.com] has *REI Co-op Members: Patagonia Fieldsmith Roll-Top Pack (2 Colors)* for *$47.01 *when you apply p…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $47，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20542584-32l-rei-co-op-members-patagonia-fieldsmith-roll-top-pack-2-colors-47-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-e9e0bbb680",
