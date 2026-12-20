@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T09:02:15Z",
-  "generatedAtCn": "2026-12-20 17:02 (UTC+8)",
+  "generatedAt": "2026-12-20T09:32:18Z",
+  "generatedAtCn": "2026-12-20 17:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "6941f1022a7662c8",
-  "totalLiveItems": 37,
+  "itemsHash": "d9731a60cb2df34a",
+  "totalLiveItems": 39,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 1
+      "count": 3
     },
     {
       "id": "lowendbox",
@@ -320,41 +320,6 @@
       "expiresAt": "2026-12-20T23:59:00Z",
       "longTermLabel": "2026-12-21 07:59 (UTC+8)",
       "url": "https://www.gamerpower.com/open/nightholme-playtest-steam-key-giveaway"
-    },
-    {
-      "id": "live-rss-e478e984c0",
-      "dedupeKey": "live-rss-免费资源站更新38条羊毛一键配置生成器新手教程有羊毛欢迎分享",
-      "sourceChannel": "开源羊毛榜",
-      "platform": "NodeSeek",
-      "category": "AI工具",
-      "trustLevel": "线报未验证",
-      "mergedSources": 1,
-      "heat": 90,
-      "title": "【NodeSeek】免费资源站更新：38条羊毛+一键配置生成器+新手教程，有羊毛欢迎分享",
-      "savingsDisplay": "0 元限免",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "可能涉及绑卡/支付方式验证，请核实",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
-      },
-      "steps": [
-        "活动内容：https://nakayama.us.ci现38条（免费小鸡/100GB节点/域名/DeepSeek免费模型/视频API/邮箱），无绑卡优先、失效核实下架、每日更新。新加一键配置生成器（领Key粘进去生成配置）和新手教程，论坛和AI助手可…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1143127-1"
     },
     {
       "id": "live-or-cd140ee4fc",
@@ -1092,16 +1057,121 @@
       "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
-      "id": "live-rss-90bc336e53",
-      "dedupeKey": "live-rss-63x55huanuolshapeddualmotorelectricstandingdesk160sh",
+      "id": "live-rss-9b423e7b0b",
+      "dedupeKey": "live-rss-vpsnerds上了新一批95刀年32g内存是机器",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】Vpsnerds 上了新一批 95刀/年 32G内存是机器",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：快来赌，美国欧洲都上了（灵车警告！！！！！！）https://vpsnerds.com/dedicated-servers/dedicated-servers-packages/",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1143183-1"
+    },
+    {
+      "id": "live-rss-7dafc8231d",
+      "dedupeKey": "live-rss-出dedirock645和7刀lan",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】出dedirock 6.45  和  7 刀 lan",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：PromoVPSSaverLACMLEB2025dedirock-42906555$6.45USD年繳到期星期四,二月25第,2027可用LET$7KVMSuperSaleLAdedirock-59356357$7.00USD年繳星期日,五…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1143175-1"
+    },
+    {
+      "id": "live-rss-e2239dfd39",
+      "dedupeKey": "live-rss-就稳定性而言腾讯云阿里云是不是相较国外vps更稳定",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】就稳定性而言 腾讯云阿里云是不是相较国外vps更稳定",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：同步存放一些文件笔记等",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1143169-1"
+    },
+    {
+      "id": "live-rss-c4ffaee3e3",
+      "dedupeKey": "live-rss-16ozmrsmeyerscleandaymultisurfacecleanerpeppermint295wss",
       "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
       "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】63\" x 55\" HUANUO L Shaped Dual Motor Electric Standing Desk $160 + Free S&H",
-      "savingsDisplay": "特价 $160",
+      "title": "【Slickdeals】16-Oz Mrs. Meyer's Clean Day Multi-Surface Cleaner (Peppermint) $2.95 w/ S&S",
+      "savingsDisplay": "特价 $2.95",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1114,29 +1184,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$160"
+        "originalPrice": "$2.95"
       },
       "steps": [
-        "活动内容：Bestergo Direct via Amazon has *63\" x 55\" HUANUO L Shaped Dual Motor Electric Standing Desk* (Black) on sale for $179.98…",
+        "活动内容：Amazon has *16-Oz Mrs. Meyer's Clean Day Multi-Surface Cleaner* (Peppermint) for $3.10 - 5% when you check out via Subsc…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $160，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $2.95，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20551182-huanuo-63-x-55-l-shaped-dual-motor-electric-standing-desk-black-159-99-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20554968-s-s-2-94-mrs-meyer-s-clean-day-multi-surface-cleaner-peppermint-16-fl-oz?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-fc7dfc137e",
-      "dedupeKey": "live-rss-cxkboneconductionbluetoothheadphoneswmicblack20sh",
-      "sourceChannel": "官网直连",
+      "id": "live-rss-55f54d3e03",
+      "dedupeKey": "live-rss-chapsmenscrewneckpulloversweatervarious10shon35",
+      "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
-      "category": "电商大促",
+      "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】CXK Bone Conduction Bluetooth Headphones w/ Mic (Black) $20 + Free S&H",
-      "savingsDisplay": "特价 $20",
+      "title": "【Slickdeals】Chaps Men's Crewneck Pullover Sweater (Various) $10 + Free S&H on $35+",
+      "savingsDisplay": "特价 $10",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1149,17 +1219,17 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$20"
+        "originalPrice": "$10"
       },
       "steps": [
-        "活动内容：CXK *Bone Conduction IPX7 Waterproof Open Ear Headphones with Mic and 10H Playtime* $19.99 AC Balanced Audio, Lightweigh…",
+        "活动内容：Walmart [walmart.com] has *Chaps Men's Crewneck Pullover Sweater* (Various) on sale for *$10*. Shipping is free w/ Walma…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $20，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $10，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20557044-cxk-bone-conduction-ipx7-waterproof-open-ear-headphones-with-mic-and-10h-playtime-19-99-ac?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20514804-chaps-men-s-crewneck-pullover-sweater-various-10-free-shipping-w-walmart-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-eded924c16",
@@ -1232,16 +1302,16 @@
       "url": "https://slickdeals.net/f/20560386-prime-44-49-8bitdo-ultimate-2-wireless-controller-for-windows-android-black-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-1eb9c2b5a2",
-      "dedupeKey": "live-rss-yubikeynfctwofactorsecurityauthenticatorkeyusba3220sh",
+      "id": "live-rss-173efa104f",
+      "dedupeKey": "live-rss-thelegendofzeldaocarinaoftimeswitch2digitalcode55",
       "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
-      "category": "电商大促",
+      "category": "数码家电",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】YubiKey NFC Two-Factor Security Authenticator Key (USB-A) $32.20 + Free S&H",
-      "savingsDisplay": "特价 $32.20",
+      "title": "【Slickdeals】The Legend of Zelda: Ocarina of Time (Switch 2 Digital Code) $55",
+      "savingsDisplay": "特价 $55",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1254,17 +1324,17 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$32.20"
+        "originalPrice": "$55"
       },
       "steps": [
-        "活动内容：vipoutlet via eBay has *YubiKey NFC Two-Factor Security Authenticator Key* (USB-A) for $35 - $2.80 when you apply coupon…",
+        "活动内容：Amazon.com Services LLC via Amazon [amazon.com] has *The Legend of Zelda: Ocarina of Time *(Switch 2 Digital Code) for *…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $32.20，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $55，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20559489-50-pack-yubico-security-key-fido2-u2f-wireless-usb-with-built-in-nfc-chip-2-factor-authentication-free-shipping-32-20?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20558982-54-99-the-legend-of-zelda-ocarina-of-time-switch-2-digital-code-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-437d153785",
