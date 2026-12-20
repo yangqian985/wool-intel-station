@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T12:41:00Z",
-  "generatedAtCn": "2026-12-20 20:41 (UTC+8)",
+  "generatedAt": "2026-12-20T14:02:21Z",
+  "generatedAtCn": "2026-12-20 22:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "b44f34b94a44aa8c",
-  "totalLiveItems": 54,
+  "itemsHash": "e7b8cd9e25542daf",
+  "totalLiveItems": 58,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 1
+      "count": 0
     },
     {
       "id": "lowendbox",
@@ -65,7 +65,7 @@
       "name": "线报酷公开接口",
       "status": "unreachable",
       "count": 0,
-      "note": "URLError"
+      "note": "HTTPError"
     },
     {
       "id": "linux_do",
@@ -76,6 +76,162 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-5cee449729",
+      "dedupeKey": "live-rss-3pk125ozmrsmeyerscleandayliquidhandsoaplemonverbena610wss",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】3-Pk 12.5-Oz Mrs. Meyer's Clean Day Liquid Hand Soap (Lemon Verbena) $6.10 w/ S&S",
+      "savingsDisplay": "特价 $6.10",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-20T13:38:14Z",
+      "publishedAtCn": "12-20 21:38",
+      "firstSeenAt": "2026-12-20T14:02:34Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$6.10"
+      },
+      "steps": [
+        "活动内容：Amazon [amazon.com] has *3-Pack Mrs. Meyer's Clean Day Liquid Hand Soap (Lemon Verbena)* on sale for $8.16 - $1.63 when …",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $6.10，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20562828-3-pack-mrs-meyer-s-clean-day-liquid-hand-soap-lemon-verbena-6-12-w-s-s?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-ffd-0f4496ab00",
+      "dedupeKey": "live-ffd-mergepullrequest5408fromhvkcreatorpatch12",
+      "sourceId": "free_for_dev",
+      "sourceChannel": "官网直连",
+      "platform": "Free-for-Dev",
+      "category": "VPS服务器",
+      "trustLevel": "多源互证",
+      "mergedSources": 1,
+      "heat": 84,
+      "title": "【Free-for-Dev 上新】Merge pull request #5408 from hvk-creator/patch-12",
+      "savingsDisplay": "免费层上新",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-20T13:34:11Z",
+      "publishedAtCn": "12-20 21:34",
+      "firstSeenAt": "2026-12-20T14:02:27Z",
+      "restrictions": {
+        "region": "全球/海外为主",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "Free Tier $0"
+      },
+      "steps": [
+        "活动内容：开源开发者免费云/基础设施清单 ripienaar/free-for-dev 最新合并变更：Merge pull request #5408 from hvk-creator/patch-12。",
+        "领取条件：点开 GitHub Commit 详情查看服务官网与免费层条款，再按需注册。",
+        "截止时间：长期 Free Tier（以服务商官网为准）"
+      ],
+      "pitfall": "潜在费用：0 元免费层（部分海外云厂商注册时可能需要验证手机或信用卡，使用前请核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "长期 Free Tier（以服务商官网为准）",
+      "url": "https://github.com/ripienaar/free-for-dev/commit/05dd12875e34a3fe64a9811849bfe3e8f6801e3a"
+    },
+    {
+      "id": "live-rss-5b00617e57",
+      "dedupeKey": "live-rss-pokmonlegendsza30pickup",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "数码家电",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Pokémon Legends: Z-A (Switch) $30 + Free Pickup",
+      "savingsDisplay": "特价 $30",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-20T13:11:30Z",
+      "publishedAtCn": "12-20 21:11",
+      "firstSeenAt": "2026-12-20T14:02:34Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$30"
+      },
+      "steps": [
+        "活动内容：Free shipping for Red Card Holders, or at $35. Or store pickup where available * Product Link [target.com]",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $30，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20562984-pok-mon-legends-z-a-switch-30-free-pickup?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-ac9f19a2ac",
+      "dedupeKey": "live-rss-hyrulewarriorsageofimprisonmentswitch235",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "数码家电",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Hyrule Warriors: Age of Imprisonment (Switch 2) $35",
+      "savingsDisplay": "特价 $35",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-20T13:08:34Z",
+      "publishedAtCn": "12-20 21:08",
+      "firstSeenAt": "2026-12-20T14:02:34Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$35"
+      },
+      "steps": [
+        "活动内容：Free shipping for Red Card holders At Target. or choose store pickup where available. Or free shipping at $35. * Target …",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $35，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20562972-hyrule-warriors-age-of-imprisonment-nintendo-switch-2-34-99-target?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
     {
       "id": "live-rss-b46f00e22a",
       "dedupeKey": "live-rss-整理了几十个影视采集站",
@@ -184,7 +340,7 @@
         "originalPrice": "$5"
       },
       "steps": [
-        "活动内容：Great Clips [Salon Locator] is offering their *$5 Off* *Haircut Coupon* when you click on the '*Print Coupon*' link to g…",
+        "活动内容：Great Clips [greatclips.com] (salon locator [greatclips.com]) offers their *$5 Off* *Haircut Coupon* when you click on t…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -301,7 +457,7 @@
         "originalPrice": "$2.85"
       },
       "steps": [
-        "活动内容：*Note:* This deal requires selecting both *One-time Purchase* and *Subscribe & Save* to clip both coupons. Please carefu…",
+        "活动内容：Note: This deal requires selecting both *One-time Purchase* and *Subscribe & Save* to clip both coupons. Amazon [amazon.…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -340,7 +496,7 @@
         "originalPrice": "$16"
       },
       "steps": [
-        "活动内容：Amazon has for *Prime Members:* *8Bitdo Micro Bluetooth Gamepad Pocket-sized Mini Controller* (Blue or Green) on sale fo…",
+        "活动内容：Amazon [amazon.com] has *8Bitdo Micro Bluetooth Gamepad Pocket-sized Mini Controller* for *$15.99*. *Shipping is free* w…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -366,8 +522,8 @@
       "code": null,
       "inviteMeta": null,
       "isLiveFeed": true,
-      "publishedAt": "2026-12-20T10:23:06Z",
-      "publishedAtCn": "12-20 18:23",
+      "publishedAt": "2026-12-20T10:25:33Z",
+      "publishedAtCn": "12-20 18:25",
       "firstSeenAt": "2026-12-20T12:40:03Z",
       "restrictions": {
         "region": "以官方说明为准",
@@ -379,7 +535,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：从2026年5、6月份起，陆续有高校发布《关于开通国际学术资源访问专用通道的通知》： 以上两张图是 AI 整理，青小蛙逐一访问了一下，基本属于通稿，区别不大。 具体为： 师生在校园网（教育网）环境下完",
+        "活动内容：从2026年5、6月份起，陆续有高校发布《关于开通国际学术资源访问专用通道的通知》： 以上两张图是 AI 整理，青小蛙逐一访问了一下，基本属于通稿，区别不大。 具体为： 师生在校园网（教育网）环境下完成实名认证，只需通过统一入口进入：htt…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -428,6 +584,45 @@
       "url": "https://slickdeals.net/f/20503749-disney-marvel-spider-man-toddler-clogs-4-colors-7?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
+      "id": "live-rss-63c0903e81",
+      "dedupeKey": "live-rss-masseffectlegendaryeditionps4digitaldownload6",
+      "sourceId": "slickdeals",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Mass Effect Legendary Edition (PS4 Digital Download) $6",
+      "savingsDisplay": "特价 $6",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-20T10:19:45Z",
+      "publishedAtCn": "12-20 18:19",
+      "firstSeenAt": "2026-12-20T14:02:34Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$6"
+      },
+      "steps": [
+        "活动内容：PlayStation Store has *Mass Effect Legendary Edition* (PS4 Digital Download) for *$5.99*. Thanks to Community Member *ph…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $6，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20552925-5-99-mass-effect-legendary-edition-ps4-digital-download-at-playstation-store?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
       "id": "live-rss-2edf1dffd5",
       "dedupeKey": "live-rss-reicoopmembers32lpatagoniafieldsmithrolltoppackgreen47sh",
       "sourceId": "slickdeals",
@@ -457,7 +652,7 @@
         "originalPrice": "$47"
       },
       "steps": [
-        "活动内容：REI Co-op [rei.com] has *REI Co-op Members: Patagonia Fieldsmith Roll-Top Pack (2 Colors)* for *$47.01 *when you apply p…",
+        "活动内容：REI Outlet has for its *Co-Op Members* ($30 lifetime membership): *32L Patagonia Fieldsmith Roll-Top Pack* (Cascade Gree…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -756,7 +951,7 @@
       "code": null,
       "inviteMeta": null,
       "isLiveFeed": true,
-      "publishedAt": "2026-12-20T03:15:44Z",
+      "publishedAt": "2026-12-20T03:15:41Z",
       "publishedAtCn": "12-20 11:15",
       "firstSeenAt": "2026-12-20T12:40:03Z",
       "restrictions": {
@@ -769,7 +964,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：Epic 圣诞送游戏活动又来了！今年圣诞活动期间，电脑端的每日神秘游戏通常在北京时间 0 点更换，一款只送 24 小时。免费领取后可保留在游戏库中。青小蛙会每天更新这篇文章。 最后更新：2026 年",
+        "活动内容：Epic 圣诞送游戏活动又来了！今年圣诞活动期间，电脑端的每日神秘游戏通常在北京时间 0 点更换，一款只送 24 小时。免费领取后可保留在游戏库中。青小蛙会每天更新这篇文章。 最后更新：2026 年 12 月 20 日。当前电脑端可领 1 …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1029,8 +1224,8 @@
       "code": null,
       "inviteMeta": null,
       "isLiveFeed": true,
-      "publishedAt": "2026-12-19T13:52:38Z",
-      "publishedAtCn": "12-19 21:52",
+      "publishedAt": "2026-12-19T13:53:25Z",
+      "publishedAtCn": "12-19 21:53",
       "firstSeenAt": "2026-12-20T12:40:03Z",
       "restrictions": {
         "region": "以官方说明为准",
@@ -1042,7 +1237,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：今年 8 月，在时隔三年后，老牌开源下载工具 Motrix 发布了 2.0 测试版。带来了重构的界面，还加入了 Server、CLI、插件系统，以及跨设备任务管理能力。当时的版本号还是 2.0.0-b",
+        "活动内容：今年 8 月，在时隔三年后，老牌开源下载工具 Motrix 发布了 2.0 测试版。带来了重构的界面，还加入了 Server、CLI、插件系统，以及跨设备任务管理能力。当时的版本号还是 2.0.0-beta.12，没想到短短 4 个月，已经…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1050,45 +1245,6 @@
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
       "url": "https://www.appinn.com/motrix-2-7-1/"
-    },
-    {
-      "id": "live-ffd-fc897838fd",
-      "dedupeKey": "live-ffd-mergepullrequest5399fromaamirsdpatch1",
-      "sourceId": "free_for_dev",
-      "sourceChannel": "官网直连",
-      "platform": "Free-for-Dev",
-      "category": "VPS服务器",
-      "trustLevel": "多源互证",
-      "mergedSources": 1,
-      "heat": 84,
-      "title": "【Free-for-Dev 上新】Merge pull request #5399 from aamirsd/patch-1",
-      "savingsDisplay": "免费层上新",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-19T05:26:15Z",
-      "publishedAtCn": "12-19 13:26",
-      "firstSeenAt": "2026-12-20T12:39:59Z",
-      "restrictions": {
-        "region": "全球/海外为主",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "Free Tier $0"
-      },
-      "steps": [
-        "活动内容：开源开发者免费云/基础设施清单 ripienaar/free-for-dev 最新合并变更：Merge pull request #5399 from aamirsd/patch-1。",
-        "领取条件：点开 GitHub Commit 详情查看服务官网与免费层条款，再按需注册。",
-        "截止时间：长期 Free Tier（以服务商官网为准）"
-      ],
-      "pitfall": "潜在费用：0 元免费层（部分海外云厂商注册时可能需要验证手机或信用卡，使用前请核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "长期 Free Tier（以服务商官网为准）",
-      "url": "https://github.com/ripienaar/free-for-dev/commit/4c970ab517434b6831ba5a87a57ba75d1122a59c"
     },
     {
       "id": "live-or-737dcaa6ea",
@@ -1133,9 +1289,9 @@
       "id": "live-rss-437d153785",
       "dedupeKey": "live-rss-immichv4发布开源高性能自托管相册github收获122k星",
       "sourceId": "appinn",
-      "sourceChannel": "官网直连",
+      "sourceChannel": "出海基建监控",
       "platform": "小众软件",
-      "category": "会员免费",
+      "category": "VPS服务器",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
@@ -1146,7 +1302,7 @@
       "code": null,
       "inviteMeta": null,
       "isLiveFeed": true,
-      "publishedAt": "2026-12-18T15:25:41Z",
+      "publishedAt": "2026-12-18T15:25:42Z",
       "publishedAtCn": "12-18 23:25",
       "firstSeenAt": "2026-12-20T12:40:03Z",
       "restrictions": {
@@ -1159,7 +1315,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Google Photos 替",
+        "活动内容：2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Google Photos 替代品，可以部署在自己的 NAS、家庭服务…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1263,8 +1419,8 @@
       "code": null,
       "inviteMeta": null,
       "isLiveFeed": true,
-      "publishedAt": "2026-12-18T10:52:09Z",
-      "publishedAtCn": "12-18 18:52",
+      "publishedAt": "2026-12-18T10:53:12Z",
+      "publishedAtCn": "12-18 18:53",
       "firstSeenAt": "2026-12-20T12:40:03Z",
       "restrictions": {
         "region": "以官方说明为准",
@@ -1276,7 +1432,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：先说一个很多人都经历过的场景：iPhone手机弹出”存储空间不足”，你打开设置一看，照片和视频占了大头。想清理，舍不得删；想备份，iCloud免费只有5GB，升级要按月付费；用",
+        "活动内容：先说一个很多人都经历过的场景：iPhone手机弹出”存储空间不足”，你打开设置一看，照片和视频占了大头。想清理，舍不得删；想备份，iCloud免费只有5GB，升级要按月付费；用 Finder 或 iTunes 备份吧，速度慢、不能选择性备份…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
