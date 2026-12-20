@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T09:32:18Z",
-  "generatedAtCn": "2026-12-20 17:32 (UTC+8)",
+  "generatedAt": "2026-12-20T10:32:58Z",
+  "generatedAtCn": "2026-12-20 18:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "d9731a60cb2df34a",
-  "totalLiveItems": 39,
+  "itemsHash": "dd0597d340d76505",
+  "totalLiveItems": 37,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 3
+      "count": 1
     },
     {
       "id": "lowendbox",
@@ -65,7 +65,7 @@
       "name": "线报酷公开接口",
       "status": "unreachable",
       "count": 0,
-      "note": "HTTPError"
+      "note": "URLError"
     },
     {
       "id": "linux_do",
@@ -355,41 +355,6 @@
       "expiresAt": null,
       "longTermLabel": "长期有效（平台可能动态调整免费模型名单）",
       "url": "https://openrouter.ai/liquid/lfm-3-1.7b"
-    },
-    {
-      "id": "live-rss-cd2323079a",
-      "dedupeKey": "live-rss-圣诞限免免费获得dearmobiphonemanager一键解决iphone手机存储空间不足问题windowsmac",
-      "sourceChannel": "官网直连",
-      "platform": "小众软件",
-      "category": "会员免费",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 90,
-      "title": "【小众软件】圣诞限免：免费获得 DearMob iPhone Manager，一键解决 iPhone 手机存储空间不足问题【Windows/Mac】",
-      "savingsDisplay": "0 元限免",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
-      },
-      "steps": [
-        "活动内容：先说一个很多人都经历过的场景：iPhone手机弹出”存储空间不足”，你打开设置一看，照片和视频占了大头。想清理，舍不得删；想备份，iCloud免费只有5GB，升级要按月付费；用 Finder 或 iTunes 备份吧，速度慢、不能选择性备份…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：0 元（零成本免绑卡）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.appinn.com/dearmob-iphone-manager-26/"
     },
     {
       "id": "live-epicup-b06809b5d4",
@@ -1057,15 +1022,15 @@
       "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
-      "id": "live-rss-9b423e7b0b",
-      "dedupeKey": "live-rss-vpsnerds上了新一批95刀年32g内存是机器",
-      "sourceChannel": "出海基建监控",
+      "id": "live-rss-1471c2f6ba",
+      "dedupeKey": "live-rss-讨论两个账号的周额度都快用完了感觉有蚂蚁在身上爬一样求你了再给我吸一点token",
+      "sourceChannel": "开源羊毛榜",
       "platform": "NodeSeek",
-      "category": "VPS服务器",
+      "category": "AI工具",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】Vpsnerds 上了新一批 95刀/年 32G内存是机器",
+      "title": "【NodeSeek】【讨论】两个账号的周额度都快用完了 感觉有蚂蚁在身上爬一样 求你了再给我吸一点Token",
       "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -1082,96 +1047,26 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：快来赌，美国欧洲都上了（灵车警告！！！！！！）https://vpsnerds.com/dedicated-servers/dedicated-servers-packages/",
+        "活动内容：【讨论】两个账号的周额度都快用完了 感觉有蚂蚁在身上爬一样 求你了再给我吸一点Token",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
       "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1143183-1"
+      "url": "https://www.nodeseek.com/post-1143256-1"
     },
     {
-      "id": "live-rss-7dafc8231d",
-      "dedupeKey": "live-rss-出dedirock645和7刀lan",
-      "sourceChannel": "出海基建监控",
-      "platform": "NodeSeek",
-      "category": "VPS服务器",
-      "trustLevel": "线报未验证",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【NodeSeek】出dedirock 6.45  和  7 刀 lan",
-      "savingsDisplay": "优惠情报",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
-      },
-      "steps": [
-        "活动内容：PromoVPSSaverLACMLEB2025dedirock-42906555$6.45USD年繳到期星期四,二月25第,2027可用LET$7KVMSuperSaleLAdedirock-59356357$7.00USD年繳星期日,五…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1143175-1"
-    },
-    {
-      "id": "live-rss-e2239dfd39",
-      "dedupeKey": "live-rss-就稳定性而言腾讯云阿里云是不是相较国外vps更稳定",
-      "sourceChannel": "出海基建监控",
-      "platform": "NodeSeek",
-      "category": "VPS服务器",
-      "trustLevel": "线报未验证",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【NodeSeek】就稳定性而言 腾讯云阿里云是不是相较国外vps更稳定",
-      "savingsDisplay": "优惠情报",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
-      },
-      "steps": [
-        "活动内容：同步存放一些文件笔记等",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1143169-1"
-    },
-    {
-      "id": "live-rss-c4ffaee3e3",
-      "dedupeKey": "live-rss-16ozmrsmeyerscleandaymultisurfacecleanerpeppermint295wss",
+      "id": "live-rss-c895556b9e",
+      "dedupeKey": "live-rss-2pk9ozoldelpasotacosaucecreamyqueso380wss",
       "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
       "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】16-Oz Mrs. Meyer's Clean Day Multi-Surface Cleaner (Peppermint) $2.95 w/ S&S",
-      "savingsDisplay": "特价 $2.95",
+      "title": "【Slickdeals】2-Pk 9-Oz Old El Paso Taco Sauce (Creamy Queso) $3.80 w/ S&S",
+      "savingsDisplay": "特价 $3.80",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1184,17 +1079,52 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$2.95"
+        "originalPrice": "$3.80"
       },
       "steps": [
-        "活动内容：Amazon has *16-Oz Mrs. Meyer's Clean Day Multi-Surface Cleaner* (Peppermint) for $3.10 - 5% when you check out via Subsc…",
+        "活动内容：Amazon has *2-Pack 9-Oz Old El Paso Creamy Queso Taco Sauce* for $4 - $0.20 off when you check out via Subscribe & Save …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $2.95，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $3.80，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20554968-s-s-2-94-mrs-meyer-s-clean-day-multi-surface-cleaner-peppermint-16-fl-oz?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20562180-2-pack-9-oz-old-el-paso-creamy-queso-taco-sauce-3-80-1-90-each-w-s-s-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-15c23b37f9",
+      "dedupeKey": "live-rss-6nationaltreecompanyflockedacaciaslimchristmastreew250clearlight",
+      "sourceChannel": "出海基建监控",
+      "platform": "Slickdeals",
+      "category": "域名优惠",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】6' National Tree Company Flocked Acacia Slim Christmas Tree w/ 250 Clear Lights $39.40 + Free S&H",
+      "savingsDisplay": "特价 $39.40",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$39.40"
+      },
+      "steps": [
+        "活动内容：Amazon [amazon.com] has *6' National Tree Company Pre-Lit Flocked Acacia Slim Artificial Christmas Tree w/ 250 Clear Lig…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $39.40，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20561682-6-national-tree-company-pre-lit-flocked-acacia-slim-artificial-christmas-tree-w-250-clear-lights-39-41-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-55f54d3e03",
@@ -1232,16 +1162,16 @@
       "url": "https://slickdeals.net/f/20514804-chaps-men-s-crewneck-pullover-sweater-various-10-free-shipping-w-walmart-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-eded924c16",
-      "dedupeKey": "live-rss-energyconnoisseurspeakers2xcf30floorscc5center2xcb5bookshelf219s",
+      "id": "live-rss-c1abe20eb8",
+      "dedupeKey": "live-rss-disneymarvelspidermantoddlerclogs4colors7",
       "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
       "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】Energy Connoisseur Speakers: 2x CF-30 Floors + CC-5 Center + 2x CB-5 Bookshelf $219 + Free S&H",
-      "savingsDisplay": "特价 $219",
+      "title": "【Slickdeals】Disney Marvel Spider-Man Toddler Clogs (4 Colors) $7",
+      "savingsDisplay": "特价 $7",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1254,29 +1184,29 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$219"
+        "originalPrice": "$7"
       },
       "steps": [
-        "活动内容：deal [adorama.com] *$219 + Free S/H* w/ code *JHCE9926*",
+        "活动内容：Amazon [amazon.com] has *Disney Marvel Spider-Man Kids Clogs (Blue, 8 Toddler)* for *$11.99*. Shipping is free w/ Prime …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $219，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $7，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20556684-energy-speakers-2x-cf-30-floors-cc-5-center-cb-5-bookshelves-219-free-s-h?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20503749-disney-marvel-spider-man-toddler-clogs-4-colors-7?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-8c7884149b",
-      "dedupeKey": "live-rss-primemembers8bitdoultimate2wirelessgamingcontrollerblack4450sh",
-      "sourceChannel": "国内大促监控",
+      "id": "live-rss-2edf1dffd5",
+      "dedupeKey": "live-rss-reicoopmembers32lpatagoniafieldsmithrolltoppackgreen47sh",
+      "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
-      "category": "电商大促",
+      "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】Prime Members: 8BitDo Ultimate 2 Wireless Gaming Controller (Black) $44.50 + Free S&H",
-      "savingsDisplay": "特价 $44.50",
+      "title": "【Slickdeals】REI Co-Op Members: 32L Patagonia Fieldsmith Roll-Top Pack (Green) $47 + Free S&H",
+      "savingsDisplay": "特价 $47",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1289,59 +1219,24 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$44.50"
+        "originalPrice": "$47"
       },
       "steps": [
-        "活动内容：Amazon has for *Prime Members: 8BitDo Ultimate 2 Wireless Gaming Controller* (Black, 81HE-SG) for *$44.49*. *Shipping is…",
+        "活动内容：REI Co-op [rei.com] has *REI Co-op Members: Patagonia Fieldsmith Roll-Top Pack (2 Colors)* for *$47.01 *when you apply p…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $44.50，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $47，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20560386-prime-44-49-8bitdo-ultimate-2-wireless-controller-for-windows-android-black-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-173efa104f",
-      "dedupeKey": "live-rss-thelegendofzeldaocarinaoftimeswitch2digitalcode55",
-      "sourceChannel": "国内大促监控",
-      "platform": "Slickdeals",
-      "category": "数码家电",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】The Legend of Zelda: Ocarina of Time (Switch 2 Digital Code) $55",
-      "savingsDisplay": "特价 $55",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$55"
-      },
-      "steps": [
-        "活动内容：Amazon.com Services LLC via Amazon [amazon.com] has *The Legend of Zelda: Ocarina of Time *(Switch 2 Digital Code) for *…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $55，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20558982-54-99-the-legend-of-zelda-ocarina-of-time-switch-2-digital-code-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20542584-32l-rei-co-op-members-patagonia-fieldsmith-roll-top-pack-2-colors-47-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-437d153785",
       "dedupeKey": "live-rss-immichv4发布开源高性能自托管相册github收获122k星",
-      "sourceChannel": "出海基建监控",
+      "sourceChannel": "官网直连",
       "platform": "小众软件",
-      "category": "VPS服务器",
+      "category": "会员免费",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
@@ -1362,7 +1257,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Google Photos 替代品，可以部署在自己的 NAS、家庭服务…",
+        "活动内容：2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Google Photos 替",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1370,6 +1265,41 @@
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
       "url": "https://www.appinn.com/immich/"
+    },
+    {
+      "id": "live-rss-11d801b1aa",
+      "dedupeKey": "live-rss-多所高校开始允许访问googlegmail维基百科youtube",
+      "sourceChannel": "官网直连",
+      "platform": "小众软件",
+      "category": "会员免费",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【小众软件】多所高校开始允许访问 Google、Gmail、维基百科、YouTube",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：从2026年5、6月份起，陆续有高校发布《关于开通国际学术资源访问专用通道的通知》： 以上两张图是 AI 整理，青小蛙逐一访问了一下，基本属于通稿，区别不大。 具体为： 师生在校园网（教育网）环境下完",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.appinn.com/cn-universities-allow-google-wikipedia-youtube/"
     },
     {
       "id": "live-rss-edcb2c36c9",
@@ -1397,7 +1327,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：今年 8 月，在时隔三年后，老牌开源下载工具 Motrix 发布了 2.0 测试版。带来了重构的界面，还加入了 Server、CLI、插件系统，以及跨设备任务管理能力。当时的版本号还是 2.0.0-beta.12，没想到短短 4 个月，已经…",
+        "活动内容：今年 8 月，在时隔三年后，老牌开源下载工具 Motrix 发布了 2.0 测试版。带来了重构的界面，还加入了 Server、CLI、插件系统，以及跨设备任务管理能力。当时的版本号还是 2.0.0-b",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1432,7 +1362,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：Epic 圣诞送游戏活动又来了！今年圣诞活动期间，电脑端的每日神秘游戏通常在北京时间 0 点更换，一款只送 24 小时。免费领取后可保留在游戏库中。青小蛙会每天更新这篇文章。 最后更新：2026 年 12 月 20 日。当前电脑端可领 1 …",
+        "活动内容：Epic 圣诞送游戏活动又来了！今年圣诞活动期间，电脑端的每日神秘游戏通常在北京时间 0 点更换，一款只送 24 小时。免费领取后可保留在游戏库中。青小蛙会每天更新这篇文章。 最后更新：2026 年",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
