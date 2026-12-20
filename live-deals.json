@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T10:32:58Z",
-  "generatedAtCn": "2026-12-20 18:32 (UTC+8)",
+  "generatedAt": "2026-12-20T11:02:00Z",
+  "generatedAtCn": "2026-12-20 19:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "dd0597d340d76505",
+  "itemsHash": "1d77869b75ca3692",
   "totalLiveItems": 37,
   "sourceHealth": [
     {
@@ -1022,15 +1022,15 @@
       "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
-      "id": "live-rss-1471c2f6ba",
-      "dedupeKey": "live-rss-讨论两个账号的周额度都快用完了感觉有蚂蚁在身上爬一样求你了再给我吸一点token",
-      "sourceChannel": "开源羊毛榜",
+      "id": "live-rss-7550592114",
+      "dedupeKey": "live-rss-俄罗斯这个国家在国际上的意义除了干黑客入侵vps还有什么作用吗",
+      "sourceChannel": "出海基建监控",
       "platform": "NodeSeek",
-      "category": "AI工具",
+      "category": "VPS服务器",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】【讨论】两个账号的周额度都快用完了 感觉有蚂蚁在身上爬一样 求你了再给我吸一点Token",
+      "title": "【NodeSeek】俄罗斯，这个国家在国际上的意义，除了干黑客，入侵VPS，还有什么作用吗？",
       "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -1047,21 +1047,21 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：【讨论】两个账号的周额度都快用完了 感觉有蚂蚁在身上爬一样 求你了再给我吸一点Token",
+        "活动内容：隔三差五，就遇到俄罗斯IP入侵小鸡，偷跑了几百GB的流量",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
       "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1143256-1"
+      "url": "https://www.nodeseek.com/post-1143299-1"
     },
     {
       "id": "live-rss-c895556b9e",
       "dedupeKey": "live-rss-2pk9ozoldelpasotacosaucecreamyqueso380wss",
-      "sourceChannel": "国内大促监控",
+      "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
-      "category": "电商大促",
+      "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
@@ -1082,7 +1082,7 @@
         "originalPrice": "$3.80"
       },
       "steps": [
-        "活动内容：Amazon has *2-Pack 9-Oz Old El Paso Creamy Queso Taco Sauce* for $4 - $0.20 off when you check out via Subscribe & Save …",
+        "活动内容：Amazon [amazon.com] has *2-Pack 9-Oz Old El Paso Creamy Queso Taco Sauce* for $4 - 5% off when you checkout via Subscrib…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1127,41 +1127,6 @@
       "url": "https://slickdeals.net/f/20561682-6-national-tree-company-pre-lit-flocked-acacia-slim-artificial-christmas-tree-w-250-clear-lights-39-41-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-55f54d3e03",
-      "dedupeKey": "live-rss-chapsmenscrewneckpulloversweatervarious10shon35",
-      "sourceChannel": "出海基建监控",
-      "platform": "Slickdeals",
-      "category": "域名优惠",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】Chaps Men's Crewneck Pullover Sweater (Various) $10 + Free S&H on $35+",
-      "savingsDisplay": "特价 $10",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$10"
-      },
-      "steps": [
-        "活动内容：Walmart [walmart.com] has *Chaps Men's Crewneck Pullover Sweater* (Various) on sale for *$10*. Shipping is free w/ Walma…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $10，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20514804-chaps-men-s-crewneck-pullover-sweater-various-10-free-shipping-w-walmart-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
       "id": "live-rss-c1abe20eb8",
       "dedupeKey": "live-rss-disneymarvelspidermantoddlerclogs4colors7",
       "sourceChannel": "出海基建监控",
@@ -1195,6 +1160,41 @@
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
       "url": "https://slickdeals.net/f/20503749-disney-marvel-spider-man-toddler-clogs-4-colors-7?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-0a21ed273d",
+      "dedupeKey": "live-rss-finalfantasyviirebirthps5digitaldownload750",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Final Fantasy VII Rebirth (PS5 Digital Download) $7.50",
+      "savingsDisplay": "特价 $7.50",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$7.50"
+      },
+      "steps": [
+        "活动内容：PlayStation Store has *Final Fantasy VII Rebirth* (PlayStation 5 Digital Download) for *$7.49*. Thanks to Community Memb…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $7.50，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20550165-final-fantasy-vii-rebirth-ps5-digital-7-49?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-2edf1dffd5",
