@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T02:36:55Z",
-  "generatedAtCn": "2026-12-20 10:36 (UTC+8)",
+  "generatedAt": "2026-12-20T03:02:22Z",
+  "generatedAtCn": "2026-12-20 11:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "4ae864145e78b58f",
-  "totalLiveItems": 38,
+  "itemsHash": "6b6f9dec54a3a233",
+  "totalLiveItems": 39,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 2
+      "count": 3
     },
     {
       "id": "lowendbox",
@@ -322,15 +322,15 @@
       "url": "https://www.gamerpower.com/open/nightholme-playtest-steam-key-giveaway"
     },
     {
-      "id": "live-rss-122895d37e",
-      "dedupeKey": "live-rss-免费鸡蛋",
-      "sourceChannel": "开源羊毛榜",
+      "id": "live-rss-108a2c3dc9",
+      "dedupeKey": "live-rss-分享复仇者联盟5tc中字在线观看全集免费完整版这个可以发吗不可以我马上关闭",
+      "sourceChannel": "官网直连",
       "platform": "NodeSeek",
-      "category": "AI工具",
+      "category": "VPS服务器",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 90,
-      "title": "【NodeSeek】免费鸡蛋",
+      "title": "【NodeSeek】分享《复仇者联盟5》TC中字在线观看全集免费完整版->这个可以发吗?不可以我马上关闭",
       "savingsDisplay": "0 元限免",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -347,14 +347,14 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：蚂蚁的免费订阅，用链接注册，现在邀请双方都可以获得2000积分，再加上一个free的plan，可以白嫖3000积分。https://maas.antdigital.com/invite/69JRSQAW现在有主流国模全都有，我用的deeps…",
+        "活动内容：分享《复仇者联盟5》TC中字在线观看全集免费完整版->这个可以发吗?不可以我马上关闭",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
       "pitfall": "潜在费用：0 元（零成本免绑卡）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142426-1"
+      "url": "https://www.nodeseek.com/post-1142473-1"
     },
     {
       "id": "live-or-cd140ee4fc",
@@ -1092,15 +1092,15 @@
       "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
-      "id": "live-rss-5849ddeac1",
-      "dedupeKey": "live-rss-vpsgen2补货了没人说吗",
-      "sourceChannel": "官网直连",
+      "id": "live-rss-f8e9acbc0e",
+      "dedupeKey": "live-rss-出懒猫云lazycatcloud线路落地可小",
+      "sourceChannel": "银行支付线报",
       "platform": "NodeSeek",
-      "category": "VPS服务器",
+      "category": "话费充值",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】V.PS gen2 补货了 没人说吗？",
+      "title": "【NodeSeek】「出」懒猫云 Lazycat Cloud｜线路/落地 ｜可小🔪",
       "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -1117,14 +1117,119 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：14001TB",
+        "活动内容：闲置小鸡清仓，均为循环优惠。🇭🇰香港HKG3｜优质线路🥤1折大杯：260元×1台（续费11.50元/月）580G流量/1000Mbps2027年1月10日到期🇺🇸美国Pavlov2区｜家宽🥤3折大杯：100元×1台（续费18元/月）850G…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
       "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142434-1"
+      "url": "https://www.nodeseek.com/post-1142479-1"
+    },
+    {
+      "id": "live-rss-deaca05e29",
+      "dedupeKey": "live-rss-寻求5个mjj体验下开发的ai工具",
+      "sourceChannel": "开源羊毛榜",
+      "platform": "NodeSeek",
+      "category": "AI工具",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】寻求5个Mjj体验下开发的Ai工具",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "可能涉及绑卡/支付方式验证，请核实",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：链接：https://app.2fa-2fa.com/充值测试信用卡：4242424242424242（剩余信息随便填），最好把plus套餐和积分都开了，这样无限免费用。还有些小问题，token免费用，用日志修复下bug。哈哈去年11月份就…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1142477-1"
+    },
+    {
+      "id": "live-rss-5c08904052",
+      "dedupeKey": "live-rss-3pkspyderblackseries12bimetal6tpiwoodnailrecipsawblades4sh",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】3-Pk Spyder Black Series 12\" Bi-metal 6 TPI Wood/Nail Recip Saw Blades $4 + Free S&H",
+      "savingsDisplay": "特价 $4",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$4"
+      },
+      "steps": [
+        "活动内容：Lowe's has *3-Pack Spyder Black Series 12\" Bi-metal 6 TPI Wood/Nail Demolition Reciprocating Saw Blades* (200306) on sal…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $4，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20558391-spyder-black-series-bi-metal-12-in-6-tpi-wood-nail-embedded-cutting-demolition-reciprocating-saw-blade-set-3-pack-200306-3-98?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-257c45e4e4",
+      "dedupeKey": "live-rss-325pclegobotanicalsluckybamboobuildingset9walmartcash24pickup",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】325-Pc LEGO Botanicals Lucky Bamboo Building Set + $9 Walmart Cash $24 + Free Pickup",
+      "savingsDisplay": "特价 $9",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$9"
+      },
+      "steps": [
+        "活动内容：LEGO Botanicals Lucky Bamboo Building Set 10344, Plant Decor for Adults Ages 18+ (325 Pieces) $24 ... clip to receive $9…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $9，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20559510-9-wm-cash-lego-botanicals-lucky-bamboo-10344-325-pieces-24?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-a4e8d0ed58",
@@ -1197,41 +1302,6 @@
       "url": "https://slickdeals.net/f/20559204-milwaukee-m12-12v-lithium-ion-cordless-1400-lumen-rocket-led-stand-work-light-w-high-output-2-5-ah-battery-149?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-361334b591",
-      "dedupeKey": "live-rss-nationalgeographiclightupdinosaurterrariumkitwrealplantsgemstone",
-      "sourceChannel": "出海基建监控",
-      "platform": "Slickdeals",
-      "category": "域名优惠",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】National Geographic Light-Up Dinosaur Terrarium Kit w/ Real Plants & Gemstones $21",
-      "savingsDisplay": "特价 $21",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$21"
-      },
-      "steps": [
-        "活动内容：Amazon [amazon.com] has *National Geographic Light-Up Dinosaur Terrarium Kit *for *$20.99*. *Shipping is free* with Prim…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $21，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20541279-national-geographic-light-up-dinosaur-terrarium-kit-21-free-shipping-w-prime-or-on-orders-over-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
       "id": "live-rss-0bb37b72b9",
       "dedupeKey": "live-rss-selectaccts12ozcholulacookingsimmersaucebirria215wss",
       "sourceChannel": "出海基建监控",
@@ -1265,41 +1335,6 @@
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
       "url": "https://slickdeals.net/f/20557800-cholula-birria-cooking-simmer-sauce-12-fl-oz-2-17-w-s-s?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-ce5176bb72",
-      "dedupeKey": "live-rss-adidasmensvictory5buckethatwhitedarkbluescarlet980sh",
-      "sourceChannel": "官网直连",
-      "platform": "Slickdeals",
-      "category": "电商大促",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】adidas Men's Victory 5 Bucket Hat (White / Dark Blue / Scarlet) $9.80 + Free S&H",
-      "savingsDisplay": "特价 $9.80",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$9.80"
-      },
-      "steps": [
-        "活动内容：adidas Victory 5 Bucket Hat (White / Dark Blue / Scarlet) *$9.80* Apply code *HOLIDAY* at checkout. Free shipping for ad…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $9.80，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20553057-adidas-victory-5-bucket-hat-white-dark-blue-scarlet-9-8?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-437d153785",
