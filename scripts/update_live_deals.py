@@ -34,11 +34,17 @@ USER_AGENT = (
 
 SPAM_KEYWORDS = [
     "抽奖", "助力", "砍一刀", "拼团", "拉新", "拉人", "返利", "代充", "代下",
-    "收一个", "求购", "出一台", "出个", "明盘", "溢价", "闲鱼", "转出", "出租",
-    "合租", "拼车", "发车", "开车", "求推荐", "问一下", "求助", "翻车", "避雷",
+    "收一个", "求购", "出一台", "出个", "出一个", "【出】", "[出]", "明盘", "溢价", "闲鱼", "转出", "出租",
+    "合租", "拼车", "发车", "开车", "求推荐", "求免费", "求问", "求解", "求个", "问一下", "请问", "求助",
+    "解答", "怎么选", "靠谱吗", "合适吗", "要等多久", "翻车", "避雷", "人机验证",
     "有大佬", "怎么回事", "为什么", "挂了吗", "无法使用", "aff", "邀请返佣",
     "sweepstakes", "raffle", "giveaway entry", "enter to win", "win a ",
 ]
+
+RESALE_TITLE_RE = re.compile(
+    r"^\s*[\[\【\(]?出[\]\】\)\s]|(\d+\s*出一个)|(\d+\s*[rR元刀]\s*出)|(出\s*[\d.]+\s*[rR元刀])",
+    re.I,
+)
 
 CARD_WARNING_KEYWORDS = [
     "绑卡", "信用卡", "credit card", "visa", "mastercard", "自动续费", "auto-renew",
@@ -128,9 +134,24 @@ def extract_nonzero_price(title: str) -> Optional[str]:
     return None
 
 
-def is_spam(text: str) -> bool:
+def is_spam(text: str, title: str = "") -> bool:
     t = text.lower()
-    return any(k.lower() in t for k in SPAM_KEYWORDS)
+    if any(k.lower() in t for k in SPAM_KEYWORDS):
+        return True
+    if title and RESALE_TITLE_RE.search(title):
+        return True
+    return False
+
+
+def fmt_short_cn(d: Optional[dt.datetime]) -> str:
+    if not d:
+        return ""
+    return d.astimezone(TZ_CN).strftime("%m-%d %H:%M")
+
+
+def fmt_iso_utc(d: Optional[dt.datetime]) -> str:
+    target = d or now_cn()
+    return target.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def map_site_category(title: str, content: str, default_cat: str) -> Tuple[str, str]:
@@ -142,7 +163,7 @@ def map_site_category(title: str, content: str, default_cat: str) -> Tuple[str, 
             return ("银行支付", "银行支付线报")
         if any(k in t for k in ["token", "api", "openai", "claude", "gemini", "deepseek", "openrouter", "llm", "大模型", "ai会员", "chatgpt", "免费模型"]):
             return ("AI工具", "开源羊毛榜")
-        if any(k in t for k in ["域名", "domain", ".com", ".xyz", ".cv", ".org", "dns"]):
+        if any(k in t for k in ["域名", "domain", "免费域名", "域名注册", "域名续费", "tld", "namesilo", "porkbun", "registrar", "dns"]):
             return ("域名优惠", "出海基建监控")
         if any(k in t for k in ["vps", "云服务器", "oracle", "cloudflare", "aws", "gcp", "azure", "服务器", "hosting", "serverless", "数据库", "小鸡"]):
             return ("VPS服务器", "出海基建监控")
@@ -195,6 +216,7 @@ def make_web_item(
     *,
     item_id: str,
     dedupe_key: str,
+    source_id: str,
     source_channel: str,
     platform: str,
     category: str,
@@ -212,10 +234,13 @@ def make_web_item(
     savings_display: str,
     original_price: str = "以官方页面为准",
     region: str = "以活动页面说明为准",
+    published_dt: Optional[dt.datetime] = None,
 ) -> Dict[str, Any]:
+    pub = published_dt or now_cn()
     return {
         "id": item_id,
         "dedupeKey": dedupe_key,
+        "sourceId": source_id,
         "sourceChannel": source_channel,
         "platform": platform,
         "category": category,
@@ -229,6 +254,9 @@ def make_web_item(
         "code": None,
         "inviteMeta": None,
         "isLiveFeed": True,
+        "publishedAt": fmt_iso_utc(pub),
+        "publishedAtCn": fmt_short_cn(pub),
+        "firstSeenAt": fmt_iso_utc(now_cn()),
         "restrictions": {
             "region": region,
             "student": "无需学生资格（以活动说明为准）",
@@ -274,12 +302,14 @@ def collect_epic() -> List[Dict[str, Any]]:
                 if (offer.get("discountSetting") or {}).get("discountPercentage") != 0:
                     continue
                 end_dt = parse_dt(offer.get("endDate"))
+                start_dt = parse_dt(offer.get("startDate"))
                 if end_dt and end_dt <= now:
                     continue
                 dk = f"live-game-{norm_key(title)}"
                 items.append(make_web_item(
                     item_id=f"live-epic-{hashlib.md5(dk.encode()).hexdigest()[:10]}",
                     dedupe_key=dk,
+                    source_id="epic",
                     source_channel="游戏商店监控",
                     platform="Epic Games",
                     category="游戏限免",
@@ -297,6 +327,7 @@ def collect_epic() -> List[Dict[str, Any]]:
                     savings_display="0 元永久入库",
                     original_price="限免期间 ¥0",
                     region="国区/全球支持",
+                    published_dt=start_dt or now,
                 ))
 
         for grp in promos.get("upcomingPromotionalOffers") or []:
@@ -311,6 +342,7 @@ def collect_epic() -> List[Dict[str, Any]]:
                 items.append(make_web_item(
                     item_id=f"live-epicup-{hashlib.md5(dk.encode()).hexdigest()[:10]}",
                     dedupe_key=dk,
+                    source_id="epic",
                     source_channel="游戏商店监控",
                     platform="Epic Games",
                     category="游戏限免",
@@ -328,6 +360,7 @@ def collect_epic() -> List[Dict[str, Any]]:
                     savings_display="即将 0 元领",
                     original_price="限免 ¥0",
                     region="国区/全球支持",
+                    published_dt=(start_dt - dt.timedelta(hours=24)) if start_dt else now,
                 ))
     return items
 
@@ -355,19 +388,22 @@ def collect_openrouter() -> List[Dict[str, Any]]:
     free_models.sort(key=lambda x: x.get("created") or 0, reverse=True)
     total_free = len(free_models)
     items = []
-    for idx, m in enumerate(free_models[:6]):
+    for idx, m in enumerate(free_models[:8]):
         mid = m["id"]
         name = m.get("name") or mid
         ctx = m.get("context_length") or 0
+        created_ts = m.get("created")
+        created_dt = dt.datetime.fromtimestamp(float(created_ts), tz=dt.timezone.utc).astimezone(TZ_CN) if created_ts else now_cn()
         dk = f"live-or-{norm_key(mid)}"
         items.append(make_web_item(
             item_id=f"live-or-{hashlib.md5(dk.encode()).hexdigest()[:10]}",
             dedupe_key=dk,
+            source_id="openrouter",
             source_channel="官网直连",
             platform="OpenRouter",
             category="AI工具",
             trust_level="官网权威",
-            heat=95 - idx,
+            heat=95 - min(idx, 6),
             title=f"【实时免费 API】OpenRouter：{name}（全字段 $0）",
             summary=f"模型 `{mid}`，上下文 {ctx:,} tokens，输入/输出/请求费率全部实测为 $0（当前在架共 {total_free} 个零费率模型）。",
             claim_conditions="登录个人 OpenRouter 账号创建 API Key 后调用（免绑卡；遵守免费层速率限制）。",
@@ -380,6 +416,7 @@ def collect_openrouter() -> List[Dict[str, Any]]:
             savings_display="API 0 费率",
             original_price="$0 / 1M tokens",
             region="需海外网络环境",
+            published_dt=created_dt,
         ))
     return items
 
@@ -425,6 +462,7 @@ def collect_free_for_dev() -> List[Dict[str, Any]]:
         items.append(make_web_item(
             item_id=f"live-ffd-{hashlib.md5(dk.encode()).hexdigest()[:10]}",
             dedupe_key=dk,
+            source_id="free_for_dev",
             source_channel=ch,
             platform="Free-for-Dev",
             category=cat,
@@ -442,8 +480,9 @@ def collect_free_for_dev() -> List[Dict[str, Any]]:
             savings_display="免费层上新",
             original_price="Free Tier $0",
             region="全球/海外为主",
+            published_dt=cdt or now,
         ))
-    return items[:4]
+    return items[:6]
 
 
 def collect_gamerpower() -> List[Dict[str, Any]]:
@@ -452,13 +491,14 @@ def collect_gamerpower() -> List[Dict[str, Any]]:
         return []
     now = now_cn()
     items = []
-    for g in data[:16]:
+    for g in data[:20]:
         if g.get("status") != "Active":
             continue
         if (g.get("type") or "") not in ("Game", "Early Access"):
             continue
         title = (g.get("title") or "").strip()
         end_dt = parse_dt(g.get("end_date"))
+        pub_dt = parse_dt(g.get("published_date"))
         if end_dt and end_dt <= now:
             continue
         worth = (g.get("worth") or "N/A").strip()
@@ -468,6 +508,7 @@ def collect_gamerpower() -> List[Dict[str, Any]]:
         items.append(make_web_item(
             item_id=f"live-gp-{g.get('id')}",
             dedupe_key=dk,
+            source_id="gamerpower",
             source_channel="游戏商店监控",
             platform=platforms.split(",")[0].strip() or "GamerPower",
             category="游戏限免",
@@ -485,8 +526,9 @@ def collect_gamerpower() -> List[Dict[str, Any]]:
             savings_display=f"省 {worth}" if worth != "N/A" else "0 元免费领",
             original_price=worth if worth != "N/A" else "限免 ¥0",
             region="全球支持",
+            published_dt=pub_dt or now,
         ))
-    return items[:8]
+    return items[:12]
 
 
 def collect_v2ex() -> List[Dict[str, Any]]:
@@ -495,14 +537,14 @@ def collect_v2ex() -> List[Dict[str, Any]]:
     items = []
     for node in ("deals", "free"):
         topics = json.loads(http_get(f"https://www.v2ex.com/api/topics/show.json?node_name={node}"))
-        for t in topics[:15]:
+        for t in topics[:20]:
             title = (t.get("title") or "").strip()
             content = strip_html(t.get("content") or "")
             created = float(t.get("created") or now.timestamp())
             if (now.timestamp() - created) > max_age:
                 continue
             combined = f"{title} {content}"
-            if is_spam(combined):
+            if is_spam(combined, title):
                 continue
             if not any(k in combined.lower() for k in ("免费", "0元", "0 元", "白嫖", "限免", "送", "立减", "话费", "流量", "额度", "优惠", "领")):
                 continue
@@ -513,10 +555,12 @@ def collect_v2ex() -> List[Dict[str, Any]]:
             cost_desc = "0 元（零成本免绑卡；请核对官方路径）" if (zero_cost and no_card) else (
                 f"参考标价 {price}（非零成本，下单前请核对）" if price else "以官方活动说明为准"
             )
+            created_dt = dt.datetime.fromtimestamp(created, tz=dt.timezone.utc).astimezone(TZ_CN)
             dk = f"live-v2ex-{norm_key(title)}"
             items.append(make_web_item(
                 item_id=f"live-v2ex-{t.get('id')}",
                 dedupe_key=dk,
+                source_id="v2ex",
                 source_channel=ch,
                 platform=f"V2EX /{node}",
                 category=cat,
@@ -534,16 +578,17 @@ def collect_v2ex() -> List[Dict[str, Any]]:
                 savings_display="0 元免费领" if zero_cost else (f"参考价 {price}" if price else "社区优惠"),
                 original_price=price or "0 元 / 见原帖",
                 region="中国大陆/见原帖",
+                published_dt=created_dt,
             ))
         time.sleep(0.4)
-    return items[:8]
+    return items[:12]
 
 
-def collect_rss_source(url: str, platform: str, default_cat: str, must_kw: List[str], max_items: int = 5) -> List[Dict[str, Any]]:
+def collect_rss_source(source_id: str, url: str, platform: str, default_cat: str, must_kw: List[str], max_items: int = 8) -> List[Dict[str, Any]]:
     entries = parse_rss(http_get(url))
     now = now_cn()
     items = []
-    for e in entries[:25]:
+    for e in entries[:30]:
         title, link, desc = e["title"], e["link"], e["desc"]
         if not title or not link:
             continue
@@ -551,7 +596,7 @@ def collect_rss_source(url: str, platform: str, default_cat: str, must_kw: List[
         if (now - pub).total_seconds() > 72 * 3600:
             continue
         combined = f"{title} {desc}"
-        if is_spam(combined):
+        if is_spam(combined, title):
             continue
         if must_kw and not any(k.lower() in combined.lower() for k in must_kw):
             continue
@@ -570,6 +615,7 @@ def collect_rss_source(url: str, platform: str, default_cat: str, must_kw: List[
         items.append(make_web_item(
             item_id=f"live-rss-{hashlib.md5(link.encode()).hexdigest()[:10]}",
             dedupe_key=dk,
+            source_id=source_id,
             source_channel=ch,
             platform=platform,
             category=cat,
@@ -587,6 +633,7 @@ def collect_rss_source(url: str, platform: str, default_cat: str, must_kw: List[
             savings_display="0 元限免" if zero_cost else (f"特价 {price}" if price else "优惠情报"),
             original_price=price or "限免 / 见详情",
             region="以官方说明为准",
+            published_dt=pub,
         ))
         if len(items) >= max_items:
             break
@@ -599,7 +646,7 @@ def collect_xianbao_optional() -> List[Dict[str, Any]]:
         payload = json.loads(body)
         records = payload if isinstance(payload, list) else (payload.get("data") or payload.get("items") or [])
         items = []
-        for rec in records[:12]:
+        for rec in records[:15]:
             if not isinstance(rec, dict):
                 continue
             title = (rec.get("title") or rec.get("name") or "").strip()
@@ -607,15 +654,17 @@ def collect_xianbao_optional() -> List[Dict[str, Any]]:
             if not title:
                 continue
             desc = strip_html(str(rec.get("content") or rec.get("desc") or title))
-            if is_spam(f"{title} {desc}"):
+            if is_spam(f"{title} {desc}", title):
                 continue
             cat, ch = map_site_category(title, desc, "银行支付")
             price = extract_nonzero_price(strip_shipping(title))
             zero_cost = (price is None) and any(k in title.lower() for k in ("免费", "0元", "0 元", "白嫖", "立减金", "限免"))
+            pub_dt = parse_dt(str(rec.get("datetime") or rec.get("created_at") or rec.get("time") or "")) or now_cn()
             dk = f"live-xb-{norm_key(title)}"
             items.append(make_web_item(
                 item_id=f"live-xb-{hashlib.md5(dk.encode()).hexdigest()[:10]}",
                 dedupe_key=dk,
+                source_id="xianbao",
                 source_channel=ch,
                 platform="线报酷",
                 category=cat,
@@ -633,13 +682,32 @@ def collect_xianbao_optional() -> List[Dict[str, Any]]:
                 savings_display="0 元免费领" if zero_cost else (f"特价 {price}" if price else "线报优惠"),
                 original_price=price or "见官方页",
                 region="中国大陆",
+                published_dt=pub_dt,
             ))
         return items
     return []
 
 
+def load_previous_items() -> List[Dict[str, Any]]:
+    if not OUT_PATH.exists():
+        return []
+    try:
+        data = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        items = data.get("items")
+        return items if isinstance(items, list) else []
+    except Exception:
+        return []
+
+
 def build_payload() -> Dict[str, Any]:
     now = now_cn()
+    prev_items = load_previous_items()
+    prev_first_seen: Dict[str, str] = {}
+    for pit in prev_items:
+        dk = pit.get("dedupeKey")
+        if dk and pit.get("firstSeenAt"):
+            prev_first_seen[dk] = pit["firstSeenAt"]
+
     collectors = [
         ("epic", "Epic 官方免费游戏", collect_epic),
         ("openrouter", "OpenRouter 免费模型", collect_openrouter),
@@ -647,28 +715,31 @@ def build_payload() -> Dict[str, Any]:
         ("gamerpower", "GamerPower 全平台限免", collect_gamerpower),
         ("v2ex", "V2EX 优惠与免费", collect_v2ex),
         ("appinn", "小众软件限免", lambda: collect_rss_source(
-            "https://www.appinn.com/feed/", "小众软件", "会员免费", ["限免", "免费", "开源", "赠送", "兑换码", "ai"], 4
+            "appinn", "https://www.appinn.com/feed/", "小众软件", "会员免费", ["限免", "免费", "开源", "赠送", "兑换码", "ai"], 8
         )),
         ("nodeseek", "NodeSeek VPS/云", lambda: collect_rss_source(
-            "https://rss.nodeseek.com/", "NodeSeek", "VPS服务器", ["免费", "白嫖", "限免", "补货", "优惠码", "0元", "域名", "vps", "api", "token"], 3
+            "nodeseek", "https://rss.nodeseek.com/", "NodeSeek", "VPS服务器", ["免费", "白嫖", "限免", "补货", "优惠码", "0元", "域名", "vps", "api", "token"], 10
         )),
         ("lowendbox", "LowEndBox VPS", lambda: collect_rss_source(
-            "https://lowendbox.com/feed/", "LowEndBox", "VPS服务器", ["free", "vps", "cloud", "deal", "promo", "coupon"], 2
+            "lowendbox", "https://lowendbox.com/feed/", "LowEndBox", "VPS服务器", ["free", "vps", "cloud", "deal", "promo", "coupon"], 6
         )),
         ("slickdeals", "Slickdeals 海外神价", lambda: collect_rss_source(
+            "slickdeals",
             "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1",
-            "Slickdeals", "电商大促", ["free", "$0", "100% off", "coupon", "credit", "software", "game"], 5
+            "Slickdeals", "电商大促", ["free", "$0", "100% off", "coupon", "credit", "software", "game"], 12
         )),
         ("xianbao", "线报酷公开接口", collect_xianbao_optional),
     ]
 
     all_items: List[Dict[str, Any]] = []
     source_health: List[Dict[str, Any]] = []
+    ok_sources = set()
 
     for sid, name, fn in collectors:
         try:
             got = fn()
             all_items.extend(got)
+            ok_sources.add(sid)
             source_health.append({"id": sid, "name": name, "status": "ok", "count": len(got)})
         except Exception as exc:
             source_health.append({"id": sid, "name": name, "status": "unreachable", "count": 0, "note": f"{type(exc).__name__}"})
@@ -682,7 +753,35 @@ def build_payload() -> Dict[str, Any]:
         "note": "Cloudflare 质询保护，遵守站点规则仅人工登录查看",
     })
 
-    # Dedupe preferring higher trust & zero-cost
+    # Preserve earlier firstSeenAt for items seen before
+    for it in all_items:
+        dk = it["dedupeKey"]
+        if dk in prev_first_seen:
+            it["firstSeenAt"] = prev_first_seen[dk]
+
+    # Rolling 48h retention for feed-based sources (so good deals aren't wiped by next 30m poll)
+    # Also retain snapshot sources (epic/openrouter/gamerpower/free_for_dev) if they temporarily failed
+    snapshot_sources = {"epic", "openrouter", "gamerpower", "free_for_dev"}
+    max_rolling_age = 48 * 3600
+    for pit in prev_items:
+        if not isinstance(pit, dict) or not pit.get("dedupeKey"):
+            continue
+        raw_title = pit.get("title") or ""
+        stripped_title = re.sub(r"^【[^】]+】", "", raw_title).strip()
+        if is_spam(f"{raw_title} {' '.join(pit.get('steps') or [])}", stripped_title):
+            continue
+        exp_dt = parse_dt(pit.get("expiresAt"))
+        if exp_dt and exp_dt <= now:
+            continue
+        psid = pit.get("sourceId") or ""
+        if psid in snapshot_sources and psid in ok_sources:
+            continue
+        ref_dt = parse_dt(pit.get("publishedAt")) or parse_dt(pit.get("firstSeenAt"))
+        if not ref_dt or (now - ref_dt).total_seconds() > max_rolling_age:
+            continue
+        all_items.append(pit)
+
+    # Dedupe preferring higher trust, fresher timestamp & heat
     trust_rank = {"官网权威": 4, "多源互证": 3, "知名媒体": 2, "线报未验证": 1}
     by_key: Dict[str, Dict[str, Any]] = {}
     for it in all_items:
@@ -691,20 +790,30 @@ def build_payload() -> Dict[str, Any]:
             by_key[dk] = it
         else:
             prev = by_key[dk]
+            # Keep earliest firstSeenAt across merges
+            fs_a = prev.get("firstSeenAt") or ""
+            fs_b = it.get("firstSeenAt") or ""
+            earliest_fs = min([x for x in (fs_a, fs_b) if x]) if (fs_a or fs_b) else fmt_iso_utc(now)
             if (trust_rank.get(it["trustLevel"], 0), it["heat"]) > (trust_rank.get(prev["trustLevel"], 0), prev["heat"]):
-                it["mergedSources"] = prev.get("mergedSources", 1) + 1
+                it["mergedSources"] = max(prev.get("mergedSources", 1), it.get("mergedSources", 1))
+                it["firstSeenAt"] = earliest_fs
                 by_key[dk] = it
             else:
-                prev["mergedSources"] = prev.get("mergedSources", 1) + 1
+                prev["firstSeenAt"] = earliest_fs
+
+    def _sort_ts(x: Dict[str, Any]) -> float:
+        d = parse_dt(x.get("publishedAt")) or parse_dt(x.get("firstSeenAt"))
+        return d.timestamp() if d else 0.0
 
     deduped = sorted(
         by_key.values(),
         key=lambda x: (
+            -_sort_ts(x),
             0 if ("0 元" in x["savingsDisplay"] or "0 费率" in x["savingsDisplay"] or "免费" in x["savingsDisplay"]) else 1,
             -x["heat"],
             x["title"],
         ),
-    )
+    )[:120]
 
     items_hash = hashlib.sha256(
         json.dumps([{"k": i["dedupeKey"], "t": i["title"], "e": i["expiresAt"], "u": i["url"]} for i in deduped], ensure_ascii=False, sort_keys=True).encode("utf-8")

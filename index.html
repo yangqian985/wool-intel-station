@@ -317,12 +317,12 @@
           </div>
         </div>
 
-        <!-- Next 30m Auto Sync -->
-        <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#f4f6f5] border border-[#dce4df]" title="每 30 分钟自动拉取最新实时情报">
+        <!-- Next 5m Auto Sync -->
+        <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#f4f6f5] border border-[#dce4df]" title="每 5 分钟及切回页面时自动拉取最新实时情报">
           <i data-lucide="radar" class="w-3.5 h-3.5 text-[#0b7a48] shrink-0"></i>
           <div class="leading-tight">
-            <div class="text-[10px] text-[#6c7d73]">自动刷新 (30m)</div>
-            <div id="nextScanCountdown" class="mono tabular-nums text-xs font-bold text-[#0b7a48]">00:30:00</div>
+            <div class="text-[10px] text-[#6c7d73]">自动刷新 (5m)</div>
+            <div id="nextScanCountdown" class="mono tabular-nums text-xs font-bold text-[#0b7a48]">00:05:00</div>
           </div>
         </div>
 
@@ -592,7 +592,8 @@
           <!-- Sort & Card Density Toggle -->
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <select id="sortSelect" aria-label="排序方式" class="bg-[#f8faf9] border border-[#dce4df] focus:border-[#0b7a48] outline-none rounded-lg px-3 py-2 text-xs font-bold text-[#111c16] cursor-pointer">
-              <option value="heat">按热度排序（默认）</option>
+              <option value="latest">最新采集优先（默认）</option>
+              <option value="heat">按热度排序</option>
               <option value="expiring">即将截止优先</option>
               <option value="savings">省钱最多优先</option>
             </select>
@@ -1997,7 +1998,7 @@
         activeTab: 'feed',           // 'feed' | 'codes' | 'calendar' | 'ledger'
         trustFilter: 'all',          // 'all' | 'trusted' | 'unverified'
         category: '全部',
-        sortBy: 'heat',              // 'heat' | 'expiring' | 'savings'
+        sortBy: 'latest',            // 'latest' | 'heat' | 'expiring' | 'savings'
         searchQuery: '',
         onlyFavorites: false,
         onlyWatchHits: false,
@@ -2016,11 +2017,13 @@
         favorites: new Set(),
         ledger: [],                  // { id, itemId, title, platform, category, amount, note, claimedAt }
         watchKeywords: ['DeepSeek', 'eSIM', 'VPS', '国补', 'Epic', '学生'],
-        nextScanSeconds: 1800,       // 30 minutes = 1800s
+        nextScanSeconds: 300,        // 5 minutes = 300s
         isScanning: false,
         lastScanSources: [],
         liveItems: [],
-        liveMeta: null
+        liveMeta: null,
+        lastFetchAt: 0,
+        lastItemsHash: null
       };
 
       // Load persisted state safely
@@ -2187,6 +2190,23 @@
           return { text: `剩 ${days}天 ${pad(hrs)}:${pad(mins)}:${pad(secs)}`, urgent, expired: false, msLeft };
         }
         return { text: `急！剩 ${pad(hrs)}:${pad(mins)}:${pad(secs)}`, urgent: true, expired: false, msLeft };
+      }
+
+      function getItemTimestampMs(item) {
+        const raw = item.publishedAt || item.firstSeenAt;
+        if (!raw) return 0;
+        const ms = new Date(raw).getTime();
+        return Number.isNaN(ms) ? 0 : ms;
+      }
+
+      function formatFreshness(item) {
+        const ts = getItemTimestampMs(item);
+        if (!ts) return item.publishedAtCn || '';
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 120) return '刚刚更新';
+        if (diffSec < 3600) return `${Math.floor(diffSec / 60)}分钟前`;
+        if (diffSec < 24 * 3600) return `${Math.floor(diffSec / 3600)}小时前`;
+        return item.publishedAtCn || `${Math.floor(diffSec / 86400)}天前`;
       }
 
       function isZeroCostItem(item) {
@@ -2456,6 +2476,15 @@
           }
           return true;
         }).sort((a, b) => {
+          if (state.sortBy === 'latest') {
+            const aLive = a.isLiveFeed ? 1 : 0;
+            const bLive = b.isLiveFeed ? 1 : 0;
+            if (bLive !== aLive) return bLive - aLive;
+            const aTs = getItemTimestampMs(a);
+            const bTs = getItemTimestampMs(b);
+            if (bTs !== aTs) return bTs - aTs;
+            return b.heat - a.heat;
+          }
           if (state.sortBy === 'expiring') {
             const aMs = a.expiresAt ? new Date(a.expiresAt).getTime() : Number.MAX_SAFE_INTEGER;
             const bMs = b.expiresAt ? new Date(b.expiresAt).getTime() : Number.MAX_SAFE_INTEGER;
@@ -2527,7 +2556,8 @@
         // Quick at-a-glance tags (1-second decision pills) + Collapsible 6-field matrix
         const quickTags = [];
         if (item.isLiveFeed) {
-          quickTags.push(`<span class="px-2 py-0.5 rounded bg-[#e6f5ee] text-[#085e37] font-bold text-[11px]">📡 实时采集</span>`);
+          const freshText = formatFreshness(item);
+          quickTags.push(`<span class="px-2 py-0.5 rounded bg-[#e6f5ee] text-[#085e37] font-bold text-[11px]">📡 实时采集${freshText ? ` · ${escapeHtml(freshText)}` : ''}</span>`);
         }
         if (zeroCost) {
           quickTags.push(`<span class="px-2 py-0.5 rounded bg-[#e6f5ee] text-[#085e37] font-semibold text-[11px]">零成本</span>`);
@@ -2896,16 +2926,42 @@
           if (!resp.ok) return { ok: false, error: `HTTP ${resp.status}` };
           const data = await resp.json();
           if (!data || !Array.isArray(data.items)) return { ok: false, error: 'Invalid schema' };
+          const prevHash = state.lastItemsHash;
+          const nextHash = data.itemsHash || null;
+          const hasChanged = Boolean(prevHash && nextHash && prevHash !== nextHash);
           state.liveItems = data.items;
+          state.lastFetchAt = Date.now();
+          state.lastItemsHash = nextHash;
           state.liveMeta = {
             generatedAtCn: data.generatedAtCn || '刚刚',
             generator: data.generator || 'cloud',
             sourceHealth: Array.isArray(data.sourceHealth) ? data.sourceHealth : [],
             totalLiveItems: data.items.length
           };
-          return { ok: true, count: data.items.length, meta: state.liveMeta };
+          return { ok: true, count: data.items.length, meta: state.liveMeta, hasChanged };
         } catch (err) {
           return { ok: false, error: String(err) };
+        }
+      }
+
+      async function silentSyncLiveDeals(showNotifyIfChanged = true) {
+        if (state.isScanning) return;
+        state.isScanning = true;
+        try {
+          const liveRes = await fetchLiveDeals();
+          if (liveRes.ok) {
+            const merged = processRawPool(getCombinedPool(), state.items, new Set());
+            state.items = merged.items;
+            state.stats.expiredCleaned = merged.expiredCount;
+            state.stats.dedupedCount = merged.dedupedCount;
+            renderAll();
+            if (showNotifyIfChanged && liveRes.hasChanged) {
+              showToast(`发现新情报并已自动更新（${state.liveMeta.generatedAtCn.replace(' (UTC+8)', '')}）`);
+            }
+          }
+        } finally {
+          state.nextScanSeconds = 300;
+          state.isScanning = false;
         }
       }
 
@@ -2958,7 +3014,7 @@
         scanIcon.classList.add('animate-spin');
         scanBtnText.textContent = '同步中...';
 
-        document.getElementById('scanSummaryTitle').textContent = isAuto ? '每 30 分钟自动同步实时情报中...' : '正在拉取最新全网实时情报...';
+        document.getElementById('scanSummaryTitle').textContent = isAuto ? '每 5 分钟自动同步实时情报中...' : '正在拉取最新全网实时情报...';
         document.getElementById('scanSummaryDesc').textContent = '正在请求云端 live-deals.json、核验来源可信度、合并重复报道并自动清理过期情报';
 
         grid.innerHTML = SCAN_CHANNELS.map(ch => `
@@ -2982,7 +3038,7 @@
         state.items = res.items;
         state.stats.expiredCleaned = res.expiredCount;
         state.stats.dedupedCount = res.dedupedCount;
-        state.nextScanSeconds = 1800; // Reset 30m timer
+        state.nextScanSeconds = 300; // Reset 5m timer
         state.isScanning = false;
 
         scanIcon.classList.remove('animate-spin');
@@ -3043,7 +3099,7 @@
           const nextEl = document.getElementById('nextScanCountdown');
           if (nextEl) nextEl.textContent = `${h}:${m}:${s}`;
           if (state.nextScanSeconds === 0) {
-            runFullScan(true);
+            silentSyncLiveDeals(true);
           }
         }
 
@@ -3531,6 +3587,13 @@
           state.stats.expiredCleaned = merged.expiredCount;
           state.stats.dedupedCount = merged.dedupedCount;
           renderAll();
+        });
+
+        // Auto-refresh silently when returning to this tab after >= 2 minutes
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && (Date.now() - state.lastFetchAt) >= 120 * 1000) {
+            silentSyncLiveDeals(true);
+          }
         });
       }
 
