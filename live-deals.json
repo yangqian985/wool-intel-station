@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T03:32:27Z",
-  "generatedAtCn": "2026-12-20 11:32 (UTC+8)",
+  "generatedAt": "2026-12-20T04:02:23Z",
+  "generatedAtCn": "2026-12-20 12:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "c6349511e2b3988f",
+  "itemsHash": "a8400008b25cb8af",
   "totalLiveItems": 37,
   "sourceHealth": [
     {
@@ -1057,15 +1057,15 @@
       "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
-      "id": "live-rss-cff518436b",
-      "dedupeKey": "live-rss-收v6vpsminiv606刀",
-      "sourceChannel": "出海基建监控",
+      "id": "live-rss-f74184c469",
+      "dedupeKey": "live-rss-开源游戏有人喜欢玩巫师3狂赌中的昆特牌吗",
+      "sourceChannel": "游戏商店监控",
       "platform": "NodeSeek",
-      "category": "VPS服务器",
+      "category": "游戏限免",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】【收】V6VPS mini V6 0.6刀",
+      "title": "【NodeSeek】【开源/游戏】有人喜欢玩《巫师3：狂赌》中的昆特牌吗？",
       "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -1082,91 +1082,21 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：rt，帖子在就收",
+        "活动内容：反正我是挺喜欢的，可以花一晚上和npc打昆特牌。前阵子自己和AI搓了个浏览器联机版Passiflora（名字源于游戏中孤注一掷任务），免费无广告、打开即玩，已经稳定跑了一个多月，目前有114位牌友注册在线体验国际站（支持中英文切换）：htt…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
       "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142517-1"
-    },
-    {
-      "id": "live-rss-5c08904052",
-      "dedupeKey": "live-rss-3pkspyderblackseries12bimetal6tpiwoodnailrecipsawblades4sh",
-      "sourceChannel": "官网直连",
-      "platform": "Slickdeals",
-      "category": "电商大促",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】3-Pk Spyder Black Series 12\" Bi-metal 6 TPI Wood/Nail Recip Saw Blades $4 + Free S&H",
-      "savingsDisplay": "特价 $4",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$4"
-      },
-      "steps": [
-        "活动内容：Available for pickup and free shipping *Other Spyder Deals * Spyder Stinger 6 Piece Assorted x 6-in Woodboring Spade Dri…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $4，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20558391-spyder-black-series-bi-metal-12-in-6-tpi-wood-nail-embedded-cutting-demolition-reciprocating-saw-blade-set-3-pack-200306-3-98?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-257c45e4e4",
-      "dedupeKey": "live-rss-325pclegobotanicalsluckybamboobuildingset9walmartcash24pickup",
-      "sourceChannel": "国内大促监控",
-      "platform": "Slickdeals",
-      "category": "电商大促",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】325-Pc LEGO Botanicals Lucky Bamboo Building Set + $9 Walmart Cash $24 + Free Pickup",
-      "savingsDisplay": "特价 $9",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$9"
-      },
-      "steps": [
-        "活动内容：LEGO Botanicals Lucky Bamboo Building Set 10344, Plant Decor for Adults Ages 18+ (325 Pieces) $24 ... clip to receive $9…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $9，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20559510-9-wm-cash-lego-botanicals-lucky-bamboo-10344-325-pieces-24?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://www.nodeseek.com/post-1142568-1"
     },
     {
       "id": "live-rss-0c34e94358",
       "dedupeKey": "live-rss-52craftsman2000series8drawersteeltoolchestredorblack299pickup",
-      "sourceChannel": "官网直连",
+      "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
-      "category": "电商大促",
+      "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
@@ -1187,7 +1117,7 @@
         "originalPrice": "$299"
       },
       "steps": [
-        "活动内容：Lowe's has *52\" Craftsman 2000 Series 8-Drawer Steel Tool Chest* (CMST98272RB / CMST98272BK) on sale for *$299*. Select …",
+        "活动内容：CRAFTSMAN 2000 Series 51.72-in W x 24.7-in H x 16.32-in D 8 -Drawer Steel Tool Chest ( Red and Black ) CMST98272RB $299 …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1199,9 +1129,9 @@
     {
       "id": "live-rss-912a52c8f7",
       "dedupeKey": "live-rss-6pkadidasmensclassiccushionedrollercrewsockswhitelarge770sh",
-      "sourceChannel": "官网直连",
+      "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
-      "category": "电商大促",
+      "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
@@ -1222,7 +1152,7 @@
         "originalPrice": "$7.70"
       },
       "steps": [
-        "活动内容：adidas has *6-Pack adidas Men's Classic Cushioned Roller Crew Socks* (White, Large) on sale for $11 - 30% when you apply…",
+        "活动内容：Adidas Men's Classic Cushioned Roller Crew Socks 6-Pack. Log in or create an account for free shipping. Use checkout cod…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1232,16 +1162,16 @@
       "url": "https://slickdeals.net/f/20556630-adidas-men-s-classic-cushioned-roller-crew-socks-6-pack-7-7?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-6502cbb71e",
-      "dedupeKey": "live-rss-menardsmichelinproplussilicone2622windshieldwiperblades5morepick",
-      "sourceChannel": "官网直连",
+      "id": "live-rss-ef134834fd",
+      "dedupeKey": "live-rss-bitvaed2rechargeableelectrictoothbrushblackw8brushheadscase10",
+      "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
-      "category": "电商大促",
+      "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】Menards: Michelin Pro Plus Silicone 26\" & 22\" Windshield Wiper Blades $5 & More + Free Pickup",
-      "savingsDisplay": "特价 $5",
+      "title": "【Slickdeals】Bitvae D2 Rechargeable Electric Toothbrush (Black) w/ 8 Brush Heads & Case $10",
+      "savingsDisplay": "特价 $10",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1254,17 +1184,87 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$5"
+        "originalPrice": "$10"
       },
       "steps": [
-        "活动内容：Menards has wiper blades in brands and in sizes below for $4.99. Shipping to store is free. *Michelin Pro Plus Silicone …",
+        "活动内容：Bitvae via Amazon [amazon.com] has *Bitvae D2 Rechargeable Electric Toothbrush *(Black) w/ 8 Brush Heads & Case for *$9.…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $5，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $10，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20558085-4-99-free-ship-to-store-menards-michelin-pro-plus-silicone-26-22-windshield-wiper-blades-more?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20554503-9-99-bitvae-d2-rechargeable-electric-toothbrush-black-w-8-brush-heads-case-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-d82c159b2c",
+      "dedupeKey": "live-rss-kleintoolsknect16in1impactratedhybridscrewdriver20",
+      "sourceChannel": "出海基建监控",
+      "platform": "Slickdeals",
+      "category": "域名优惠",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Klein Tools KNECT 16-in-1 Impact-Rated Hybrid Screwdriver $20",
+      "savingsDisplay": "特价 $20",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$20"
+      },
+      "steps": [
+        "活动内容：Amazon [amazon.com] has *Klein Tools 32516HD KNECT 16-in-1 Impact-Rated Hybrid Screwdriver/Nut Driver Set* on sale for *…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $20，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20551830-klein-tools-knect-16-in-1-impact-rated-hybrid-screwdriver-20-free-shipping-w-prime-or-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-2910f74724",
+      "dedupeKey": "live-rss-mead202715monthweeklymonthlyplanner55x85aralia295",
+      "sourceChannel": "出海基建监控",
+      "platform": "Slickdeals",
+      "category": "域名优惠",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Mead 2027 15-Month Weekly & Monthly Planner (5.5\" x 8.5\", Aralia) $2.95",
+      "savingsDisplay": "特价 $2.95",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$2.95"
+      },
+      "steps": [
+        "活动内容：Amazon [amazon.com] has *Mead 2027 15-Month Weekly & Monthly Planner 5.5\" x 8.5\" (Various Colors)* on sale from *$2.96*.…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $2.95，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20551275-mead-2027-15-month-weekly-monthly-planner-5-5-x-8-5-various-colors-from-2-96-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-437d153785",
