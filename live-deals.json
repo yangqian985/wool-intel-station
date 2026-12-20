@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T11:02:00Z",
-  "generatedAtCn": "2026-12-20 19:02 (UTC+8)",
+  "generatedAt": "2026-12-20T11:32:22Z",
+  "generatedAtCn": "2026-12-20 19:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "1d77869b75ca3692",
+  "itemsHash": "dbfe03a5c7ba65a2",
   "totalLiveItems": 37,
   "sourceHealth": [
     {
@@ -1022,15 +1022,15 @@
       "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
-      "id": "live-rss-7550592114",
-      "dedupeKey": "live-rss-俄罗斯这个国家在国际上的意义除了干黑客入侵vps还有什么作用吗",
-      "sourceChannel": "出海基建监控",
+      "id": "live-rss-3aad957dfd",
+      "dedupeKey": "live-rss-xqc已经充分说明了用ai光靠需求不够还得有知识",
+      "sourceChannel": "开源羊毛榜",
       "platform": "NodeSeek",
-      "category": "VPS服务器",
+      "category": "AI工具",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】俄罗斯，这个国家在国际上的意义，除了干黑客，入侵VPS，还有什么作用吗？",
+      "title": "【NodeSeek】xqc已经充分说明了，用AI，光靠需求不够，还得有知识。",
       "savingsDisplay": "优惠情报",
       "savingsRmb": 0,
       "savingsUncertain": true,
@@ -1047,26 +1047,26 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：隔三差五，就遇到俄罗斯IP入侵小鸡，偷跑了几百GB的流量",
+        "活动内容：无限token，都能说出我去学习下，多看几本书。确实用ai快一年了，明显觉得，有基础和没基础完全不一样，ai很容易带偏或者打转。",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
       "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1143299-1"
+      "url": "https://www.nodeseek.com/post-1143349-1"
     },
     {
-      "id": "live-rss-c895556b9e",
-      "dedupeKey": "live-rss-2pk9ozoldelpasotacosaucecreamyqueso380wss",
+      "id": "live-rss-c93300e790",
+      "dedupeKey": "live-rss-costwaynarrowbathroomstoragecabinet2colors7widefrom4450sh",
       "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
       "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】2-Pk 9-Oz Old El Paso Taco Sauce (Creamy Queso) $3.80 w/ S&S",
-      "savingsDisplay": "特价 $3.80",
+      "title": "【Slickdeals】Costway Narrow Bathroom Storage Cabinet (2 Colors, 7\" Wide) from $44.50 + Free S&H",
+      "savingsDisplay": "特价 $44.50",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1079,52 +1079,17 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$3.80"
+        "originalPrice": "$44.50"
       },
       "steps": [
-        "活动内容：Amazon [amazon.com] has *2-Pack 9-Oz Old El Paso Creamy Queso Taco Sauce* for $4 - 5% off when you checkout via Subscrib…",
+        "活动内容：Costway via Walmart [walmart.com] has *Costway 7\" 4-Tier Narrow Bathroom Storage Cabinet w/ Slide-Out Drawers (Black)* o…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $3.80，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $44.50，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20562180-2-pack-9-oz-old-el-paso-creamy-queso-taco-sauce-3-80-1-90-each-w-s-s-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-15c23b37f9",
-      "dedupeKey": "live-rss-6nationaltreecompanyflockedacaciaslimchristmastreew250clearlight",
-      "sourceChannel": "出海基建监控",
-      "platform": "Slickdeals",
-      "category": "域名优惠",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】6' National Tree Company Flocked Acacia Slim Christmas Tree w/ 250 Clear Lights $39.40 + Free S&H",
-      "savingsDisplay": "特价 $39.40",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$39.40"
-      },
-      "steps": [
-        "活动内容：Amazon [amazon.com] has *6' National Tree Company Pre-Lit Flocked Acacia Slim Artificial Christmas Tree w/ 250 Clear Lig…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $39.40，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20561682-6-national-tree-company-pre-lit-flocked-acacia-slim-artificial-christmas-tree-w-250-clear-lights-39-41-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20561658-costway-7-4-tier-narrow-bathroom-storage-cabinet-w-slide-out-drawers-black-44-49-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-c1abe20eb8",
@@ -1162,16 +1127,16 @@
       "url": "https://slickdeals.net/f/20503749-disney-marvel-spider-man-toddler-clogs-4-colors-7?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-0a21ed273d",
-      "dedupeKey": "live-rss-finalfantasyviirebirthps5digitaldownload750",
-      "sourceChannel": "官网直连",
+      "id": "live-rss-5b4f4bf18c",
+      "dedupeKey": "live-rss-primemembers8bitdomicrobluetoothgamepadpocketsizedminicontroller",
+      "sourceChannel": "出海基建监控",
       "platform": "Slickdeals",
-      "category": "电商大促",
+      "category": "域名优惠",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【Slickdeals】Final Fantasy VII Rebirth (PS5 Digital Download) $7.50",
-      "savingsDisplay": "特价 $7.50",
+      "title": "【Slickdeals】Prime Members: 8Bitdo Micro Bluetooth Gamepad Pocket-sized Mini Controller $16 + Free S&H",
+      "savingsDisplay": "特价 $16",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1184,17 +1149,17 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "$7.50"
+        "originalPrice": "$16"
       },
       "steps": [
-        "活动内容：PlayStation Store has *Final Fantasy VII Rebirth* (PlayStation 5 Digital Download) for *$7.49*. Thanks to Community Memb…",
+        "活动内容：Amazon [amazon.com] has *8Bitdo Micro Bluetooth Gamepad Pocket-sized Mini Controller* for *$15.99*. *Shipping is free* w…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：非零成本（参考标价 $7.50，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 $16，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20550165-final-fantasy-vii-rebirth-ps5-digital-7-49?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+      "url": "https://slickdeals.net/f/20560746-prime-15-99-8bitdo-micro-bluetooth-gamepad-pocket-sized-mini-controller-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-2edf1dffd5",
@@ -1230,6 +1195,41 @@
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
       "url": "https://slickdeals.net/f/20542584-32l-rei-co-op-members-patagonia-fieldsmith-roll-top-pack-2-colors-47-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-e9e0bbb680",
+      "dedupeKey": "live-rss-selectaccounts72cttumsultrastrengthantacidchewabletablets285wss",
+      "sourceChannel": "出海基建监控",
+      "platform": "Slickdeals",
+      "category": "域名优惠",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Select Accounts: 72-Ct TUMS Ultra Strength Antacid Chewable Tablets $2.85 w/ S&S",
+      "savingsDisplay": "特价 $2.85",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$2.85"
+      },
+      "steps": [
+        "活动内容：Note: This deal requires selecting both *One-time Purchase* and *Subscribe & Save* to clip both coupons. Amazon [amazon.…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $2.85，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20562279-72-count-tums-ultra-strength-antacid-chewable-tablets-assorted-berries-2-83-w-coupon-s-s?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-437d153785",
