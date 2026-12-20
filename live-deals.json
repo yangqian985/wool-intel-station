@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T14:02:21Z",
-  "generatedAtCn": "2026-12-20 22:02 (UTC+8)",
+  "generatedAt": "2026-12-20T14:32:14Z",
+  "generatedAtCn": "2026-12-20 22:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "e7b8cd9e25542daf",
-  "totalLiveItems": 58,
+  "itemsHash": "065b3919cd61a6dd",
+  "totalLiveItems": 60,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 0
+      "count": 1
     },
     {
       "id": "lowendbox",
@@ -76,6 +76,84 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-f0294ced7b",
+      "dedupeKey": "live-rss-出geminiteam标准版反重力有cn",
+      "sourceId": "nodeseek",
+      "sourceChannel": "开源羊毛榜",
+      "platform": "NodeSeek",
+      "category": "AI工具",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】出Gemini team标准版，反重力有C，N",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-20T14:22:29Z",
+      "publishedAtCn": "12-20 22:22",
+      "firstSeenAt": "2026-12-20T14:32:22Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：30出Geminiteamstandard席位，今天21点左右开的，反重力有C，N，质保首登，不踢人，第29天可能会取消订阅，非permium，非土区低价.com域名开的",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1143707-1"
+    },
+    {
+      "id": "live-rss-b90e1df20f",
+      "dedupeKey": "live-rss-171pclegobotanicalscosmosflowertoybuildingset450walmartcash780pi",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】171-Pc LEGO Botanicals Cosmos Flower Toy Building Set + $4.50 Walmart Cash $7.80 + Free Pickup",
+      "savingsDisplay": "特价 $4.50",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-20T14:07:36Z",
+      "publishedAtCn": "12-20 22:07",
+      "firstSeenAt": "2026-12-20T14:32:25Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$4.50"
+      },
+      "steps": [
+        "活动内容：LEGO Botanicals Cosmos Flowers - Building Toys for Kids, Girls & Boys, Ages 9+ - Artificial Flower Decor for Desk, Bedro…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $4.50，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20563194-4-50-wm-cash-lego-botanicals-cosmos-flowers-171-pcs-11514-7-82?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
     {
       "id": "live-rss-5cee449729",
       "dedupeKey": "live-rss-3pk125ozmrsmeyerscleandayliquidhandsoaplemonverbena610wss",
@@ -496,7 +574,7 @@
         "originalPrice": "$16"
       },
       "steps": [
-        "活动内容：Amazon [amazon.com] has *8Bitdo Micro Bluetooth Gamepad Pocket-sized Mini Controller* for *$15.99*. *Shipping is free* w…",
+        "活动内容：Amazon has for *Prime Members:* *8Bitdo Micro Bluetooth Gamepad Pocket-sized Mini Controller* (Blue or Green) on sale fo…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -652,7 +730,7 @@
         "originalPrice": "$47"
       },
       "steps": [
-        "活动内容：REI Outlet has for its *Co-Op Members* ($30 lifetime membership): *32L Patagonia Fieldsmith Roll-Top Pack* (Cascade Gree…",
+        "活动内容：REI Co-op [rei.com] has *REI Co-op Members: Patagonia Fieldsmith Roll-Top Pack (2 Colors)* for *$47.01 *when you apply p…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
