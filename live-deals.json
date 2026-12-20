@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T04:02:23Z",
-  "generatedAtCn": "2026-12-20 12:02 (UTC+8)",
+  "generatedAt": "2026-12-20T04:32:27Z",
+  "generatedAtCn": "2026-12-20 12:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "a8400008b25cb8af",
-  "totalLiveItems": 37,
+  "itemsHash": "09401897fa1b2c56",
+  "totalLiveItems": 38,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 1
+      "count": 2
     },
     {
       "id": "lowendbox",
@@ -1057,16 +1057,16 @@
       "url": "https://lowendbox.com/blog/hostodo-has-a-vps-in-tampa-las-vegas-and-detroit-for-your-high-powered-ai-needs/"
     },
     {
-      "id": "live-rss-f74184c469",
-      "dedupeKey": "live-rss-开源游戏有人喜欢玩巫师3狂赌中的昆特牌吗",
-      "sourceChannel": "游戏商店监控",
+      "id": "live-rss-dc3db852b8",
+      "dedupeKey": "live-rss-gptteam上车60元上车质保30天30元质保15天",
+      "sourceChannel": "官网直连",
       "platform": "NodeSeek",
-      "category": "游戏限免",
+      "category": "VPS服务器",
       "trustLevel": "线报未验证",
       "mergedSources": 1,
       "heat": 76,
-      "title": "【NodeSeek】【开源/游戏】有人喜欢玩《巫师3：狂赌》中的昆特牌吗？",
-      "savingsDisplay": "优惠情报",
+      "title": "【NodeSeek】gpt team上车 60元上车质保30天 30元质保15天",
+      "savingsDisplay": "特价 60元",
       "savingsRmb": 0,
       "savingsUncertain": true,
       "code": null,
@@ -1079,17 +1079,52 @@
         "autoRenew": "请核对最终结算金额与续费条款",
         "watermark": "无",
         "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
+        "originalPrice": "60元"
       },
       "steps": [
-        "活动内容：反正我是挺喜欢的，可以花一晚上和npc打昆特牌。前阵子自己和AI搓了个浏览器联机版Passiflora（名字源于游戏中孤注一掷任务），免费无广告、打开即玩，已经稳定跑了一个多月，目前有114位牌友注册在线体验国际站（支持中英文切换）：htt…",
+        "活动内容：gpt48team60元上车质保30天30元质保15天这次是质保。欢迎大家购买",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
-      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "pitfall": "潜在费用：非零成本（参考标价 60元，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.nodeseek.com/post-1142568-1"
+      "url": "https://www.nodeseek.com/post-1142611-1"
+    },
+    {
+      "id": "live-rss-b6371b0e33",
+      "dedupeKey": "live-rss-出两个死绑谷歌的甲骨文oracle没升级的凤凰城号每个号带一个arm打包两个只要300元",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】出两个死绑谷歌的甲骨文oracle没升级的凤凰城号 每个号带一个ARM 打包两个只要300元",
+      "savingsDisplay": "特价 300元",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "300元"
+      },
+      "steps": [
+        "活动内容：出两个死绑谷歌的甲骨文oracle没升级的凤凰城号每个号带一个ARM打包两个只要300元是你备份开发测试的好jj",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 300元，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1142610-1"
     },
     {
       "id": "live-rss-0c34e94358",
@@ -1127,46 +1162,11 @@
       "url": "https://slickdeals.net/f/20552835-craftsman-2000-series-51-72-in-w-x-24-7-in-h-x-16-32-in-d-8-drawer-steel-tool-chest-299?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
-      "id": "live-rss-912a52c8f7",
-      "dedupeKey": "live-rss-6pkadidasmensclassiccushionedrollercrewsockswhitelarge770sh",
-      "sourceChannel": "出海基建监控",
-      "platform": "Slickdeals",
-      "category": "域名优惠",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】6-Pk adidas Men’s Classic Cushioned Roller Crew Socks (White, Large) $7.70 + Free S&H",
-      "savingsDisplay": "特价 $7.70",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$7.70"
-      },
-      "steps": [
-        "活动内容：Adidas Men's Classic Cushioned Roller Crew Socks 6-Pack. Log in or create an account for free shipping. Use checkout cod…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $7.70，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20556630-adidas-men-s-classic-cushioned-roller-crew-socks-6-pack-7-7?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
       "id": "live-rss-ef134834fd",
       "dedupeKey": "live-rss-bitvaed2rechargeableelectrictoothbrushblackw8brushheadscase10",
-      "sourceChannel": "出海基建监控",
+      "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
-      "category": "域名优惠",
+      "category": "电商大促",
       "trustLevel": "知名媒体",
       "mergedSources": 1,
       "heat": 76,
@@ -1187,7 +1187,7 @@
         "originalPrice": "$10"
       },
       "steps": [
-        "活动内容：Bitvae via Amazon [amazon.com] has *Bitvae D2 Rechargeable Electric Toothbrush *(Black) w/ 8 Brush Heads & Case for *$9.…",
+        "活动内容：Bitvae via Amazon has *Bitvae D2 Rechargeable Ultrasonic Electric Toothbrush* (Black) on sale for *$9.99*. *Shipping is …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -1265,6 +1265,41 @@
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
       "url": "https://slickdeals.net/f/20551275-mead-2027-15-month-weekly-monthly-planner-5-5-x-8-5-various-colors-from-2-96-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-4f23af9fd5",
+      "dedupeKey": "live-rss-samsclubmembersmagicthegatheringmarvelsuperheroesassembleplaybox",
+      "sourceChannel": "出海基建监控",
+      "platform": "Slickdeals",
+      "category": "域名优惠",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Sam's Club Members: Magic The Gathering: Marvel Superheroes Assemble & Play Box $17.90 + Free S&H on $50+ w/ Plus",
+      "savingsDisplay": "特价 $17.90",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$17.90"
+      },
+      "steps": [
+        "活动内容：6 pack of Marvel super heroes with 30 lands included. Includes a promo card as well. Perfect for a draft night! https://…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $17.90，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20556255-magic-the-gathering-marvel-6-pack-plus-lands-17-91?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     },
     {
       "id": "live-rss-437d153785",
