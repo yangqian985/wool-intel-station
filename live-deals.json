@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T13:02:18Z",
-  "generatedAtCn": "2026-12-21 21:02 (UTC+8)",
+  "generatedAt": "2026-12-21T13:32:18Z",
+  "generatedAtCn": "2026-12-21 21:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "d02327a78019b3e4",
+  "itemsHash": "9db92ae5fb5b9941",
   "totalLiveItems": 120,
   "sourceHealth": [
     {
@@ -76,6 +76,162 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-e02a86e473",
+      "dedupeKey": "live-rss-有偿求佬过个0元team",
+      "sourceId": "nodeseek",
+      "sourceChannel": "官网直连",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 90,
+      "title": "【NodeSeek】有偿求佬过个0元team",
+      "savingsDisplay": "0 元限免",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T13:32:34Z",
+      "publishedAtCn": "12-21 21:32",
+      "firstSeenAt": "2026-12-21T13:32:26Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：没护照很难受，有没有佬愿意帮我过的，有偿0.0",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：0 元（零成本免绑卡）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1145984-1"
+    },
+    {
+      "id": "live-rss-8e8fd02f39",
+      "dedupeKey": "live-rss-收收v6vps048刀一个月或年付",
+      "sourceId": "nodeseek",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】［收］ 收v6vps 0.48刀一个月或年付",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T13:32:29Z",
+      "publishedAtCn": "12-21 21:32",
+      "firstSeenAt": "2026-12-21T13:32:26Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：rt",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1145982-1"
+    },
+    {
+      "id": "live-rss-2614b89be9",
+      "dedupeKey": "live-rss-selectaccounts100ct50mgnaturesbountyzinctabletsdietarysupplement",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Select Accounts: 100-Ct 50mg Nature's Bounty Zinc Tablets Dietary Supplement $1.90 w/ S&S",
+      "savingsDisplay": "特价 $1.90",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T13:29:32Z",
+      "publishedAtCn": "12-21 21:29",
+      "firstSeenAt": "2026-12-21T13:32:29Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$1.90"
+      },
+      "steps": [
+        "活动内容：Amazon [amazon.com] has *100-Count Nature's Bounty Zinc 50mg Caplets* for $3.47 - 40% off when you 'clip' the coupon on …",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $1.90，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20557950-100-count-nature-s-bounty-zinc-50mg-caplets-1-91-0-02-each-w-s-s-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-ccb76b9597",
+      "dedupeKey": "live-rss-ridgid18vmaxbatterystarterkit2x2ah2x4ahdualportcharger159sh",
+      "sourceId": "slickdeals",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】RIDGID 18V MAX Battery Starter Kit: 2x 2Ah + 2x 4Ah + Dual Port Charger $159 + Free S&H",
+      "savingsDisplay": "特价 $159",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T13:19:46Z",
+      "publishedAtCn": "12-21 21:19",
+      "firstSeenAt": "2026-12-21T13:32:29Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$159"
+      },
+      "steps": [
+        "活动内容：Free in store pick up or free delivery from Home Depot. https://www.homedepot.com/p/RIDGI.../339697997",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $159，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20559186-ridgid-18v-starter-kit-with-2ah-max-output-battery-4ah-max-output-battery-and-dual-port-charger-159?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
     {
       "id": "live-rss-feb8cbf688",
       "dedupeKey": "live-rss-20出499cad月付诺联novixlink美国cg双isp住宅ip国际带宽vpslaxbgplite轻量版",
@@ -418,7 +574,7 @@
         "originalPrice": "$5"
       },
       "steps": [
-        "活动内容：Mama Moon Boutique via Amazon has *Superficial Adult Party Card Game* on sale 2 for $9.98 - Extra $4.99 Off w/ promo cod…",
+        "活动内容：Sold by Mama Moon Boutique, shipped by Amazon. Free shipping w/ Prime or at $35. Steps: 1. Add a quantity of two to your…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -457,7 +613,7 @@
         "originalPrice": "$1.20"
       },
       "steps": [
-        "活动内容：Walgreens Photo [walgreens.com] is offering *70% off Same-Day Custom Bottle Labels *with promo code *BOTTLE12*. * Regula…",
+        "活动内容：Walgreens Photo has their *3.75\"x5.75\" Custom Bottle Photo Label* (various designs) on sale for $3.99 - 70% ($2.79) coup…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -574,7 +730,7 @@
         "originalPrice": "$15"
       },
       "steps": [
-        "活动内容：Woot! has *Amazon Basics 65W 2-Port Fast Charging GaN USB-C Wall Charger* (Black) on clearance for *$14.99*. *Shipping i…",
+        "活动内容：Amazon Basics 65W Fast Charging GaN USB-C Wall Charger, 2-Port [woot.com] $14.99 for Laptops, Tablets, Phones, Charge 2 …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -4599,162 +4755,6 @@
       "expiresAt": null,
       "longTermLabel": "长期有效（平台可能动态调整免费模型名单）",
       "url": "https://openrouter.ai/prime-intellect/intellect-4"
-    },
-    {
-      "id": "live-rss-437d153785",
-      "dedupeKey": "live-rss-immichv4发布开源高性能自托管相册github收获122k星",
-      "sourceId": "appinn",
-      "sourceChannel": "出海基建监控",
-      "platform": "小众软件",
-      "category": "VPS服务器",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【小众软件】Immich v4 发布，开源、高性能自托管相册，GitHub 收获 122k 星",
-      "savingsDisplay": "优惠情报",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-18T15:25:42Z",
-      "publishedAtCn": "12-18 23:25",
-      "firstSeenAt": "2026-12-20T12:40:03Z",
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "限免 / 见详情"
-      },
-      "steps": [
-        "活动内容：2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Google Photos 替代品，可以部署在自己的 NAS、家庭服务…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://www.appinn.com/immich/"
-    },
-    {
-      "id": "live-gp-3894",
-      "dedupeKey": "live-game-circleempires",
-      "sourceId": "gamerpower",
-      "sourceChannel": "游戏商店监控",
-      "platform": "PC",
-      "category": "游戏限免",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 91,
-      "title": "【实时限免】Circle Empires (GOG) Giveaway（原价 $8.99）",
-      "savingsDisplay": "省 $8.99",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-18T09:14:15Z",
-      "publishedAtCn": "12-18 17:14",
-      "firstSeenAt": "2026-12-20T12:40:00Z",
-      "restrictions": {
-        "region": "全球支持",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$8.99"
-      },
-      "steps": [
-        "活动内容：PC, GOG 平台 100% 限免游戏：Circle Empires (GOG) Giveaway。",
-        "领取条件：1. Click the button to visit the giveaway page 2. Click the \"Go to giveaway\" green button and you will be redirected to the GOG home page. 3（涉及登录账号须本人确认）。",
-        "截止时间：2026-12-22 07:59 (UTC+8)"
-      ],
-      "pitfall": "潜在费用：0 元（免绑卡、100% 限免）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": "2026-12-21T23:59:00Z",
-      "longTermLabel": "2026-12-22 07:59 (UTC+8)",
-      "url": "https://www.gamerpower.com/open/circle-empires-gog-giveaway"
-    },
-    {
-      "id": "live-gp-3889",
-      "dedupeKey": "live-game-thedarkmeadowmobile",
-      "sourceId": "gamerpower",
-      "sourceChannel": "游戏商店监控",
-      "platform": "Epic Games Store",
-      "category": "游戏限免",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 91,
-      "title": "【实时限免】The Dark Meadow (Mobile) Giveaway（原价 $5.99）",
-      "savingsDisplay": "省 $5.99",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-17T12:48:11Z",
-      "publishedAtCn": "12-17 20:48",
-      "firstSeenAt": "2026-12-20T12:40:00Z",
-      "restrictions": {
-        "region": "全球支持",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$5.99"
-      },
-      "steps": [
-        "活动内容：Epic Games Store, Android, iOS 平台 100% 限免游戏：The Dark Meadow (Mobile) Giveaway。",
-        "领取条件：1. Click the button using your phone to visit the Epic Games Store mobile page. 2. Install the Epic Games Store App on your Android or iOS d（涉及登录账号须本人确认）。",
-        "截止时间：2026-12-25 07:59 (UTC+8)"
-      ],
-      "pitfall": "潜在费用：0 元（免绑卡、100% 限免）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": "2026-12-24T23:59:00Z",
-      "longTermLabel": "2026-12-25 07:59 (UTC+8)",
-      "url": "https://www.gamerpower.com/open/the-dark-meadow-mobile-giveaway"
-    },
-    {
-      "id": "live-gp-3887",
-      "dedupeKey": "live-game-courierofthedead",
-      "sourceId": "gamerpower",
-      "sourceChannel": "游戏商店监控",
-      "platform": "PC",
-      "category": "游戏限免",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 91,
-      "title": "【实时限免】Courier of the Dead (Epic Games) Giveaway（原价 $6.99）",
-      "savingsDisplay": "省 $6.99",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-15T18:42:05Z",
-      "publishedAtCn": "12-16 02:42",
-      "firstSeenAt": "2026-12-20T12:40:00Z",
-      "restrictions": {
-        "region": "全球支持",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$6.99"
-      },
-      "steps": [
-        "活动内容：PC, Epic Games Store 平台 100% 限免游戏：Courier of the Dead (Epic Games) Giveaway。",
-        "领取条件：1. Open the Courier of the Dead page on the Epic Games Store 2. Sign in to your Epic account. 3. Then click \"Get\" and place the free order t（涉及登录账号须本人确认）。",
-        "截止时间：2027-01-04 07:59 (UTC+8)"
-      ],
-      "pitfall": "潜在费用：0 元（免绑卡、100% 限免）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": "2027-01-03T23:59:00Z",
-      "longTermLabel": "2027-01-04 07:59 (UTC+8)",
-      "url": "https://www.gamerpower.com/open/courier-of-the-dead-epic-games-giveaway"
     }
   ]
 }
