@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T04:03:03Z",
-  "generatedAtCn": "2026-12-21 12:03 (UTC+8)",
+  "generatedAt": "2026-12-21T04:32:02Z",
+  "generatedAtCn": "2026-12-21 12:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "e2e58c550b75b49c",
-  "totalLiveItems": 100,
+  "itemsHash": "9f6ed5dba2374931",
+  "totalLiveItems": 104,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 2
+      "count": 1
     },
     {
       "id": "lowendbox",
@@ -65,7 +65,7 @@
       "name": "线报酷公开接口",
       "status": "unreachable",
       "count": 0,
-      "note": "URLError"
+      "note": "HTTPError"
     },
     {
       "id": "linux_do",
@@ -76,6 +76,162 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-ecefae2063",
+      "dedupeKey": "live-rss-adidaspremise20backpackdesertcamoblack14sh",
+      "sourceId": "slickdeals",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】adidas Premise 2.0 Backpack (Desert Camo / Black) $14 + Free S&H",
+      "savingsDisplay": "特价 $14",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T04:30:26Z",
+      "publishedAtCn": "12-21 12:30",
+      "firstSeenAt": "2026-12-21T04:32:11Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$14"
+      },
+      "steps": [
+        "活动内容：Adidas Premise 2.0 Backpack (Desert Camo / Black) *$14.00* Apply code *HOLIDAY* at checkout. Free shipping for adiClub m…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $14，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20552760-adidas-premise-2-0-backpack-desert-camo-black-14?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-a3c9684fbd",
+      "dedupeKey": "live-rss-记录一下geminiteam自带新com域名过审cf邮箱pages挂主页养2天真过了",
+      "sourceId": "nodeseek",
+      "sourceChannel": "开源羊毛榜",
+      "platform": "NodeSeek",
+      "category": "AI工具",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】记录一下 Gemini Team 自带新 .com 域名过审：CF 邮箱 + Pages 挂主页 + 养 2 天真过了",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T04:27:56Z",
+      "publishedAtCn": "12-21 12:27",
+      "firstSeenAt": "2026-12-21T04:32:09Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：前几天看大家在折腾GeminiTeam，我也拿自己手里一个刚满月的.com域名去试了试，顺便记录下完整的踩坑和过审过程，给同样卡在「抱歉，无法完成您的注册」的坛友参考。一、先踩的两个坑（12月17日）.cn域名直接没戏：先试了自己腾讯企业邮…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1144682-1"
+    },
+    {
+      "id": "live-rss-9e4e0bd2fc",
+      "dedupeKey": "live-rss-anvilmini6saetapemeasure1sh",
+      "sourceId": "slickdeals",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Anvil Mini 6' SAE Tape Measure $1 + Free S&H",
+      "savingsDisplay": "特价 $1",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T04:12:57Z",
+      "publishedAtCn": "12-21 12:12",
+      "firstSeenAt": "2026-12-21T04:32:11Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$1"
+      },
+      "steps": [
+        "活动内容：Home Depot has *Anvil Mini 6' SAE Tape Measure* (ATAPE6MINI) on sale for *$0.98*. *Shipping is free* or choose curbside …",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $1，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20555037-avil-mini-6-ft-sae-tape-measure-0-98?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-f07f434f49",
+      "dedupeKey": "live-rss-19pchusky143812driveaccessoryset2495sh",
+      "sourceId": "slickdeals",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】19-Pc Husky 1/4\", 3/8\" & 1/2\" Drive Accessory Set $24.95 + Free S&H",
+      "savingsDisplay": "特价 $24.95",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T04:11:05Z",
+      "publishedAtCn": "12-21 12:11",
+      "firstSeenAt": "2026-12-21T04:32:11Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$24.95"
+      },
+      "steps": [
+        "活动内容：Home Depot [homedepot.com] has *Husky 19-Piece 1/4\", 3/8\" & 1/2\" Drive Accessory Set* on sale for *$24.97*. *Shipping is…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $24.95，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20561343-19-pc-husky-1-4-3-8-1-2-drive-accessory-set-24-97-free-s-h?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
     {
       "id": "live-rss-cdc326dc83",
       "dedupeKey": "live-rss-出几台ovhsys1新加坡128g大内存独服",
@@ -301,7 +457,7 @@
         "originalPrice": "$13.80"
       },
       "steps": [
-        "活动内容：Amazon has *Under Armour Men's UA Tech Golf Polo* (Black/Graphite) on sale for $*13.81*. *Shipping is free* w/ Prime or …",
+        "活动内容：Amazon [amazon.com] has *Under Armour Men's Tech Golf Polo* on sale for *$13.81*. Shipping is free w/ Prime or on orders…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -379,7 +535,7 @@
         "originalPrice": "$39"
       },
       "steps": [
-        "活动内容：Noah & Paw via Amazon [amazon.com] has *NOAH & PAW 23\" Small Donut Dog Bed w/ Orthopedic Memory Foam & Faux Fur (Brown)*…",
+        "活动内容：Noah & Paw via Amazon has *NOAH & PAW 23\" Small Donut Dog Bed w/ Orthopedic Memory Foam & Faux Fur* (Brown) on sale for …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
