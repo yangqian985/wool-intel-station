@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T07:32:29Z",
-  "generatedAtCn": "2026-12-21 15:32 (UTC+8)",
+  "generatedAt": "2026-12-21T08:02:19Z",
+  "generatedAtCn": "2026-12-21 16:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "61d79567c5f9f77c",
-  "totalLiveItems": 112,
+  "itemsHash": "d088615e2bb55575",
+  "totalLiveItems": 115,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 1
+      "count": 2
     },
     {
       "id": "lowendbox",
@@ -65,7 +65,7 @@
       "name": "线报酷公开接口",
       "status": "unreachable",
       "count": 0,
-      "note": "RemoteDisconnected"
+      "note": "URLError"
     },
     {
       "id": "linux_do",
@@ -76,6 +76,123 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-5211b6b176",
+      "dedupeKey": "live-rss-v6vps选nano还是lxc",
+      "sourceId": "nodeseek",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】v6vps选nano还是lxc",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T07:58:40Z",
+      "publishedAtCn": "12-21 15:58",
+      "firstSeenAt": "2026-12-21T08:02:27Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：lxc1.2刀512m内存1g硬盘200m带宽，nano2刀也是512m硬盘3g带宽500m，都是1t流量共享v4，v6走cmin2说移动很快乐这俩有啥区别啊，nano贵那点值不值？还有这种类型的小鸡有什么猫腻吗，以后会不会被ban",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1145126-1"
+    },
+    {
+      "id": "live-rss-6fea6a1893",
+      "dedupeKey": "live-rss-剩余不包push出vmisshkstdbasic",
+      "sourceId": "nodeseek",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】剩余不包PUSH出 VMISS-HK.STD.Basic",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T07:54:12Z",
+      "publishedAtCn": "12-21 15:54",
+      "firstSeenAt": "2026-12-21T08:02:27Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：1C1G/10GB300G/100MNQ:NQ留档VMISS-HK.STDIP蛮干净的诶🐔VPS剩余价值📅交易日期：2026-12-21💹外币汇率：1CAD≈4.6503CNY💰续费价格：10.8CAD/月付（约50.22元）⏳剩余天数：1…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1145114-1"
+    },
+    {
+      "id": "live-rss-73762d7c15",
+      "dedupeKey": "live-rss-capbarbell12highdensityexerciseyogamatwstrap2colorsfrom12",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】CAP Barbell 1/2\" High Density Exercise Yoga Mat w/ Strap (2 Colors) from $12",
+      "savingsDisplay": "特价 $12",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T07:42:43Z",
+      "publishedAtCn": "12-21 15:42",
+      "firstSeenAt": "2026-12-21T08:02:29Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$12"
+      },
+      "steps": [
+        "活动内容：Amazon [amazon.com] has *CAP Barbell Exercise Yoga Mat (Gray, Yoga Mat)* for *$12.37*. *Shipping is free* w/ Prime or on…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $12，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20565177-cap-barbell-1-2-high-density-exercise-yoga-mat-w-strap-2-colors-from-12?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
     {
       "id": "live-rss-f8f9546e84",
       "dedupeKey": "live-rss-收个东京国际大带宽bgp直连普通回程或者类似更优路线的小鸡",
@@ -145,7 +262,7 @@
         "originalPrice": "$3.30"
       },
       "steps": [
-        "活动内容：Amazon has *Monopoly Deal NFL Edition Card Game* on sale for *$3.29*. *Shipping is free* with Prime or orders $35+. Targ…",
+        "活动内容：Amazon [amazon.com] has *Monopoly Deal NFL Edition Card Game* on sale for *$3.29*. Shipping is free w/ Prime or on order…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -262,7 +379,7 @@
         "originalPrice": "$9"
       },
       "steps": [
-        "活动内容：GREAT STAR USA Direct via Walmart has *20-Piece WORKPRO Steel Spring Clamp Set* (15-Pc 3/4\" + 5-Pc 1\", W001401A) on sale…",
+        "活动内容：GREAT STAR USA Direct via Walmart [walmart.com] has *WORKPRO 20-Piece Steel Spring Clamp Set (15pc 3/4\" & 5pc 1\")* on sa…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -301,7 +418,7 @@
         "originalPrice": "$20"
       },
       "steps": [
-        "活动内容：Leatherman Tool Group via Amazon has *21-Piece Leatherman Double-Ended Screwdriver Bit Kit for Multi-Tools* (931014) on …",
+        "活动内容：Leatherman Tool Group via Amazon [amazon.com] has *21-Count Leatherman Bit Kit* for *$20.00*. *Shipping is free* w/ Prim…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -340,7 +457,7 @@
         "originalPrice": "$2.75"
       },
       "steps": [
-        "活动内容：Note: This deal requires selecting both *One-time Purchase* and *Subscribe & Save* to clip both coupons. Amazon [amazon.…",
+        "活动内容：*Note:* This deal requires selecting both *One-time Purchase* and *Subscribe & Save* to clip both coupons. Please carefu…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -457,7 +574,7 @@
         "originalPrice": "$22"
       },
       "steps": [
-        "活动内容：Wegear* Black 3-in-1 10,000mAh 30W Dual USB-C Power Bank Portable Charger *$21.99 AC Combines a 10,000mAh power bank, a …",
+        "活动内容：Lenovo Product Marketplace, Inc. via Amazon has *10000mAh 30W wegear 3-in-1 Dual USB-C Power Bank w/ Foldable Wall Plug …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
