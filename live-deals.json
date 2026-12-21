@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T02:32:23Z",
-  "generatedAtCn": "2026-12-21 10:32 (UTC+8)",
+  "generatedAt": "2026-12-21T03:02:20Z",
+  "generatedAtCn": "2026-12-21 11:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "96cbb31e358cd723",
-  "totalLiveItems": 90,
+  "itemsHash": "ac041722acd46026",
+  "totalLiveItems": 93,
   "sourceHealth": [
     {
       "id": "epic",
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 4
+      "count": 1
     },
     {
       "id": "lowendbox",
@@ -76,6 +76,123 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-0baef45418",
+      "dedupeKey": "live-rss-noahpaw23smalldonutdogbedwmemoryfoambrown39sh",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】NOAH & PAW 23\" Small Donut Dog Bed w/ Memory Foam (Brown) $39 + Free S&H",
+      "savingsDisplay": "特价 $39",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T03:00:04Z",
+      "publishedAtCn": "12-21 11:00",
+      "firstSeenAt": "2026-12-21T03:02:33Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$39"
+      },
+      "steps": [
+        "活动内容：Noah & Paw via Amazon [amazon.com] has *NOAH & PAW 23\" Small Donut Dog Bed w/ Orthopedic Memory Foam & Faux Fur (Brown)*…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $39，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20557026-noah-paw-23-small-donut-dog-bed-w-orthopedic-memory-foam-faux-fur-brown-47-39-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-caa47778c1",
+      "dedupeKey": "live-rss-限免mactrip远程控制mac9990iphoneipad当小屏幕用",
+      "sourceId": "nodeseek",
+      "sourceChannel": "官网直连",
+      "platform": "NodeSeek",
+      "category": "会员免费",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】【限免】MacTrip 远程控制 Mac $9.99→$0：iPhone/iPad 当小屏幕用",
+      "savingsDisplay": "特价 $9.99",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T02:57:56Z",
+      "publishedAtCn": "12-21 10:57",
+      "firstSeenAt": "2026-12-21T03:02:31Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$9.99"
+      },
+      "steps": [
+        "活动内容：MacTrip本来是$9.99的付费App，今天美区AppStore实测显示Free（$0），先领了再说。它是干嘛的：把iPhone/iPad变成Mac的遥控小屏幕，在同一局域网里远程看Mac桌面、点按和输入。适合Mac放在书房、人窝在沙发…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $9.99，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1144504-1"
+    },
+    {
+      "id": "live-rss-95c931e48c",
+      "dedupeKey": "live-rss-battlefield6ps520pickup",
+      "sourceId": "slickdeals",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Battlefield 6 (PS5) $20 + Free Pickup",
+      "savingsDisplay": "特价 $20",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T02:56:45Z",
+      "publishedAtCn": "12-21 10:56",
+      "firstSeenAt": "2026-12-21T03:02:33Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$20"
+      },
+      "steps": [
+        "活动内容：Free shipping for Red Card Holders or choose store pickup where available * Product Link [target.com]",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $20，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20564172-battlefield-6-playstation-5-19-99-target?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
     {
       "id": "live-rss-a8d583405e",
       "dedupeKey": "live-rss-11月24日注册到现在还是lv0聊聊在nodeseek学到的选机思路",
@@ -496,7 +613,7 @@
         "originalPrice": "$30"
       },
       "steps": [
-        "活动内容：Amazon offers a *$5 Amazon Credit* when you purchase *$30 or more on Select Qualifying Products* (credit shown during ch…",
+        "活动内容：* Almay * Andalou Naturals * Aussie * Aveeno * Black Radiance * BYOMA * Cantu * & More [amazon.com] Please report the de…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -665,7 +782,7 @@
       "id": "live-rss-a5946feecd",
       "dedupeKey": "live-rss-adidasmenscoreperformanceprimegreenpoloshirtcollegiateroyal1520s",
       "sourceId": "slickdeals",
-      "sourceChannel": "官网直连",
+      "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
       "category": "电商大促",
       "trustLevel": "知名媒体",
@@ -691,7 +808,7 @@
         "originalPrice": "$15.20"
       },
       "steps": [
-        "活动内容：adidas men Core adidas Performance Primegreen Polo Shirt (Collegiate Royal) *$15.20* Apply code *DECEMBER20* at checkout…",
+        "活动内容：adidas via eBay has *adidas Men's Core Performance Primegreen Polo Shirt* (Collegiate Royal) on sale for $19 - $3.80 (20…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
