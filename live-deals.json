@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T14:02:17Z",
-  "generatedAtCn": "2026-12-21 22:02 (UTC+8)",
+  "generatedAt": "2026-12-21T14:32:14Z",
+  "generatedAtCn": "2026-12-21 22:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "12c9feb5244d8214",
+  "itemsHash": "686dca1bae204e27",
   "totalLiveItems": 120,
   "sourceHealth": [
     {
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 5
+      "count": 1
     },
     {
       "id": "lowendbox",
@@ -76,6 +76,84 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-30a7c44c1d",
+      "dedupeKey": "live-rss-selectamazonaccts4pk85oztriscuitwholegrainwheatcrackersvariety77",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Select Amazon Accts: 4-Pk 8.5oz. Triscuit Whole Grain Wheat Crackers (variety) $7.75 w/ S&S",
+      "savingsDisplay": "特价 $7.75",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T14:29:21Z",
+      "publishedAtCn": "12-21 22:29",
+      "firstSeenAt": "2026-12-21T14:32:27Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$7.75"
+      },
+      "steps": [
+        "活动内容：Amazon [amazon.com] has *4-Pack Triscuit Whole Grain Wheat Crackers (Variety Pack)* on sale for $12.88 - 35% off when yo…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $7.75，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20564787-4-pack-triscuit-whole-grain-wheat-crackers-variety-pack-7-73-1-93-each-w-s-s-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-4b9793f946",
+      "dedupeKey": "live-rss-120出team的优惠码12个月",
+      "sourceId": "nodeseek",
+      "sourceChannel": "官网直连",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】120出team的优惠码，12个月。",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T14:26:28Z",
+      "publishedAtCn": "12-21 22:26",
+      "firstSeenAt": "2026-12-21T14:32:24Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：现开哈。需要联系。看我帖子，已经开通了。我自己的账号已经测试成功了，不是出我自己的账号哈，是优惠码。",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1146154-1"
+    },
     {
       "id": "live-rss-ac08a11dc9",
       "dedupeKey": "live-rss-谷歌team好像开杀了",
@@ -457,7 +535,7 @@
         "originalPrice": "$159"
       },
       "steps": [
-        "活动内容：Home Depot has *RIDGID 18V Starter Kit with 2x 2Ah MAX Output Batteries, 2x 4Ah MAX Output Batteries and Dual Port Charg…",
+        "活动内容：Free in store pick up or free delivery from Home Depot. https://www.homedepot.com/p/RIDGI.../339697997",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -964,7 +1042,7 @@
         "originalPrice": "$15"
       },
       "steps": [
-        "活动内容：Woot! has *Amazon Basics 65W 2-Port Fast Charging GaN USB-C Wall Charger* (Black) on clearance for *$14.99*. *Shipping i…",
+        "活动内容：Amazon Basics 65W Fast Charging GaN USB-C Wall Charger, 2-Port [woot.com] $14.99 for Laptops, Tablets, Phones, Charge 2 …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -4677,84 +4755,6 @@
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
       "url": "https://slickdeals.net/f/20561682-6-national-tree-company-pre-lit-flocked-acacia-slim-artificial-christmas-tree-w-250-clear-lights-39-41-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-c895556b9e",
-      "dedupeKey": "live-rss-2pk9ozoldelpasotacosaucecreamyqueso380wss",
-      "sourceId": "slickdeals",
-      "sourceChannel": "国内大促监控",
-      "platform": "Slickdeals",
-      "category": "电商大促",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】2-Pk 9-Oz Old El Paso Taco Sauce (Creamy Queso) $3.80 w/ S&S",
-      "savingsDisplay": "特价 $3.80",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-20T09:38:54Z",
-      "publishedAtCn": "12-20 17:38",
-      "firstSeenAt": "2026-12-20T12:40:07Z",
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$3.80"
-      },
-      "steps": [
-        "活动内容：Amazon has *2-Pack 9-Oz Old El Paso Creamy Queso Taco Sauce* for $4 - $0.20 off when you check out via Subscribe & Save …",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $3.80，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20562180-2-pack-9-oz-old-el-paso-creamy-queso-taco-sauce-3-80-1-90-each-w-s-s-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-55f54d3e03",
-      "dedupeKey": "live-rss-chapsmenscrewneckpulloversweatervarious10shon35",
-      "sourceId": "slickdeals",
-      "sourceChannel": "国内大促监控",
-      "platform": "Slickdeals",
-      "category": "电商大促",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】Chaps Men's Crewneck Pullover Sweater (Various) $10 + Free S&H on $35+",
-      "savingsDisplay": "特价 $10",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-20T09:31:20Z",
-      "publishedAtCn": "12-20 17:31",
-      "firstSeenAt": "2026-12-20T12:40:07Z",
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$10"
-      },
-      "steps": [
-        "活动内容：Walmart [walmart.com] has *Chaps Men's Crewneck Pullover Sweater* (Various) on sale for *$10*. Shipping is free w/ Walma…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $10，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20514804-chaps-men-s-crewneck-pullover-sweater-various-10-free-shipping-w-walmart-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     }
   ]
 }
