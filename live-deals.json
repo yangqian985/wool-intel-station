@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T01:32:26Z",
-  "generatedAtCn": "2026-12-21 09:32 (UTC+8)",
+  "generatedAt": "2026-12-21T02:02:23Z",
+  "generatedAtCn": "2026-12-21 10:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "41807827f8d9ddd9",
-  "totalLiveItems": 74,
+  "itemsHash": "747051ab11e6ba49",
+  "totalLiveItems": 83,
   "sourceHealth": [
     {
       "id": "epic",
@@ -34,7 +34,7 @@
       "id": "v2ex",
       "name": "V2EX 优惠与免费",
       "status": "ok",
-      "count": 7
+      "count": 9
     },
     {
       "id": "appinn",
@@ -76,6 +76,357 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-0f93a2b0d5",
+      "dedupeKey": "live-rss-a畜封号不退款大家把闲置vps带宽拿去问候a畜如何",
+      "sourceId": "nodeseek",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】A畜封号不退款，大家把闲置VPS带宽拿去问候A畜如何",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T02:00:18Z",
+      "publishedAtCn": "12-21 10:00",
+      "firstSeenAt": "2026-12-21T02:02:32Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：A畜封号不退款，大家把闲置VPS带宽拿去问候A畜如何",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1144359-1"
+    },
+    {
+      "id": "live-rss-cc248df926",
+      "dedupeKey": "live-rss-太卷了muse1b邀请只要一分钱",
+      "sourceId": "nodeseek",
+      "sourceChannel": "官网直连",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】太卷了，Muse 1B邀请只要一分钱",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T02:00:14Z",
+      "publishedAtCn": "12-21 10:00",
+      "firstSeenAt": "2026-12-21T02:02:32Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：这不等于买Muse老号直接免费升级到31B顶配了吗？",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1144358-1"
+    },
+    {
+      "id": "live-rss-7637d94faf",
+      "dedupeKey": "live-rss-primememberssonywh1000xm4cwirelessheadphones10backwprimevisa168s",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Prime Members: Sony WH-1000XM4C Wireless Headphones + 10% Back w/ Prime Visa $168 + Free S&H",
+      "savingsDisplay": "特价 $168",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T01:56:14Z",
+      "publishedAtCn": "12-21 09:56",
+      "firstSeenAt": "2026-12-21T02:02:34Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$168"
+      },
+      "steps": [
+        "活动内容：Amazon [amazon.com] has *Sony WH-1000XM4C Wireless Noise Cancelling Over-Ear Headphones (Various)* on sale for $178 - $1…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $168，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20564109-sony-wh-1000xm4c-wireless-noise-cancelling-over-ear-headphones-various-168-10-back-w-prime-visa-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-6a5e986363",
+      "dedupeKey": "live-rss-amazonselectproductsspend30get5amazoncredit",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Amazon: Select Products: Spend $30, Get $5 Amazon Credit",
+      "savingsDisplay": "特价 $30",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T01:55:11Z",
+      "publishedAtCn": "12-21 09:55",
+      "firstSeenAt": "2026-12-21T02:02:34Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$30"
+      },
+      "steps": [
+        "活动内容：* Almay * Andalou Naturals * Aussie * Aveeno * Black Radiance * BYOMA * Cantu * & More [amazon.com] Please report the de…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $30，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20553357-5-amazon-credit-when-you-spend-30?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-rss-ac79a0aa8e",
+      "dedupeKey": "live-rss-costcomemberssoundcorespaceonenoisecancelingheadphones55sh",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Costco Members: Soundcore Space One Noise-Canceling Headphones $55 + Free S&H",
+      "savingsDisplay": "特价 $55",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T01:35:15Z",
+      "publishedAtCn": "12-21 09:35",
+      "firstSeenAt": "2026-12-21T02:02:34Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$55"
+      },
+      "steps": [
+        "活动内容：Soundcore Space One Noise Cancelling Headphones Item 1967400 | Model A3035Z11 $55. $25 OFF $25 manufacturer's savings is…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $55，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20561619-soundcore-space-one-noise-cancelling-headphones-55?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-v2ex-1266167",
+      "dedupeKey": "live-v2ex-今天支付宝红包大水呀领了5块多",
+      "sourceId": "v2ex",
+      "sourceChannel": "银行支付线报",
+      "platform": "V2EX /deals",
+      "category": "银行支付",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 78,
+      "title": "【社区实时】今天支付宝红包大水呀，领了 5 块多",
+      "savingsDisplay": "社区优惠",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T01:34:55Z",
+      "publishedAtCn": "12-21 09:34",
+      "firstSeenAt": "2026-12-21T02:02:29Z",
+      "restrictions": {
+        "region": "中国大陆/见原帖",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "0 元 / 见原帖"
+      },
+      "steps": [
+        "活动内容：https://sb.discose.com/app/upload/56/562ff857bc80674c93e624d710f22d88f95f09af6eefe04fc0cf27cc74b70717.webp RT",
+        "领取条件：打开 V2EX 原帖核对官方活动入口后再自行参与，切勿向第三方泄露个人敏感信息。",
+        "截止时间：社区爆料时效性强，以官方页面为准"
+      ],
+      "pitfall": "潜在费用：以官方活动说明为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "社区爆料时效性强，以官方页面为准",
+      "url": "https://www.v2ex.com/t/1266167"
+    },
+    {
+      "id": "live-rss-d2bdc4afee",
+      "dedupeKey": "live-rss-selectaccs12pk11ozensuremaxproteinnutritionshakemilkchocolate154",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Select Accs: 12-Pk 11-Oz Ensure Max Protein Nutrition Shake (Milk Chocolate) $15.40 w/ S&S",
+      "savingsDisplay": "特价 $15.40",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T01:33:42Z",
+      "publishedAtCn": "12-21 09:33",
+      "firstSeenAt": "2026-12-21T02:02:34Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$15.40"
+      },
+      "steps": [
+        "活动内容：Amazon [amazon.com] has *12-Pack 11-Oz Ensure Max Protein Nutrition Shake *(Chocolate) for $27.97 - 40% when you 'clip' …",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $15.40，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20553369-sns-ac-15-38-or-12-58-12-pack-11-oz-ensure-max-protein-nutrition-shake-chocolate-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
+    {
+      "id": "live-v2ex-1266165",
+      "dedupeKey": "live-v2ex-支付宝扫码领红包我领了238你们也扫下看看到店支付的",
+      "sourceId": "v2ex",
+      "sourceChannel": "官网直连",
+      "platform": "V2EX /deals",
+      "category": "电商大促",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 78,
+      "title": "【社区实时】支付宝扫码领红包,我领了 2.38 你们也扫下看看 到店支付的.",
+      "savingsDisplay": "社区优惠",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T01:33:21Z",
+      "publishedAtCn": "12-21 09:33",
+      "firstSeenAt": "2026-12-21T02:02:29Z",
+      "restrictions": {
+        "region": "中国大陆/见原帖",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "0 元 / 见原帖"
+      },
+      "steps": [
+        "活动内容：https://i.imgur.com/Xb5IGcE.jpeg 大佬们快来扫码了",
+        "领取条件：打开 V2EX 原帖核对官方活动入口后再自行参与，切勿向第三方泄露个人敏感信息。",
+        "截止时间：社区爆料时效性强，以官方页面为准"
+      ],
+      "pitfall": "潜在费用：以官方活动说明为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "社区爆料时效性强，以官方页面为准",
+      "url": "https://www.v2ex.com/t/1266165"
+    },
+    {
+      "id": "live-rss-a5946feecd",
+      "dedupeKey": "live-rss-adidasmenscoreperformanceprimegreenpoloshirtcollegiateroyal1520s",
+      "sourceId": "slickdeals",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】adidas Men's Core Performance Primegreen Polo Shirt (Collegiate Royal) $15.20 + Free S&H",
+      "savingsDisplay": "特价 $15.20",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T01:33:13Z",
+      "publishedAtCn": "12-21 09:33",
+      "firstSeenAt": "2026-12-21T02:02:34Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$15.20"
+      },
+      "steps": [
+        "活动内容：adidas men Core adidas Performance Primegreen Polo Shirt (Collegiate Royal) *$15.20* Apply code *DECEMBER20* at checkout…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $15.20，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20539011-adidas-men-core-adidas-performance-primegreen-polo-shirt-collegiate-royal-15-2-at-adidas-via-ebay?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
     {
       "id": "live-rss-34e71a1869",
       "dedupeKey": "live-rss-出datawave日本standard",
@@ -145,7 +496,7 @@
         "originalPrice": "$420"
       },
       "steps": [
-        "活动内容：Cellfeee via eBay has the Samsung Galaxy S25+ in Refurbished Good condition for $419.99 with coupon code: SHOPGIFTS20 + …",
+        "活动内容：Cellfeee via eBay has *Refurbished - Good*: *256GB Samsung Galaxy S25+ Unlocked Smartphone* (Navy, S936U) for $524.99 - …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -223,7 +574,7 @@
         "originalPrice": "限免 / 见详情"
       },
       "steps": [
-        "活动内容：This is a tiered promotion but available to all accounts. You can get a 256 GB iPhone 18 Pro for $0 if you add a line or…",
+        "活动内容：AT&T offers *New Customers*: *256GB Apple iPhone 18 Pro Smartphone* for *Free* when you *order a new line on installment…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -301,7 +652,7 @@
         "originalPrice": "$27"
       },
       "steps": [
-        "活动内容：Amazon - Free shipping with Prime https://www.amazon.com/gp/product...smid=&th=1 Playstation Direct - Free shipping http…",
+        "活动内容：antonline via Best Buy has *Returnal* (PlayStation 5) on sale for *$26.99*. *Shipping is free*. Alternatively, Amazon ha…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -340,7 +691,7 @@
         "originalPrice": "$25.20"
       },
       "steps": [
-        "活动内容：Amazon [amazon.com] has *adidas Men's Grand Court 3.0 (9.5, Charcoal/Black/Gum)* for *$25.18*. *Shipping is free* w/ Pri…",
+        "活动内容：Amazon has *adidas Men's Grand Court 3.0 Shoes* (Charcoal/Black/Gum) on sale for *$25.18*. *Shipping is free* w/ Prime o…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -379,7 +730,7 @@
         "originalPrice": "$149"
       },
       "steps": [
-        "活动内容：Home Depot has *DeWALT 20V Cordless Compact Drill/Driver & Impact Driver Kit w/ 2x 2.0Ah Batteries* (DCK225D2) on sale f…",
+        "活动内容：Home Depot [homedepot.com] has *DEWALT ATOMIC 20V MAX 2-Tool Cordless Combo Kit w/ 2 Batteries, Charger & Bag* on sale f…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
