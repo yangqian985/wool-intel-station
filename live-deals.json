@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T12:32:12Z",
-  "generatedAtCn": "2026-12-21 20:32 (UTC+8)",
+  "generatedAt": "2026-12-21T13:02:18Z",
+  "generatedAtCn": "2026-12-21 21:02 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "12da0a8bd933a57e",
+  "itemsHash": "d02327a78019b3e4",
   "totalLiveItems": 120,
   "sourceHealth": [
     {
@@ -76,6 +76,123 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-feb8cbf688",
+      "dedupeKey": "live-rss-20出499cad月付诺联novixlink美国cg双isp住宅ip国际带宽vpslaxbgplite轻量版",
+      "sourceId": "nodeseek",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】20出4.99cad月付诺联novixlink 美国CG双ISP住宅IP国际带宽VPS - LAX-BGP Lite 轻量版",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T12:59:05Z",
+      "publishedAtCn": "12-21 20:59",
+      "firstSeenAt": "2026-12-21T13:02:29Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：支付宝口令NS邮箱转移老款4.99cad的到期时间2026-12-24美国Cogent洛杉矶双ISP住宅IP国际带宽VPS双程BGP线路，不含中国大陆连接优化，如有延迟敏感业务建议自备跨境加速服务。美国本土ISP公司CogentCommun…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1145862-1"
+    },
+    {
+      "id": "live-rss-abd27c1b90",
+      "dedupeKey": "live-rss-这tk啥问题",
+      "sourceId": "nodeseek",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】这tk啥问题",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T12:57:15Z",
+      "publishedAtCn": "12-21 20:57",
+      "firstSeenAt": "2026-12-21T13:02:29Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：这是TikTok的登录页，报错“Unabletoauthorize.Pleasetryagain”，也就是授权失败。这个报错跟密码没有关系，问题出在TikTok判定你这个网络环境或设备有问题。最可能的原因：节点IP被风控TikTok对机房I…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1145859-1"
+    },
+    {
+      "id": "live-rss-dcb7acd24d",
+      "dedupeKey": "live-rss-dollargeneralstoreslastminutestockinggiftcardshmchipotletacobell",
+      "sourceId": "slickdeals",
+      "sourceChannel": "国内大促监控",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】Dollar General Stores: Last-Minute Stocking Gift Cards: H&M, Chipotle, Taco Bell 10% Off & More (Valid thru 12/26)",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T12:37:05Z",
+      "publishedAtCn": "12-21 20:37",
+      "firstSeenAt": "2026-12-21T13:02:32Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：Beginning 12/20 and going through 12/26, Dollar General will offer 10% off gift cards below available for in store purch…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20559654-begins-12-20-dollar-general-10-off-gamestop-chipotle-wendy-s-taco-bell-gift-cards-and-more-in-store?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
     {
       "id": "live-rss-6958b2fed8",
       "dedupeKey": "live-rss-今年netcup怎么也没什么活动的动静了呢",
@@ -301,7 +418,7 @@
         "originalPrice": "$5"
       },
       "steps": [
-        "活动内容：Sold by Mama Moon Boutique, shipped by Amazon. Free shipping w/ Prime or at $35. Steps: 1. Add a quantity of two to your…",
+        "活动内容：Mama Moon Boutique via Amazon has *Superficial Adult Party Card Game* on sale 2 for $9.98 - Extra $4.99 Off w/ promo cod…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -457,7 +574,7 @@
         "originalPrice": "$15"
       },
       "steps": [
-        "活动内容：Amazon Basics 65W Fast Charging GaN USB-C Wall Charger, 2-Port [woot.com] $14.99 for Laptops, Tablets, Phones, Charge 2 …",
+        "活动内容：Woot! has *Amazon Basics 65W 2-Port Fast Charging GaN USB-C Wall Charger* (Black) on clearance for *$14.99*. *Shipping i…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -4638,123 +4755,6 @@
       "expiresAt": "2027-01-03T23:59:00Z",
       "longTermLabel": "2027-01-04 07:59 (UTC+8)",
       "url": "https://www.gamerpower.com/open/courier-of-the-dead-epic-games-giveaway"
-    },
-    {
-      "id": "live-or-909187d4fb",
-      "dedupeKey": "live-or-scaledowntoolcallfast",
-      "sourceId": "openrouter",
-      "sourceChannel": "官网直连",
-      "platform": "OpenRouter",
-      "category": "AI工具",
-      "trustLevel": "官网权威",
-      "mergedSources": 1,
-      "heat": 94,
-      "title": "【实时免费 API】OpenRouter：ScaleDown: Toolcall Fast (free)（全字段 $0）",
-      "savingsDisplay": "API 0 费率",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-15T17:48:18Z",
-      "publishedAtCn": "12-16 01:48",
-      "firstSeenAt": "2026-12-20T12:39:58Z",
-      "restrictions": {
-        "region": "需海外网络环境",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$0 / 1M tokens"
-      },
-      "steps": [
-        "活动内容：模型 `scaledown/toolcall-fast:free`，上下文 100,000 tokens，输入/输出/请求费率全部实测为 $0（当前在架共 15 个零费率模型）。",
-        "领取条件：登录个人 OpenRouter 账号创建 API Key 后调用（免绑卡；遵守免费层速率限制）。",
-        "截止时间：长期有效（平台可能动态调整免费模型名单）"
-      ],
-      "pitfall": "潜在费用：0 元（零成本、免绑卡）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "长期有效（平台可能动态调整免费模型名单）",
-      "url": "https://openrouter.ai/scaledown/toolcall-fast"
-    },
-    {
-      "id": "live-gp-3886",
-      "dedupeKey": "live-game-bunnyhop",
-      "sourceId": "gamerpower",
-      "sourceChannel": "游戏商店监控",
-      "platform": "PC",
-      "category": "游戏限免",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 91,
-      "title": "【实时限免】Bunnyhop (Epic Games) Giveaway（原价 $4.99）",
-      "savingsDisplay": "省 $4.99",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-14T17:50:51Z",
-      "publishedAtCn": "12-15 01:50",
-      "firstSeenAt": "2026-12-20T12:40:00Z",
-      "restrictions": {
-        "region": "全球支持",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$4.99"
-      },
-      "steps": [
-        "活动内容：PC, Epic Games Store 平台 100% 限免游戏：Bunnyhop (Epic Games) Giveaway。",
-        "领取条件：1. Click the button to visit the giveaway page. 2. Login into your Epic Games Store account. 3. Click the button to add the game to your lib（涉及登录账号须本人确认）。",
-        "截止时间：2027-01-01 07:59 (UTC+8)"
-      ],
-      "pitfall": "潜在费用：0 元（免绑卡、100% 限免）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": "2026-12-31T23:59:00Z",
-      "longTermLabel": "2027-01-01 07:59 (UTC+8)",
-      "url": "https://www.gamerpower.com/open/bunnyhop-epic-games-giveaway"
-    },
-    {
-      "id": "live-gp-1482",
-      "dedupeKey": "live-game-willglowthewispitchio",
-      "sourceId": "gamerpower",
-      "sourceChannel": "游戏商店监控",
-      "platform": "PC",
-      "category": "游戏限免",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 91,
-      "title": "【实时限免】Will Glow the Wisp (itchio) Giveaway（原价 $2.99）",
-      "savingsDisplay": "省 $2.99",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-11T10:38:44Z",
-      "publishedAtCn": "12-11 18:38",
-      "firstSeenAt": "2026-12-20T12:40:00Z",
-      "restrictions": {
-        "region": "全球支持",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$2.99"
-      },
-      "steps": [
-        "活动内容：PC, Itch.io, DRM-Free 平台 100% 限免游戏：Will Glow the Wisp (itchio) Giveaway。",
-        "领取条件：1. Click the button \"Download or Claim\" before the offer expires. 2. Login into your itch.io account to access the game.（涉及登录账号须本人确认）。",
-        "截止时间：2027-01-06 07:59 (UTC+8)"
-      ],
-      "pitfall": "潜在费用：0 元（免绑卡、100% 限免）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": "2027-01-05T23:59:59Z",
-      "longTermLabel": "2027-01-06 07:59 (UTC+8)",
-      "url": "https://www.gamerpower.com/open/will-glow-the-wisp-itchio"
     }
   ]
 }
