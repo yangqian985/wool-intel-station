@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T12:02:30Z",
-  "generatedAtCn": "2026-12-21 20:02 (UTC+8)",
+  "generatedAt": "2026-12-21T12:32:12Z",
+  "generatedAtCn": "2026-12-21 20:32 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "338c18e1070153ed",
+  "itemsHash": "12da0a8bd933a57e",
   "totalLiveItems": 120,
   "sourceHealth": [
     {
@@ -76,6 +76,84 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-6958b2fed8",
+      "dedupeKey": "live-rss-今年netcup怎么也没什么活动的动静了呢",
+      "sourceId": "nodeseek",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "域名优惠",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】今年NetCup怎么也没什么活动的动静了呢",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T12:29:37Z",
+      "publishedAtCn": "12-21 20:29",
+      "firstSeenAt": "2026-12-21T12:32:20Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：那种小鸡和域名，往年这个时候不是该放信息了，有什么活动的",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1145793-1"
+    },
+    {
+      "id": "live-rss-7001423f72",
+      "dedupeKey": "live-rss-180出hubspot12个月免费gptteam优惠码",
+      "sourceId": "nodeseek",
+      "sourceChannel": "官网直连",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 90,
+      "title": "【NodeSeek】180出HubSpot 12个月免费gpt team优惠码",
+      "savingsDisplay": "0 元限免",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-21T12:27:45Z",
+      "publishedAtCn": "12-21 20:27",
+      "firstSeenAt": "2026-12-21T12:32:20Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：HubSpot12个月免费team优惠码仅保证优惠码可用无售后站内私信或联系TG：@SeeKoi",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：0 元（零成本免绑卡）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1145790-1"
+    },
     {
       "id": "live-rss-7085606ea3",
       "dedupeKey": "live-rss-不要再去冲hubspot的优惠码了我日区还被征税了草蛋",
@@ -184,7 +262,7 @@
         "originalPrice": "$11.05"
       },
       "steps": [
-        "活动内容：ORICO SmartChip Direct Store via Amazon has *ORICO 7-in-1 GaN Power Strip w/ Flat Plug & 3 USB Ports* (Various) on sale …",
+        "活动内容：ORICO SmartChip Direct Store via Amazon [amazon.com] has *ORICO 7-in-1 GaN Power Strip w/ Flat Plug, Wide-Spaced Outlets…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -418,7 +496,7 @@
         "originalPrice": "$12.60"
       },
       "steps": [
-        "活动内容：Amazon has *Hasbro Gaming The Game of Life: Super Mario Edition Board Game* for *$12.59*. *Shipping is free* w/ Amazon P…",
+        "活动内容：Amazon [amazon.com] has *Hasbro Gaming The Game of Life: Super Mario Edition Board Game* for *$12.59*. *Shipping is free…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -665,7 +743,7 @@
       "id": "live-rss-1d58bad615",
       "dedupeKey": "live-rss-costcomembers564lbsoptimumnutritiongoldwheyproteinmilkchocolate6",
       "sourceId": "slickdeals",
-      "sourceChannel": "官网直连",
+      "sourceChannel": "国内大促监控",
       "platform": "Slickdeals",
       "category": "电商大促",
       "trustLevel": "知名媒体",
@@ -691,7 +769,7 @@
         "originalPrice": "$68"
       },
       "steps": [
-        "活动内容：Costco Wholesale has for their *Members: Select Optimum Nutrition Gold Standard 100% Whey Protein Powders* (2 Flavors) o…",
+        "活动内容：**Sale is December 21 through Jan 18** $19 off. $65.99 in store and $67.99 online after discount. Available: Extreme Mil…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -4677,84 +4755,6 @@
       "expiresAt": "2027-01-05T23:59:59Z",
       "longTermLabel": "2027-01-06 07:59 (UTC+8)",
       "url": "https://www.gamerpower.com/open/will-glow-the-wisp-itchio"
-    },
-    {
-      "id": "live-v2ex-1263582",
-      "dedupeKey": "live-v2ex-115网盘又送空间了免费领取最高90tb",
-      "sourceId": "v2ex",
-      "sourceChannel": "官网直连",
-      "platform": "V2EX /deals",
-      "category": "会员免费",
-      "trustLevel": "线报未验证",
-      "mergedSources": 1,
-      "heat": 88,
-      "title": "【社区实时】115 网盘又送空间了，免费领取最高 90tb",
-      "savingsDisplay": "0 元免费领",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-10T04:15:34Z",
-      "publishedAtCn": "12-10 12:15",
-      "firstSeenAt": "2026-12-20T12:40:00Z",
-      "restrictions": {
-        "region": "中国大陆/见原帖",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "0 元 / 见原帖"
-      },
-      "steps": [
-        "活动内容：注册年限每满一年 5TB，最多 90TB， 还有 900 元 18 年的 vip 活动到元宵节 2027 年 02 月 20 日(周六) 23:59:59 结束 活动链接 https://115.com/storage/endorse > …",
-        "领取条件：打开 V2EX 原帖核对官方活动入口后再自行参与，切勿向第三方泄露个人敏感信息。",
-        "截止时间：社区爆料时效性强，以官方页面为准"
-      ],
-      "pitfall": "潜在费用：0 元（零成本免绑卡；请核对官方路径）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "社区爆料时效性强，以官方页面为准",
-      "url": "https://www.v2ex.com/t/1263582"
-    },
-    {
-      "id": "live-v2ex-1263525",
-      "dedupeKey": "live-v2ex-115网盘现在可以领免费空间非推广",
-      "sourceId": "v2ex",
-      "sourceChannel": "官网直连",
-      "platform": "V2EX /deals",
-      "category": "会员免费",
-      "trustLevel": "线报未验证",
-      "mergedSources": 1,
-      "heat": 88,
-      "title": "【社区实时】115 网盘现在可以领免费空间（非推广）",
-      "savingsDisplay": "0 元免费领",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-10T02:14:42Z",
-      "publishedAtCn": "12-10 10:14",
-      "firstSeenAt": "2026-12-20T12:40:00Z",
-      "restrictions": {
-        "region": "中国大陆/见原帖",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "无自动续费（涉及登录/付款须本人确认）",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "0 元 / 见原帖"
-      },
-      "steps": [
-        "活动内容：每注册一年=5tb 空间 是个限时活动，登录以后就能看见 https://115.com/storage/endorse",
-        "领取条件：打开 V2EX 原帖核对官方活动入口后再自行参与，切勿向第三方泄露个人敏感信息。",
-        "截止时间：社区爆料时效性强，以官方页面为准"
-      ],
-      "pitfall": "潜在费用：0 元（零成本免绑卡；请核对官方路径）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "社区爆料时效性强，以官方页面为准",
-      "url": "https://www.v2ex.com/t/1263525"
     }
   ]
 }
