@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T05:25:15Z",
-  "generatedAtCn": "2026-12-22 13:25 (UTC+8)",
+  "generatedAt": "2026-12-22T05:31:59Z",
+  "generatedAtCn": "2026-12-22 13:31 (UTC+8)",
   "generator": "local-wool-automation",
-  "itemsHash": "3f3942e86da907e1",
+  "itemsHash": "1ada636e64d28ed4",
   "totalLiveItems": 120,
   "sourceHealth": [
     {
@@ -46,7 +46,7 @@
       "id": "nodeseek",
       "name": "NodeSeek VPS/云",
       "status": "ok",
-      "count": 2
+      "count": 3
     },
     {
       "id": "lowendbox",
@@ -76,6 +76,123 @@
     }
   ],
   "items": [
+    {
+      "id": "live-rss-388d14b153",
+      "dedupeKey": "live-rss-用本机反重力cli定时跑网站图文处理没搞反代会被谷歌封号吗",
+      "sourceId": "nodeseek",
+      "sourceChannel": "开源羊毛榜",
+      "platform": "NodeSeek",
+      "category": "AI工具",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】用本机反重力 CLI 定时跑网站图文处理，没搞反代，会被谷歌封号吗？",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-22T05:30:42Z",
+      "publishedAtCn": "12-22 13:30",
+      "firstSeenAt": "2026-12-22T05:32:12Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：我有个网站项目平时经常要处理图片和文本内容，以前一直是直接调API，一个月大概要花40刀，感觉有点贵。其实我的整体用量并不大，用反重力CLI的额度完全能覆盖掉，所以我干脆让它写了个脚本。先把任务需求从网站服务器传到反重力cli机本地文件夹上…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1147382-1"
+    },
+    {
+      "id": "live-rss-8254bd7392",
+      "dedupeKey": "live-rss-nqvpsnerds独服",
+      "sourceId": "nodeseek",
+      "sourceChannel": "出海基建监控",
+      "platform": "NodeSeek",
+      "category": "VPS服务器",
+      "trustLevel": "线报未验证",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【NodeSeek】（nq）vpsnerds独服",
+      "savingsDisplay": "优惠情报",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-22T05:28:12Z",
+      "publishedAtCn": "12-22 13:28",
+      "firstSeenAt": "2026-12-22T05:32:12Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "限免 / 见详情"
+      },
+      "steps": [
+        "活动内容：灵车，我当敢死队就是不知道这通电次数啥情况💻基本信息++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[1m硬件质量体检报告：[3…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：以官方页面为准。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://www.nodeseek.com/post-1147380-1"
+    },
+    {
+      "id": "live-rss-8b54ac0569",
+      "dedupeKey": "live-rss-121lenovoideatabplus25k90hzwifitabletw256gbufsstorage230sh",
+      "sourceId": "slickdeals",
+      "sourceChannel": "官网直连",
+      "platform": "Slickdeals",
+      "category": "电商大促",
+      "trustLevel": "知名媒体",
+      "mergedSources": 1,
+      "heat": 76,
+      "title": "【Slickdeals】12.1\" Lenovo Idea Tab Plus 2.5K 90Hz Wi-Fi Tablet w/ 256GB UFS Storage $230 + Free S&H",
+      "savingsDisplay": "特价 $230",
+      "savingsRmb": 0,
+      "savingsUncertain": true,
+      "code": null,
+      "inviteMeta": null,
+      "isLiveFeed": true,
+      "publishedAt": "2026-12-22T05:28:11Z",
+      "publishedAtCn": "12-22 13:28",
+      "firstSeenAt": "2026-12-22T05:32:19Z",
+      "restrictions": {
+        "region": "以官方说明为准",
+        "student": "无需学生资格（以活动说明为准）",
+        "card": "免绑卡",
+        "autoRenew": "请核对最终结算金额与续费条款",
+        "watermark": "无",
+        "commercial": "以官方条款为准",
+        "originalPrice": "$230"
+      },
+      "steps": [
+        "活动内容：Lenovo Idea Tab Plus 12.1\" 2.5K 90Hz Android Tablet, 8GB RAM, 256GB, Luna Gray Model: ZAG70915US Display: 12.1-inch 2.5K…",
+        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
+        "截止时间：以官方页面为准（限时活动随时结束）"
+      ],
+      "pitfall": "潜在费用：非零成本（参考标价 $230，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
+      "expiresAt": null,
+      "longTermLabel": "以官方页面为准（限时活动随时结束）",
+      "url": "https://slickdeals.net/f/20549265-lenovo-idea-tab-plus-12-1-2-5k-90hz-android-tablet-8gb-ram-256gb-luna-gray-229-99?utm_source=rss&utm_content=fp&utm_medium=RSS2"
+    },
     {
       "id": "live-rss-0e5ba06dba",
       "dedupeKey": "live-rss-收vpstaxi洛杉矶premium剩余价值5",
@@ -262,7 +379,7 @@
         "originalPrice": "$35"
       },
       "steps": [
-        "活动内容：adidas [adidas.com] has * Terrex Skychaser AX5 Hiking Shoes (Beige / Grey Two / Tent Green)* on sale for $50 - 30% off w…",
+        "活动内容：adidas has *Terrex Skychaser AX5 Women's Hiking Shoes* (Limited Sizes, Beige / Grey Two / Tent Green) on sale for $50 - …",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -574,7 +691,7 @@
         "originalPrice": "$59"
       },
       "steps": [
-        "活动内容：COOLHUT via Walmart [walmart.com] has *Coolhut High Back Mesh Ergonomic Office Chair w/ Adjustable Lumbar Support & Fold…",
+        "活动内容：COOLHUT via Walmart has *COOLHUT Ergonomic Mesh Office Chair w/ Adjustable Lumbar* (Black, up to 300 lbs.) on sale for *…",
         "领取条件：点开来源页核实官方领取路径与规则后再操作。",
         "截止时间：以官方页面为准（限时活动随时结束）"
       ],
@@ -4638,123 +4755,6 @@
       "expiresAt": null,
       "longTermLabel": "以官方页面为准（限时活动随时结束）",
       "url": "https://slickdeals.net/f/20559114-6-oz-differin-daily-brightening-face-scrub-exfoliator-for-acne-prone-skin-4-25-w-s-s-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-a061d2b26e",
-      "dedupeKey": "live-rss-returnalps527sh",
-      "sourceId": "slickdeals",
-      "sourceChannel": "国内大促监控",
-      "platform": "Slickdeals",
-      "category": "电商大促",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】Returnal (PS5) $27 + Free S&H",
-      "savingsDisplay": "特价 $27",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-21T00:52:50Z",
-      "publishedAtCn": "12-21 08:52",
-      "firstSeenAt": "2026-12-21T01:32:36Z",
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$27"
-      },
-      "steps": [
-        "活动内容：Amazon - Free shipping with Prime https://www.amazon.com/gp/product...smid=&th=1 Playstation Direct - Free shipping http…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $27，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20528685-returnal-ps5-28-98-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-4f68dc8ca0",
-      "dedupeKey": "live-rss-adidasmensgrandcourt30shoescharcoalblackgum2520",
-      "sourceId": "slickdeals",
-      "sourceChannel": "国内大促监控",
-      "platform": "Slickdeals",
-      "category": "电商大促",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】adidas Men's Grand Court 3.0 Shoes (Charcoal/Black/Gum) $25.20",
-      "savingsDisplay": "特价 $25.20",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-21T00:39:54Z",
-      "publishedAtCn": "12-21 08:39",
-      "firstSeenAt": "2026-12-21T01:32:36Z",
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$25.20"
-      },
-      "steps": [
-        "活动内容：Amazon has *adidas Men's Grand Court 3.0 Shoes* (Charcoal/Black/Gum) on sale for *$25.18*. *Shipping is free* w/ Prime o…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $25.20，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20564964-adidas-men-s-grand-court-3-0-various-sizes-25-18-at-amazon?utm_source=rss&utm_content=fp&utm_medium=RSS2"
-    },
-    {
-      "id": "live-rss-4480d40045",
-      "dedupeKey": "live-rss-dewalt20vcordlessdrilldriverimpactkitw2x20ahbatteries149sh",
-      "sourceId": "slickdeals",
-      "sourceChannel": "官网直连",
-      "platform": "Slickdeals",
-      "category": "电商大促",
-      "trustLevel": "知名媒体",
-      "mergedSources": 1,
-      "heat": 76,
-      "title": "【Slickdeals】DeWALT 20V Cordless Drill/Driver & Impact Kit w/ 2x 2.0Ah Batteries $149 + Free S&H",
-      "savingsDisplay": "特价 $149",
-      "savingsRmb": 0,
-      "savingsUncertain": true,
-      "code": null,
-      "inviteMeta": null,
-      "isLiveFeed": true,
-      "publishedAt": "2026-12-21T00:35:13Z",
-      "publishedAtCn": "12-21 08:35",
-      "firstSeenAt": "2026-12-21T01:32:36Z",
-      "restrictions": {
-        "region": "以官方说明为准",
-        "student": "无需学生资格（以活动说明为准）",
-        "card": "免绑卡",
-        "autoRenew": "请核对最终结算金额与续费条款",
-        "watermark": "无",
-        "commercial": "以官方条款为准",
-        "originalPrice": "$149"
-      },
-      "steps": [
-        "活动内容：Home Depot [homedepot.com] has *DEWALT ATOMIC 20V MAX 2-Tool Cordless Combo Kit w/ 2 Batteries, Charger & Bag* on sale f…",
-        "领取条件：点开来源页核实官方领取路径与规则后再操作。",
-        "截止时间：以官方页面为准（限时活动随时结束）"
-      ],
-      "pitfall": "潜在费用：非零成本（参考标价 $149，属于特价/折扣，下单付款须本人核实）。安全提示：涉及账号登录、付款和个人信息时必须由本人确认。",
-      "expiresAt": null,
-      "longTermLabel": "以官方页面为准（限时活动随时结束）",
-      "url": "https://slickdeals.net/f/20562765-dewalt-atomic-20v-max-2-tool-cordless-combo-kit-w-2-batteries-charger-bag-149-free-store-pickup-at-home-depot?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     }
   ]
 }
